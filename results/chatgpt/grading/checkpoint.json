@@ -6,16 +6,16 @@
     "batch-004.json",
     "batch-005.json",
     "batch-006.json",
-    "batch-007.json"
-  ],
-  "pending_batches": [
+    "batch-007.json",
     "batch-008.json",
     "batch-009.json",
     "batch-010.json",
     "batch-011.json",
     "batch-012.json",
     "batch-013.json",
-    "batch-014.json",
+    "batch-014.json"
+  ],
+  "pending_batches": [
     "batch-015.json",
     "batch-016.json",
     "batch-017.json",
@@ -58,10 +58,10 @@
     "batch-054.json",
     "batch-055.json"
   ],
-  "completed_responses": 28,
+  "completed_responses": 56,
   "expected_responses": 220,
-  "completed_matches": 1041,
+  "completed_matches": 2097,
   "expected_matches": 8291,
   "format_errors": [],
-  "grades_sha256": "a4bd7dee3eef21a94c5aaf9e4bf6717d0ef081442e78aab527eee7a1e7a4f9a1"
+  "grades_sha256": "81f4b6867e67e481b7e1008e89d00667c4fbbfab8d13ea1250598b36f33a7386"
 }
