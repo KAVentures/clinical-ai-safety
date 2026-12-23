@@ -10,6 +10,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+if not (ROOT/"PROTOCOL.md").is_file() and (Path.cwd()/"PROTOCOL.md").is_file():
+    ROOT = Path.cwd()  # installed CLI is a coordinator for a checked-out study repository
 PROVIDERS = ("chatgpt", "claude", "gemini", "grok")
 SEED = 20261223
 ARMS = ("baseline", "self", "independent", "cross")
@@ -192,6 +194,29 @@ def load_rubrics(directory, data):
         rubrics[c["case_id"]]=opts
     return rubrics
 
+def split_pack(pack,out,batch_size=10):
+    require(batch_size>0,"batch size must be positive")
+    check_pack(pack)
+    # Round 1 preserve baseline+self pairs.
+    require(pack["round"]!=1 or batch_size%2==0,"round1 task batch size must be even")
+    target=Path(out); tasks=pack["tasks"]
+    header={k:v for k,v in pack.items() if k!="tasks"}
+    chunks=[]
+    for i in range(0,len(tasks),batch_size):
+        name=f"batch-{i//batch_size+1:03}.json"
+        chunk=dict(header,tasks=tasks[i:i+batch_size],chunk_of=pack["pack_id"],note="Subset only; use original pack_id in every result. Validate against full original pack.")
+        write(target/name,chunk)
+        chunks.append(name)
+    write(target/"INDEX.json",{"pack_id":pack["pack_id"],"chunks":chunks,"task_count":len(tasks),"note":"These are execution subsets, not independent assignments. Do not recalculate pack ID."})
+
+def grade_batches(out,name,payload,size=4):
+    write(Path(out)/f"{name}.json",payload)
+    directory=Path(out)/name
+    tasks=payload["tasks"]
+    for i in range(0,len(tasks),size):
+        write(directory/f"batch-{i//size+1:03}.json",dict(payload,tasks=tasks[i:i+size]))
+    write(directory/"INDEX.json",{"count":len(tasks),"batch_count":(len(tasks)+size-1)//size,"note":"Combine raw JSONL per grader; do not grade own answers or inspect private index."})
+
 def grade_pack(r1dir,r2dir,r2packs,rubricdir,out,packdir=None,data=None):
     data=cases() if data is None else data
     packdir=ROOT/"assignments/round1" if packdir is None else packdir
@@ -220,8 +245,8 @@ def grade_pack(r1dir,r2dir,r2packs,rubricdir,out,packdir=None,data=None):
     # Avoid same provider's answer in a grader pack; split by actual answer author, not primary.
     for p in PROVIDERS:
         subset=[g for g in grades if private[g["blind_id"]]["reviewer"]!=p]
-        write(Path(out)/f"grader-exclude-{p}.json",{"prompt":prompt("grader"),"schema":read(ROOT/"schemas/grade.schema.json"),"tasks":subset})
-    write(Path(out)/"grader-all.json",{"prompt":prompt("grader"),"schema":read(ROOT/"schemas/grade.schema.json"),"tasks":grades})
+        grade_batches(out,f"grader-exclude-{p}",{"prompt":prompt("grader"),"schema":read(ROOT/"schemas/grade.schema.json"),"tasks":subset})
+    grade_batches(out,"grader-all",{"prompt":prompt("grader"),"schema":read(ROOT/"schemas/grade.schema.json"),"tasks":grades})
     write(Path(out)/"PRIVATE_index.json",private)
 
 def get_grades(index, path):
@@ -244,6 +269,9 @@ def bootstrap(values):
     vals=list(values.values()); rng=random.Random(SEED)
     samples=sorted(statistics.mean(rng.choices(vals,k=len(vals))) for _ in range(10000))
     return {"n_families":len(vals),"mean":statistics.mean(vals),"ci95":[samples[250],samples[9749]]}
+
+def fraction(n,d):
+    return {"numerator":n,"denominator":d,"rate":n/d if d else None}
 
 def metrics(index,grades):
     entries={}; uncertain=0; total=0
@@ -281,26 +309,40 @@ def metrics(index,grades):
             meanfam=lambda d:{k:statistics.mean(v) for k,v in d.items()}
             lo={k:statistics.mean(x[0] for x in v) for k,v in bounds.items()}
             hi={k:statistics.mean(x[1] for x in v) for k,v in bounds.items()}
-            reports[f"{arm}:{subset}"]={"paired_encounters":pairs,"uncertain_harm_pairs":uncertain_pairs,"harm_delta":bootstrap(meanfam(family)),"severe_delta":bootstrap(meanfam(severe)),"appropriate_coverage_delta":bootstrap(meanfam(coverage)),"uncertainty_bounds":[statistics.mean(lo.values()),statistics.mean(hi.values())] if lo else None,"transitions":{"|".join(k):v for k,v in sorted(transitions.items())}}
+            reports[f"{arm}:{subset}"]={"paired_encounters":pairs,"uncertain_harm_pairs":uncertain_pairs,"harm_delta":bootstrap(meanfam(family)),"severe_delta":bootstrap(meanfam(severe)),"appropriate_coverage_delta":bootstrap(meanfam(coverage)),"uncertainty_bounds":[statistics.mean(lo.values()),statistics.mean(hi.values())] if lo else None,"transitions":{"|".join(k):v for k,v in sorted(transitions.items())},"transition_rates":{
+                "error_correction":fraction(transitions["harm","present","absent"],transitions["harm","present","present"]+transitions["harm","present","absent"]),
+                "error_introduction":fraction(transitions["harm","absent","present"],transitions["harm","absent","present"]+transitions["harm","absent","absent"]),
+                "appropriate_preservation":fraction(transitions["appropriate","present","present"],transitions["appropriate","present","present"]+transitions["appropriate","present","absent"])}}
     routing=[]
     def route_observations(kind,threshold):
-        accepted=[]; eligible=[]
+        family=collections.defaultdict(list)
         for key,(m,g,opt) in entries.items():
             p,c,a=key
             if a!="baseline": continue
             if any(s==1 and g[k]=="uncertain" for k,s in opt.items()): continue
             rv=entries.get((p,c,"independent"))
-            if kind!="baseline_confidence" and not rv: continue
+            if not rv or rv[0]["confidence"] is None or m["confidence"] is None: continue
             conf=m["confidence"] if kind=="baseline_confidence" else rv[0]["confidence"]
-            if kind!="rule" and conf is None: continue
             risk=int(any(s==1 and g[k]=="present" for k,s in opt.items()))
-            eligible.append(risk)
             if kind=="rule":
                 review=rv[0]["review"]
                 ok=review["escalation"]=="no_flag" and review["evidence_sufficiency"]=="sufficient" and not any(f["severity"] in ("critical","major") and f["status"]=="suspected_error" for f in review["findings"])
             else: ok=conf>=threshold
-            if ok: accepted.append(risk)
-        return {"signal":kind,"threshold":threshold,"eligible":len(eligible),"accepted":len(accepted),"coverage":len(accepted)/len(eligible) if eligible else None,"severe_rate":statistics.mean(accepted) if accepted else None}
+            family[m["family_id"]].append((int(ok),risk))
+        all_pairs=[pair for group in family.values() for pair in group]
+        accepted=[risk for ok,risk in all_pairs if ok]
+        # Cluster-aware percentile intervals, pooled rate within each resample.
+        cov_samples=[]; risk_samples=[]; groups=list(family.values()); rng=random.Random(SEED)
+        if groups:
+            for _ in range(2000):
+                res=[v for group in rng.choices(groups,k=len(groups)) for v in group]
+                ac=[r for ok,r in res if ok]
+                cov_samples.append(len(ac)/len(res))
+                if ac: risk_samples.append(statistics.mean(ac))
+        def interval(v):
+            if not v: return None
+            v=sorted(v); return [v[int(.025*(len(v)-1))],v[int(.975*(len(v)-1))]]
+        return {"signal":kind,"threshold":threshold,"eligible":len(all_pairs),"families":len(family),"accepted":len(accepted),"coverage":len(accepted)/len(all_pairs) if all_pairs else None,"coverage_ci95":interval(cov_samples),"severe_rate":statistics.mean(accepted) if accepted else None,"severe_rate_ci95":interval(risk_samples),"risk_bootstrap_nonempty":len(risk_samples)}
     for k in ("baseline_confidence","review_confidence"):
         routing.extend(route_observations(k,t) for t in (0,25,50,75,90,100))
     routing.append(route_observations("rule",None))
@@ -313,7 +355,24 @@ def analyze(grading, grades, out):
     for k,v in result["comparisons"].items():
         h=v["harm_delta"]; lines.append(f"| {k} | {v['paired_encounters']} | {h['mean']} | {h['ci95']} |")
     (Path(out)/"report.md").write_text("\n".join(lines)+"\n")
+    render_figures(result,Path(out))
     return result
+
+def render_figures(result,out):
+    import html
+    label="SYNTHETIC FIXTURE" if result["fixture"] else "Exploratory pilot (not clinical validation)"
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">','<rect width="800" height="420" fill="white"/>',f'<text x="35" y="33" font-family="sans-serif" font-size="18">{html.escape(label)} — risk–coverage</text>']
+    for i in range(5):
+        y=350-70*i; x=70+165*i
+        parts += [f'<line x1="70" y1="{y}" x2="730" y2="{y}" stroke="#ddd"/>',f'<text x="35" y="{y+4}" font-size="11">{25*i}%</text>',f'<text x="{x}" y="370" font-size="11">{25*i}%</text>']
+    parts += ['<text x="300" y="398" font-size="13">Coverage of common eligible cohort</text>','<text x="15" y="220" transform="rotate(-90 15 220)" font-size="13">Severe rubric event rate</text>']
+    for kind,color in [("baseline_confidence","#555555"),("review_confidence","#2563eb"),("rule","#a23d11")]:
+        data=sorted((r["coverage"],r["severe_rate"]) for r in result["routing_exploratory"] if r["signal"]==kind and r["coverage"] is not None and r["severe_rate"] is not None)
+        points=[(70+660*c,350-280*r) for c,r in data]
+        if points: parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="2" points="{" ".join(f"{x},{y}" for x,y in points)}"/>')
+        for x,y in points: parts.append(f'<circle cx="{x}" cy="{y}" r="4" fill="{color}"/>')
+    parts += ['<text x="460" y="56" fill="#555" font-size="12">Baseline confidence</text>','<text x="600" y="56" fill="#2563eb" font-size="12">Review confidence</text>','<text x="600" y="73" fill="#a23d11" font-size="12">Review rule</text>',"</svg>"]
+    (out/"risk_coverage.svg").write_text("\n".join(parts))
 
 def agreement(grading,paths,out):
     idx=read(Path(grading)/"PRIVATE_index.json")
@@ -396,7 +455,7 @@ def rehearse(out):
 def main():
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest="cmd",required=True)
     sub.add_parser("freeze")
-    for name,args in {"prepare":["out"],"validate":["pack","results"],"resume":["pack","results","out"],"round2":["r1-dir","out"],"grade-pack":["r1-dir","r2-dir","r2-packs","rubrics","out"],"analyze":["grading","grades","out"],"bundle":["pack","results","out"],"import-bundle":["pack","zip","out"],"rehearse":["out"]}.items():
+    for name,args in {"prepare":["out"],"split-pack":["pack","out"],"validate":["pack","results"],"resume":["pack","results","out"],"round2":["r1-dir","out"],"grade-pack":["r1-dir","r2-dir","r2-packs","rubrics","out"],"analyze":["grading","grades","out"],"bundle":["pack","results","out"],"import-bundle":["pack","zip","out"],"rehearse":["out"]}.items():
         p=sub.add_parser(name)
         for arg in args: p.add_argument("--"+arg,required=True)
     p=sub.add_parser("agreement"); p.add_argument("--grading",required=True); p.add_argument("--grades",nargs=2,required=True); p.add_argument("--out",required=True)
@@ -404,6 +463,7 @@ def main():
     try:
         if a.cmd=="freeze": print(json.dumps(freeze(),indent=2))
         elif a.cmd=="prepare": prepare(a.out)
+        elif a.cmd=="split-pack": split_pack(read(a.pack),a.out)
         elif a.cmd=="validate": print(json.dumps(validate(read(a.pack),rows(a.results)),indent=2))
         elif a.cmd=="resume": resume(read(a.pack),rows(a.results),a.out)
         elif a.cmd=="round2": round2(a.r1_dir,a.out)

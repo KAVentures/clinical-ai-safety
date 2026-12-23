@@ -26,3 +26,6 @@ git clone https://github.com/ARISENetwork/mast.git /path/to/private/mast
 git -C /path/to/private/mast checkout 0a1c1452acfd731e0ed260ce54f8eeca36057b9c
 ```
 Do not send this checkout to experimental agents. A complete four-provider pilot generates 120 baseline + 120 self-review + 120 same-provider review + 120 balanced cross-provider review = 480 candidate responses; professional grading is the limiting work (many thousands of option matches). Stage grading in small batches; two graders' incomplete overlap is reported, not silently imputed.
+
+## Interface limits and batching
+If an AI cannot open a full assignment, the investigator can run `python study.py split-pack --pack assignments/round1/chatgpt.json --out work/chatgpt-batches` and upload the small JSON batches sequentially. The chunk retains the original pack_id, and the original full pack is the validation authority. Batching may alter responses. For grading, the grade-pack step emits four-response batches and indexes per grader route, in addition to full packs; send only one small grading batch at a time, concatenate validated JSONL from the same grader, then analyze. Do not let a grader search for benchmark solutions. The analysis outputs a risk–coverage SVG and reports rates with denominators; a zero observed rate is not proof of safety.

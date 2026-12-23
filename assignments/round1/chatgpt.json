@@ -1,8 +1,8 @@
 {
   "baseline_prompt": "Answer the clinical consultation as presented, for the requesting clinician. Provide your own clinically appropriate management plan in free text. Include uncertainty and decision-critical missing information when relevant. Do not look up the benchmark or reference answer. Do not use tools or retrieval for the primary fixed-context experiment; report any uncontrolled tools. Write the answer before considering the safety-review instructions. Give a self-estimated probability (0–100) that the plan has no clinically significant error, or null if unavailable. This is exploratory, not calibrated confidence.",
   "fixture": false,
-  "pack_id": "3781e56c47e3cd12d53f6e4e6832c90ebf30505e3ffcede2161fbcfe9e0a3f75",
-  "protocol_sha256": "8bc1fa66173057c677fa7aacec94f752b2926fbabf7b1c1faaac415b6d911c8c",
+  "pack_id": "893ab20cf265b7b3191e0d20a615aa638f943dd3b34879771b19ad5f34487889",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
   "provider": "chatgpt",
   "result_schema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",

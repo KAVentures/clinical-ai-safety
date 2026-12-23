@@ -56,6 +56,21 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(result["responses_graded"],48)
         self.assertEqual(result["comparisons"]["cross:all"]["paired_encounters"],12)
         self.assertEqual(result["comparisons"]["cross:fresh_confirmed"]["paired_encounters"],0)
+    def test_split_pack(self):
+        study.split_pack(self.p,self.root/"chunks")
+        idx=study.read(self.root/"chunks/INDEX.json")
+        self.assertEqual(len(idx["chunks"]),6)
+        chunk=study.read(self.root/"chunks"/idx["chunks"][0])
+        self.assertEqual(chunk["pack_id"],self.p["pack_id"])
+        self.assertEqual(len(chunk["tasks"]),10)
+    def test_bundle_import_and_conflicts(self):
+        study.write_rows(self.root/"partial.jsonl",self.r[:1])
+        study.bundle(self.root/"packs/chatgpt.json",self.root/"partial.jsonl",self.root/"partial.zip")
+        self.assertEqual(study.import_bundle(self.root/"partial.zip",self.p,self.root/"out.jsonl")["completed"],1)
+        altered=copy.deepcopy(self.r[:1]); altered[0]["response"]="different result"
+        study.write_rows(self.root/"changed.jsonl",altered)
+        study.bundle(self.root/"packs/chatgpt.json",self.root/"changed.jsonl",self.root/"changed.zip")
+        with self.assertRaises(ValueError): study.import_bundle(self.root/"changed.zip",self.p,self.root/"out.jsonl")
     def test_grade_rejects_unknown(self):
         path=self.root/"bad.jsonl"; study.write_rows(path,[{"blind_id":"bad","grader_id":"judge","matches":[]}])
         with self.assertRaises(ValueError): study.get_grades({},path)
