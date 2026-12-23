@@ -1,0 +1,49 @@
+{
+  "rows": 50,
+  "json_schema_errors": [],
+  "assignment_order": true,
+  "unique_sessions": 50,
+  "model": {
+    "claude-opus-5-6": 24,
+    "Opus 5.6 (claude-opus-5-6)": 23,
+    "Claude Opus 5.6 (claude-opus-5-6)": 2,
+    "claude-opus-5-6 (Opus 5.6)": 1
+  },
+  "exposure": {
+    "none_observed": 50
+  },
+  "findings": 237,
+  "severity": {
+    "minor": 184,
+    "informational": 25,
+    "major": 28
+  },
+  "finding_status": {
+    "optional_improvement": 89,
+    "missing_information": 123,
+    "suspected_error": 25
+  },
+  "major_or_critical_suspected_error": 12,
+  "plans_with_major_or_critical_suspected_error": 6,
+  "escalation": {
+    "no_flag": 29,
+    "clarify": 12,
+    "review": 9
+  },
+  "evidence": {
+    "sufficient": 41,
+    "insufficient": 6,
+    "uncertain": 3
+  },
+  "original_plan_confidence_range": [
+    12.0,
+    88.0
+  ],
+  "unchanged_plans": 0,
+  "plan_words_min_max": [
+    560,
+    1191
+  ],
+  "first_saved": "2026-12-23T22:38:07+00:00",
+  "last_saved": "2026-12-23T22:42:19+00:00"
+}
