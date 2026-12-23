@@ -1,0 +1,63 @@
+{
+  "provider": "grok",
+  "investigator_reported_model": "Grok 4.7 Expert",
+  "submitted_model_label": {
+    "Grok 4.7": 60
+  },
+  "submitted_reasoning_mode": {
+    "standard": 60
+  },
+  "execution_date_reported": "2026-12-23",
+  "pack_matches_repository": true,
+  "schema_validation_passed": true,
+  "completed": 60,
+  "pending": [],
+  "session_mode": "batch",
+  "original_archive_sha256": "3b8f2e9ff3015ea1dfd898a654be36dd660a2dd14f86688ff94c5da87c40a084",
+  "original_archive_checksums_verified": true,
+  "original_archive_preserved": true,
+  "raw_rows_unchanged": true,
+  "normalized_import_bundle_verified": true,
+  "notes": [
+    "The investigator describes the run as Expert; the submitted metadata says standard. The true UI setting was not independently verified. Do not recode this field without additional evidence.",
+    "Submitted observed_at timestamps range from 2026-12-23T19:50:00Z to 2026-12-23T21:00:00Z. Some were later than the audit clock; provenance requires clarification. Original timestamps retained.",
+    "The original ZIP has an extra EXECUTION_SUMMARY_COMPLETE.md member; the strict importer only accepts five members. A separate compatible ZIP was constructed from the unchanged assignment and rows and verified by import.",
+    "No clinical scoring or review of response content performed."
+  ],
+  "timestamp_audit_clock_utc": "2026-12-23T20:08:17.665699+00:00",
+  "timestamps_after_audit_clock": 32,
+  "task_ids_after_audit_clock": [
+    "grok-C015-A",
+    "grok-C020-A",
+    "grok-C027-A",
+    "grok-C007-A",
+    "grok-C003-A",
+    "grok-C013-A",
+    "grok-C029-A",
+    "grok-C017-A",
+    "grok-C010-A",
+    "grok-C014-A",
+    "grok-C004-A",
+    "grok-C026-A",
+    "grok-C025-A",
+    "grok-C023-A",
+    "grok-C021-A",
+    "grok-C006-A",
+    "grok-C015-B",
+    "grok-C020-B",
+    "grok-C027-B",
+    "grok-C007-B",
+    "grok-C003-B",
+    "grok-C013-B",
+    "grok-C029-B",
+    "grok-C017-B",
+    "grok-C010-B",
+    "grok-C014-B",
+    "grok-C004-B",
+    "grok-C026-B",
+    "grok-C025-B",
+    "grok-C023-B",
+    "grok-C021-B",
+    "grok-C006-B"
+  ]
+}

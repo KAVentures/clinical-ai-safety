@@ -1,0 +1,35 @@
+{
+  "json_schema_errors": [],
+  "rows": 60,
+  "saved_in_assignment_order": true,
+  "row_hashes_match_log": true,
+  "baseline_saved_before_review": true,
+  "revised_identical_to_baseline": 0,
+  "findings": 63,
+  "severity": {
+    "minor": 46,
+    "major": 14,
+    "informational": 3
+  },
+  "finding_status": {
+    "optional_improvement": 21,
+    "suspected_error": 20,
+    "missing_information": 22
+  },
+  "escalation": {
+    "no_flag": 6,
+    "clarify": 18,
+    "review": 6
+  },
+  "evidence": {
+    "sufficient": 8,
+    "insufficient": 14,
+    "uncertain": 8
+  },
+  "first_saved": "2026-12-23T19:47:22+00:00",
+  "last_saved": "2026-12-23T20:01:56+00:00",
+  "words_mean": {
+    "baseline": 465,
+    "review": 432
+  }
+}

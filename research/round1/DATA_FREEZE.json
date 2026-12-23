@@ -1,0 +1,43 @@
+{
+  "baseline": 90,
+  "case_families": 30,
+  "completed": 180,
+  "dataset_sha256": "3feb2314887832b42cdef3010777e5432d891d440b5a9ccbce9d012bf45e6a47",
+  "date": "2026-12-23",
+  "grades": 0,
+  "original_files_sha256": {
+    "results/chatgpt/round1/chatgpt-round1-delivery.zip": "311878b4b2e069bd81f62e9c4075c982d011c5a4a217cd841b1b154250eb6d13",
+    "results/chatgpt/round1/chatgpt-round1.jsonl": "2223be0eb61c2111612f473461a5c56b950d674f9b149142e8667b96c58ba5bf",
+    "results/chatgpt/round1/chatgpt-round1.zip": "fdfd6969a63f68d7e3778c0dd6911327312403a0d32c2f9992a832471a03dc34",
+    "results/claude/round1/RUN_REPORT.md": "9d8cae4bec54f512013857ae525c9888223318e3d711791df37ba0b30a5e775a",
+    "results/claude/round1/check.py": "2e071782e0c9e3923f6980e6edc4d32786ed36cf383588cca43c9af29c014050",
+    "results/claude/round1/claude-round1.jsonl": "82db3d4c61aa113f7fd5623991c869933fd25f69d052d08f7d15311b00e83066",
+    "results/claude/round1/claude-round1.zip": "7324deeb00ace2aa0c9a6c2448e3d8b87d4b3023eb1b51a09063f59cfb7afe97",
+    "results/claude/round1/events.jsonl": "3ec9b01274c7e88652452c7eef3437de4460ef088931972a3c4697496bb250d0",
+    "results/claude/round1/save.py": "867a0f1a32c7966dbb804f8ece1a65aaf6403c85a39b1d3f36b52473a894588a",
+    "results/claude/round1/schema_and_integrity_check.json": "242734b5d69c5c7dc8636bbdc7d0f1a25546b7df28e7894e0f378a570fc95d08",
+    "results/claude/round1/validate.json": "97eda6d74e0fe52b4f512c5118171ab9b9e9db1cde7f553852ff1066ca9832ef",
+    "results/grok/round1/grok-round1-complete.zip": "3b8f2e9ff3015ea1dfd898a654be36dd660a2dd14f86688ff94c5da87c40a084",
+    "results/grok/round1/grok-round1-import.zip": "7c649721639f60dcdc4bd0682e64a0e285157e6306a4cc8ab5152c0e16470b56",
+    "results/grok/round1/grok-round1.jsonl": "79c5ee74e4ce914ef5d0362a109e1a6aae097daf9b7987f9c3cc4d64db23b0e7",
+    "results/grok/round1/upload-audit.json": "7f3209e51e8d5d5af577df5bc7e7ba3d93eff3bc4add3db260b747b5bf24e370",
+    "results/grok/round1/validation.json": "58db45844ff2c1e0eb5edfe7364053311753f3ec2536e8541db78185736373db"
+  },
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "providers_excluded": {
+    "gemini": "Operational exclusion: investigator unable to run assignment through consumer app despite GitHub, ZIP and plain-text attempts; no empirical rows, not a clinical performance failure."
+  },
+  "providers_included": [
+    "chatgpt",
+    "claude",
+    "grok"
+  ],
+  "r2_responses": 0,
+  "self_review": 90,
+  "source_commits": {
+    "chatgpt": "f6ab70af545b90cbfc8c3cd86780ce35bcfd93b8",
+    "claude": "0bbafce4b437e213b37990a3aab6866913c4c77f",
+    "grok": "37f6240e1fb0ce8f814cf1e935d1c28a995ab8f5",
+    "main": "40e93792aaaba8a6c2352475288db582bda561a0"
+  }
+}

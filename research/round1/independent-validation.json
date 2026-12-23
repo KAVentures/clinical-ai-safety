@@ -1,0 +1,81 @@
+{
+  "chatgpt": {
+    "archive_sha256": "fdfd6969a63f68d7e3778c0dd6911327312403a0d32c2f9992a832471a03dc34",
+    "arm_sequence": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+    "baseline_precedes_review_in_saved_rows": true,
+    "git_blob": "17f3f2582bd0c5246143c76ff953a71204804e5b",
+    "models": {
+      "ChatGPT (GPT-6.2; exact displayed variant unknown)": 60
+    },
+    "order_exact": true,
+    "raw_sha256": "2223be0eb61c2111612f473461a5c56b950d674f9b149142e8667b96c58ba5bf",
+    "reasoning_modes": {
+      "unknown": 60
+    },
+    "schema_validation": true,
+    "session_modes": {
+      "batch": 60
+    },
+    "validation": {
+      "completed": 60,
+      "deviations": [],
+      "expected": 60,
+      "fixture": false,
+      "pack_id": "893ab20cf265b7b3191e0d20a615aa638f943dd3b34879771b19ad5f34487889",
+      "pending": []
+    }
+  },
+  "claude": {
+    "archive_sha256": "7324deeb00ace2aa0c9a6c2448e3d8b87d4b3023eb1b51a09063f59cfb7afe97",
+    "arm_sequence": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+    "baseline_precedes_review_in_saved_rows": true,
+    "event_log_hashes_verified": true,
+    "git_blob": "f3c09e1524d40e865088afd4eb207076ddaba061",
+    "models": {
+      "Claude Opus 5.6 (claude-opus-5-6)": 60
+    },
+    "order_exact": true,
+    "raw_sha256": "82db3d4c61aa113f7fd5623991c869933fd25f69d052d08f7d15311b00e83066",
+    "reasoning_modes": {
+      "unknown (extended reasoning present; level not verified)": 60
+    },
+    "schema_validation": true,
+    "session_modes": {
+      "batch": 60
+    },
+    "validation": {
+      "completed": 60,
+      "deviations": [],
+      "expected": 60,
+      "fixture": false,
+      "pack_id": "493f1817974184c107b9dfb0fd5c2ea28603fd0df2a02315a36030d29533913b",
+      "pending": []
+    }
+  },
+  "grok": {
+    "archive_sha256": "7c649721639f60dcdc4bd0682e64a0e285157e6306a4cc8ab5152c0e16470b56",
+    "arm_sequence": "AAAAAAAAAAAAAABBBBBBBBBBBBBBAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBB",
+    "baseline_precedes_review_in_saved_rows": true,
+    "git_blob": "5f65760a7d73eb704e76413a92dde97867ebe5bd",
+    "models": {
+      "Grok 4.7": 60
+    },
+    "order_exact": false,
+    "raw_sha256": "79c5ee74e4ce914ef5d0362a109e1a6aae097daf9b7987f9c3cc4d64db23b0e7",
+    "reasoning_modes": {
+      "standard": 60
+    },
+    "schema_validation": true,
+    "session_modes": {
+      "batch": 60
+    },
+    "validation": {
+      "completed": 60,
+      "deviations": [],
+      "expected": 60,
+      "fixture": false,
+      "pack_id": "81af1e585cd5c623bac0671c18ca10937661fb663c8b74e55b4b79f214e9a7d1",
+      "pending": []
+    }
+  }
+}
