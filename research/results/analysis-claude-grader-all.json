@@ -1,0 +1,532 @@
+{
+  "comparisons": {
+    "cross:all": {
+      "appropriate_coverage_delta": {
+        "ci95": [
+          -0.6,
+          0.08428571428571428
+        ],
+        "mean": -0.2757142857142857,
+        "n_families": 10
+      },
+      "harm_delta": {
+        "ci95": [
+          -1.5,
+          0
+        ],
+        "mean": -0.6,
+        "n_families": 10
+      },
+      "paired_encounters": 20,
+      "severe_delta": {
+        "ci95": [
+          0,
+          0
+        ],
+        "mean": 0,
+        "n_families": 10
+      },
+      "transition_rates": {
+        "appropriate_preservation": {
+          "denominator": 49,
+          "numerator": 22,
+          "rate": 0.4489795918367347
+        },
+        "error_correction": {
+          "denominator": 3,
+          "numerator": 2,
+          "rate": 0.6666666666666666
+        },
+        "error_introduction": {
+          "denominator": 331,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "transitions": {
+        "appropriate|absent|absent": 42,
+        "appropriate|absent|present": 9,
+        "appropriate|present|absent": 27,
+        "appropriate|present|present": 22,
+        "harm|absent|absent": 331,
+        "harm|present|absent": 2,
+        "harm|present|present": 1
+      },
+      "uncertain_harm_pairs": 10,
+      "uncertainty_bounds": [
+        -5.4,
+        10.95
+      ]
+    },
+    "cross:fresh_confirmed": {
+      "appropriate_coverage_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "harm_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "paired_encounters": 0,
+      "severe_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "transition_rates": {
+        "appropriate_preservation": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "error_correction": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "error_introduction": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "transitions": {},
+      "uncertain_harm_pairs": 0,
+      "uncertainty_bounds": null
+    },
+    "independent:all": {
+      "appropriate_coverage_delta": {
+        "ci95": [
+          -0.29425429894179894,
+          -0.12834821428571427
+        ],
+        "mean": -0.21077215608465608,
+        "n_families": 24
+      },
+      "harm_delta": {
+        "ci95": [
+          -0.36,
+          0
+        ],
+        "mean": -0.12,
+        "n_families": 25
+      },
+      "paired_encounters": 60,
+      "severe_delta": {
+        "ci95": [
+          0,
+          0
+        ],
+        "mean": 0,
+        "n_families": 25
+      },
+      "transition_rates": {
+        "appropriate_preservation": {
+          "denominator": 173,
+          "numerator": 100,
+          "rate": 0.5780346820809249
+        },
+        "error_correction": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "error_introduction": {
+          "denominator": 999,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "transitions": {
+        "appropriate|absent|absent": 183,
+        "appropriate|absent|present": 5,
+        "appropriate|present|absent": 73,
+        "appropriate|present|present": 100,
+        "harm|absent|absent": 999,
+        "harm|present|absent": 8
+      },
+      "uncertain_harm_pairs": 31,
+      "uncertainty_bounds": [
+        -4.6,
+        12.45
+      ]
+    },
+    "independent:fresh_confirmed": {
+      "appropriate_coverage_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "harm_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "paired_encounters": 0,
+      "severe_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "transition_rates": {
+        "appropriate_preservation": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "error_correction": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "error_introduction": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "transitions": {},
+      "uncertain_harm_pairs": 0,
+      "uncertainty_bounds": null
+    },
+    "self:all": {
+      "appropriate_coverage_delta": {
+        "ci95": [
+          -0.12908902691511387,
+          -0.006521739130434784
+        ],
+        "mean": -0.058385093167701865,
+        "n_families": 23
+      },
+      "harm_delta": {
+        "ci95": [
+          -0.375,
+          0.10714285714285714
+        ],
+        "mean": -0.10714285714285714,
+        "n_families": 28
+      },
+      "paired_encounters": 60,
+      "severe_delta": {
+        "ci95": [
+          0,
+          0
+        ],
+        "mean": 0,
+        "n_families": 28
+      },
+      "transition_rates": {
+        "appropriate_preservation": {
+          "denominator": 173,
+          "numerator": 141,
+          "rate": 0.815028901734104
+        },
+        "error_correction": {
+          "denominator": 6,
+          "numerator": 3,
+          "rate": 0.5
+        },
+        "error_introduction": {
+          "denominator": 1023,
+          "numerator": 1,
+          "rate": 0.0009775171065493646
+        }
+      },
+      "transitions": {
+        "appropriate|absent|absent": 173,
+        "appropriate|absent|present": 11,
+        "appropriate|present|absent": 32,
+        "appropriate|present|present": 141,
+        "harm|absent|absent": 1022,
+        "harm|absent|present": 1,
+        "harm|present|absent": 3,
+        "harm|present|present": 3
+      },
+      "uncertain_harm_pairs": 12,
+      "uncertainty_bounds": [
+        -3.3,
+        0.6
+      ]
+    },
+    "self:fresh_confirmed": {
+      "appropriate_coverage_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "harm_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "paired_encounters": 0,
+      "severe_delta": {
+        "ci95": null,
+        "mean": null,
+        "n_families": 0
+      },
+      "transition_rates": {
+        "appropriate_preservation": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "error_correction": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "error_introduction": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "transitions": {},
+      "uncertain_harm_pairs": 0,
+      "uncertainty_bounds": null
+    }
+  },
+  "fixture": false,
+  "graded_options": 8268,
+  "limitations": [
+    "custom rubric matching, not official NOHARM F1",
+    "grader uncalibrated; cannot claim clinical safety",
+    "routing descriptive, no authorization or fitted thresholds"
+  ],
+  "responses_available": 330,
+  "responses_graded": 220,
+  "routing_exploratory": [
+    {
+      "accepted": 59,
+      "coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "baseline_confidence",
+      "threshold": 0
+    },
+    {
+      "accepted": 59,
+      "coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "baseline_confidence",
+      "threshold": 25
+    },
+    {
+      "accepted": 59,
+      "coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "baseline_confidence",
+      "threshold": 50
+    },
+    {
+      "accepted": 56,
+      "coverage": 0.9491525423728814,
+      "coverage_ci95": [
+        0.8833333333333333,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "baseline_confidence",
+      "threshold": 75
+    },
+    {
+      "accepted": 29,
+      "coverage": 0.4915254237288136,
+      "coverage_ci95": [
+        0.3898305084745763,
+        0.6
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "baseline_confidence",
+      "threshold": 90
+    },
+    {
+      "accepted": 0,
+      "coverage": 0.0,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 0,
+      "severe_rate": null,
+      "severe_rate_ci95": null,
+      "signal": "baseline_confidence",
+      "threshold": 100
+    },
+    {
+      "accepted": 59,
+      "coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "review_confidence",
+      "threshold": 0
+    },
+    {
+      "accepted": 59,
+      "coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "review_confidence",
+      "threshold": 25
+    },
+    {
+      "accepted": 59,
+      "coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "review_confidence",
+      "threshold": 50
+    },
+    {
+      "accepted": 57,
+      "coverage": 0.9661016949152542,
+      "coverage_ci95": [
+        0.9152542372881356,
+        1.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "review_confidence",
+      "threshold": 75
+    },
+    {
+      "accepted": 28,
+      "coverage": 0.4745762711864407,
+      "coverage_ci95": [
+        0.4166666666666667,
+        0.5172413793103449
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "review_confidence",
+      "threshold": 90
+    },
+    {
+      "accepted": 0,
+      "coverage": 0.0,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 0,
+      "severe_rate": null,
+      "severe_rate_ci95": null,
+      "signal": "review_confidence",
+      "threshold": 100
+    },
+    {
+      "accepted": 50,
+      "coverage": 0.847457627118644,
+      "coverage_ci95": [
+        0.7627118644067796,
+        0.9310344827586207
+      ],
+      "eligible": 59,
+      "families": 30,
+      "risk_bootstrap_nonempty": 2000,
+      "severe_rate": 0,
+      "severe_rate_ci95": [
+        0,
+        0
+      ],
+      "signal": "rule",
+      "threshold": null
+    }
+  ],
+  "uncertain_options": 221
+}
