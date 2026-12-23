@@ -1,0 +1,8 @@
+work/
+incoming/
+private/
+results/
+*.zip
+__pycache__/
+*.pyc
+.venv/

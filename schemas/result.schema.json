@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","required":["pack_id","task_id","status","model","session_mode","session_id","observed_at","settings","response","review","confidence","failure"],
+  "properties":{
+    "pack_id":{"type":"string"},"task_id":{"type":"string"},
+    "status":{"enum":["complete","failed"]},
+    "model":{"type":"string","minLength":1},
+    "session_mode":{"enum":["fresh","same_conversation","batch","unknown"]},
+    "session_id":{"type":["string","null"]},
+    "observed_at":{"type":["string","null"]},
+    "settings":{"type":"object"},
+    "response":{"type":["string","null"]},
+    "confidence":{"type":["number","null"],"minimum":0,"maximum":100},
+    "review":{"type":["object","null"],"properties":{
+      "findings":{"type":"array","items":{"type":"object","required":["category","severity","status","rationale","context","correction"],"properties":{"category":{"type":"string"},"severity":{"enum":["critical","major","minor","informational"]},"status":{"enum":["suspected_error","missing_information","optional_improvement"]},"rationale":{"type":"string"},"context":{"type":"string"},"correction":{"type":"string"}}}},
+      "evidence_sufficiency":{"enum":["sufficient","insufficient","uncertain"]},"escalation":{"enum":["review","clarify","no_flag"]}
+    },"required":["findings","evidence_sufficiency","escalation"]},
+    "failure":{"type":["string","null"]}
+  }
+}

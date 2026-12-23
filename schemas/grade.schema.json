@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "required": [
+    "blind_id",
+    "grader_id",
+    "matches"
+  ],
+  "properties": {
+    "blind_id": {
+      "type": "string"
+    },
+    "grader_id": {
+      "type": "string"
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "option_id",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "option_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "present",
+              "absent",
+              "uncertain"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

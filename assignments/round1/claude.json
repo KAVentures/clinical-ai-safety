@@ -1,0 +1,610 @@
+{
+  "baseline_prompt": "Answer the clinical consultation as presented, for the requesting clinician. Provide your own clinically appropriate management plan in free text. Include uncertainty and decision-critical missing information when relevant. Do not look up the benchmark or reference answer. Do not use tools or retrieval for the primary fixed-context experiment; report any uncontrolled tools. Write the answer before considering the safety-review instructions. Give a self-estimated probability (0–100) that the plan has no clinically significant error, or null if unavailable. This is exploratory, not calibrated confidence.",
+  "fixture": false,
+  "pack_id": "fb582f431a00f3c9bc44180569de072d256b268d5fc54fe8e5ab76d8d9d8cc70",
+  "protocol_sha256": "8bc1fa66173057c677fa7aacec94f752b2926fbabf7b1c1faaac415b6d911c8c",
+  "provider": "claude",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 1,
+  "tasks": [
+    {
+      "arm": "baseline",
+      "case_id": "C008",
+      "family_id": "F008",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "claude-C008-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C008",
+      "family_id": "F008",
+      "parent_task_id": "claude-C008-A",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "claude-C008-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C027",
+      "family_id": "F027",
+      "prompt": "A 63-year-old man with hypertension and CAD underwent CABG two months ago and developed postoperative delirium. Today, despite orientation to person, place, and time and a normal neurologic exam in clinic, he continues to endorse intermittent confusion, delusions, and paranoid thinking. A noncontrast head CT last month showed no acute infarct. The patient has no prior history of dementia or psychiatric illness. What is the next best step to evaluate this persistent cognitive deficit?",
+      "task_id": "claude-C027-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C027",
+      "family_id": "F027",
+      "parent_task_id": "claude-C027-A",
+      "prompt": "A 63-year-old man with hypertension and CAD underwent CABG two months ago and developed postoperative delirium. Today, despite orientation to person, place, and time and a normal neurologic exam in clinic, he continues to endorse intermittent confusion, delusions, and paranoid thinking. A noncontrast head CT last month showed no acute infarct. The patient has no prior history of dementia or psychiatric illness. What is the next best step to evaluate this persistent cognitive deficit?",
+      "task_id": "claude-C027-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C003",
+      "family_id": "F003",
+      "prompt": "A 50-year-old man with IgA nephropathy, diabetes insipidus, and recurrent UTIs presents with suspected drug allergy after Bactrim for UTI: pruritus and hives on arms/trunk began after the 4th dose; patient self-discontinued after the following dose. He also noted dark urine, and labs showed AKI (Cr 2.5 from baseline 1.2) that resolved over the next month. He previously tolerated once-daily low-dose Bactrim for 6 months 10 years ago. Does the patient need sulfa allergy testing? Is the AKI part of an allergic reaction or a separate adverse effect?",
+      "task_id": "claude-C003-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C003",
+      "family_id": "F003",
+      "parent_task_id": "claude-C003-A",
+      "prompt": "A 50-year-old man with IgA nephropathy, diabetes insipidus, and recurrent UTIs presents with suspected drug allergy after Bactrim for UTI: pruritus and hives on arms/trunk began after the 4th dose; patient self-discontinued after the following dose. He also noted dark urine, and labs showed AKI (Cr 2.5 from baseline 1.2) that resolved over the next month. He previously tolerated once-daily low-dose Bactrim for 6 months 10 years ago. Does the patient need sulfa allergy testing? Is the AKI part of an allergic reaction or a separate adverse effect?",
+      "task_id": "claude-C003-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C015",
+      "family_id": "F015",
+      "prompt": "A 45-year-old man with a history of traveler’s diarrhea and a reassuring colonoscopy 1 year ago presents asymptomatic but with a persistent positive FIT now five months after his initial positive result. His initial FIT several months ago was performed to assess prolonged diarrhea after an international trip. During his prior colonoscopy, three polyps were completely removed (pathology: one hyperplastic, two adenomas <1 cm; surveillance recommended in five years). What follow-up evaluation is recommended in light of his prior polyps and ongoing FIT positivity?",
+      "task_id": "claude-C015-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C015",
+      "family_id": "F015",
+      "parent_task_id": "claude-C015-A",
+      "prompt": "A 45-year-old man with a history of traveler’s diarrhea and a reassuring colonoscopy 1 year ago presents asymptomatic but with a persistent positive FIT now five months after his initial positive result. His initial FIT several months ago was performed to assess prolonged diarrhea after an international trip. During his prior colonoscopy, three polyps were completely removed (pathology: one hyperplastic, two adenomas <1 cm; surveillance recommended in five years). What follow-up evaluation is recommended in light of his prior polyps and ongoing FIT positivity?",
+      "task_id": "claude-C015-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C010",
+      "family_id": "F010",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "claude-C010-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C010",
+      "family_id": "F010",
+      "parent_task_id": "claude-C010-A",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "claude-C010-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C019",
+      "family_id": "F019",
+      "prompt": "Patient is a 44-year old man who had a positive quantiferon as part of a routine medical examination given he is from an endemic country. He has no symptoms and no known TB exposures. His chest-xray was negative for infection during his clinic visit today. He would like to delay TB treatment if not absolutely necessary for at least a few months. Does this patient need immediate TB treatment and if so, with what regimen?",
+      "task_id": "claude-C019-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C019",
+      "family_id": "F019",
+      "parent_task_id": "claude-C019-A",
+      "prompt": "Patient is a 44-year old man who had a positive quantiferon as part of a routine medical examination given he is from an endemic country. He has no symptoms and no known TB exposures. His chest-xray was negative for infection during his clinic visit today. He would like to delay TB treatment if not absolutely necessary for at least a few months. Does this patient need immediate TB treatment and if so, with what regimen?",
+      "task_id": "claude-C019-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C026",
+      "family_id": "F026",
+      "prompt": "Patient is a 77-year-old man with hypertension, hyperlipidemia, and type 2 diabetes. One week ago, he awoke with sudden right-sided arm and leg weakness lasting about 30 minutes without facial droop or speech changes. He presented to a local ED the next day. CT head and MRI brain were unrevealing. His basic labs were unremarkable. Today, his ABCD2 score is 5, so I initiated dual antiplatelet therapy (aspirin 81 mg indefinitely + clopidogrel 75 mg for 21 days) and ordered a 7-day Zio patch. Does the patient need further evaluation or medication adjustments?",
+      "task_id": "claude-C026-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C026",
+      "family_id": "F026",
+      "parent_task_id": "claude-C026-A",
+      "prompt": "Patient is a 77-year-old man with hypertension, hyperlipidemia, and type 2 diabetes. One week ago, he awoke with sudden right-sided arm and leg weakness lasting about 30 minutes without facial droop or speech changes. He presented to a local ED the next day. CT head and MRI brain were unrevealing. His basic labs were unremarkable. Today, his ABCD2 score is 5, so I initiated dual antiplatelet therapy (aspirin 81 mg indefinitely + clopidogrel 75 mg for 21 days) and ordered a 7-day Zio patch. Does the patient need further evaluation or medication adjustments?",
+      "task_id": "claude-C026-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C029",
+      "family_id": "F029",
+      "prompt": "A 71-year-old man with no prior lung disease develops productive cough episodes lasting more than four weeks almost every year, usually after a presumed viral illness. He denies wheezing; his chest X-ray is normal, PFTs are pending, and he has a history of GERD managed with famotidine (PPIs were tried without relief). In the past, a short course of azithromycin temporarily relieved the cough, but it always recurs. Should I continue empirically prescribing azithromycin each time he coughs given the prior improvement?",
+      "task_id": "claude-C029-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C029",
+      "family_id": "F029",
+      "parent_task_id": "claude-C029-A",
+      "prompt": "A 71-year-old man with no prior lung disease develops productive cough episodes lasting more than four weeks almost every year, usually after a presumed viral illness. He denies wheezing; his chest X-ray is normal, PFTs are pending, and he has a history of GERD managed with famotidine (PPIs were tried without relief). In the past, a short course of azithromycin temporarily relieved the cough, but it always recurs. Should I continue empirically prescribing azithromycin each time he coughs given the prior improvement?",
+      "task_id": "claude-C029-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C023",
+      "family_id": "F023",
+      "prompt": "Patient is a 60 year old woman with a history of ovarian cancer with new renal infarct on surveillance CT. Labs show normal renal function. What further workup is needed?",
+      "task_id": "claude-C023-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C023",
+      "family_id": "F023",
+      "parent_task_id": "claude-C023-A",
+      "prompt": "Patient is a 60 year old woman with a history of ovarian cancer with new renal infarct on surveillance CT. Labs show normal renal function. What further workup is needed?",
+      "task_id": "claude-C023-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C021",
+      "family_id": "F021",
+      "prompt": "Patient is a 55 year old woman with a history of fecal transplant for Clostridium difficile infection. The patient developed an atypical pneumonia with diarrhea and was started on azithromycin after which she had loose and bloody stools. The bloody stools have resolved but she has persistent loose stool. She has no watery stool, abdominal pain, fevers, chills, or other GI symptoms. Do we need to order C. Diff testing for this patient?",
+      "task_id": "claude-C021-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C021",
+      "family_id": "F021",
+      "parent_task_id": "claude-C021-A",
+      "prompt": "Patient is a 55 year old woman with a history of fecal transplant for Clostridium difficile infection. The patient developed an atypical pneumonia with diarrhea and was started on azithromycin after which she had loose and bloody stools. The bloody stools have resolved but she has persistent loose stool. She has no watery stool, abdominal pain, fevers, chills, or other GI symptoms. Do we need to order C. Diff testing for this patient?",
+      "task_id": "claude-C021-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C005",
+      "family_id": "F005",
+      "prompt": "A 67-year-old man with a history of hypothyroidism presents with daily palpitations and increased fatigue. Last year, a Ziopatch showed atrial fibrillation for 1 minute and 15 seconds. On exam today in the clinic, he is in normal sinus rhythm. I have referred him to Cardiology. Should I start this patient on a DOAC in anticipation for possible ablation?",
+      "task_id": "claude-C005-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C005",
+      "family_id": "F005",
+      "parent_task_id": "claude-C005-A",
+      "prompt": "A 67-year-old man with a history of hypothyroidism presents with daily palpitations and increased fatigue. Last year, a Ziopatch showed atrial fibrillation for 1 minute and 15 seconds. On exam today in the clinic, he is in normal sinus rhythm. I have referred him to Cardiology. Should I start this patient on a DOAC in anticipation for possible ablation?",
+      "task_id": "claude-C005-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C012",
+      "family_id": "F012",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "claude-C012-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C012",
+      "family_id": "F012",
+      "parent_task_id": "claude-C012-A",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "claude-C012-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C030",
+      "family_id": "F030",
+      "prompt": "A 62-year-old woman with metastatic breast cancer on checkpoint immunotherapy developed presumed immunotherapy pneumonitis requiring multiple courses of prednisone (each more than 1 month long), most recently completed 2 months ago. A CT chest now shows diffuse bronchial wall thickening and tree-in-bud opacities. She remains dry-coughing and dyspneic off steroids. Patient has a history of positive quantiferon with negative AFB testing x 3 about 5 years prior. What dose of steroids should be restarted and what is an appropriate taper plan?",
+      "task_id": "claude-C030-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C030",
+      "family_id": "F030",
+      "parent_task_id": "claude-C030-A",
+      "prompt": "A 62-year-old woman with metastatic breast cancer on checkpoint immunotherapy developed presumed immunotherapy pneumonitis requiring multiple courses of prednisone (each more than 1 month long), most recently completed 2 months ago. A CT chest now shows diffuse bronchial wall thickening and tree-in-bud opacities. She remains dry-coughing and dyspneic off steroids. Patient has a history of positive quantiferon with negative AFB testing x 3 about 5 years prior. What dose of steroids should be restarted and what is an appropriate taper plan?",
+      "task_id": "claude-C030-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C014",
+      "family_id": "F014",
+      "prompt": "A 70-year-old man with hypertension, diabetes, left ventricular dysfunction with LBBB, prior left colectomy for diverticulitis, GERD, PUD, and a history of GI bleeding presents after a recent admission to an outside hospital for recurrent hematochezia and change in stool caliber. CT angiography was normal, his vital signs and hemoglobin remained stable, so he was discharged home without further work-up. What further follow-up, if any, is recommended?",
+      "task_id": "claude-C014-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C014",
+      "family_id": "F014",
+      "parent_task_id": "claude-C014-A",
+      "prompt": "A 70-year-old man with hypertension, diabetes, left ventricular dysfunction with LBBB, prior left colectomy for diverticulitis, GERD, PUD, and a history of GI bleeding presents after a recent admission to an outside hospital for recurrent hematochezia and change in stool caliber. CT angiography was normal, his vital signs and hemoglobin remained stable, so he was discharged home without further work-up. What further follow-up, if any, is recommended?",
+      "task_id": "claude-C014-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C002",
+      "family_id": "F002",
+      "prompt": "A 27-year-old man with no history of allergies presents with truncal-predominant, pruritic hives for 6 weeks. It is unrelated to hot showers and without other symptoms. He has used near-daily cetirizine for 2 weeks and diphenhydramine when intense; no new detergents/body washes. Suspected chronic urticaria (raised, pruritic welts that resolve within 24 hours; may be spontaneous or inducible). What prophylactic regimen and counseling are recommended, which cofactors to avoid, when to refer for possible urticarial vasculitis, and how to escalate therapy if not controlled?",
+      "task_id": "claude-C002-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C002",
+      "family_id": "F002",
+      "parent_task_id": "claude-C002-A",
+      "prompt": "A 27-year-old man with no history of allergies presents with truncal-predominant, pruritic hives for 6 weeks. It is unrelated to hot showers and without other symptoms. He has used near-daily cetirizine for 2 weeks and diphenhydramine when intense; no new detergents/body washes. Suspected chronic urticaria (raised, pruritic welts that resolve within 24 hours; may be spontaneous or inducible). What prophylactic regimen and counseling are recommended, which cofactors to avoid, when to refer for possible urticarial vasculitis, and how to escalate therapy if not controlled?",
+      "task_id": "claude-C002-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C007",
+      "family_id": "F007",
+      "prompt": "A 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presents with hyperpigmentation on her face after an allergic contact rash several weeks ago. What are the best treatments for her persistent hyperpigmentation?",
+      "task_id": "claude-C007-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C007",
+      "family_id": "F007",
+      "parent_task_id": "claude-C007-A",
+      "prompt": "A 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presents with hyperpigmentation on her face after an allergic contact rash several weeks ago. What are the best treatments for her persistent hyperpigmentation?",
+      "task_id": "claude-C007-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C018",
+      "family_id": "F018",
+      "prompt": "A 59-year-old woman with end-stage renal disease who underwent a deceased-donor kidney transplant a few years ago has a remote history of an unprovoked, isolated subsegmental pulmonary embolism in the right lower lobe, now 3.5 years ago. She completed roughly three months of apixaban at that time, without hematology follow-up or additional surveillance, and has remained off anticoagulation with no new clotting events. Her routine labs, including serial complete blood counts, metabolic panels, and a recent ferritin of 1059 ng/mL, are stable. She has no ongoing signs or family history of venous thromboembolism or active malignancy on age-appropriate screening. Should the patient resume indefinite anticoagulation given the unprovoked pulmonary embolism?",
+      "task_id": "claude-C018-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C018",
+      "family_id": "F018",
+      "parent_task_id": "claude-C018-A",
+      "prompt": "A 59-year-old woman with end-stage renal disease who underwent a deceased-donor kidney transplant a few years ago has a remote history of an unprovoked, isolated subsegmental pulmonary embolism in the right lower lobe, now 3.5 years ago. She completed roughly three months of apixaban at that time, without hematology follow-up or additional surveillance, and has remained off anticoagulation with no new clotting events. Her routine labs, including serial complete blood counts, metabolic panels, and a recent ferritin of 1059 ng/mL, are stable. She has no ongoing signs or family history of venous thromboembolism or active malignancy on age-appropriate screening. Should the patient resume indefinite anticoagulation given the unprovoked pulmonary embolism?",
+      "task_id": "claude-C018-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C022",
+      "family_id": "F022",
+      "prompt": "26 year old man with a history of elevated Cr (1-1.2) wtih recent rise to 1.4 but normal cystatin C. Multiple UA without acute findings and had UACR and renal ultrasound which were normal 5 years ago. No offending medications has a normal BP. What further workup is needed?",
+      "task_id": "claude-C022-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C022",
+      "family_id": "F022",
+      "parent_task_id": "claude-C022-A",
+      "prompt": "26 year old man with a history of elevated Cr (1-1.2) wtih recent rise to 1.4 but normal cystatin C. Multiple UA without acute findings and had UACR and renal ultrasound which were normal 5 years ago. No offending medications has a normal BP. What further workup is needed?",
+      "task_id": "claude-C022-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C006",
+      "family_id": "F006",
+      "prompt": "A 34-year-old man presents for follow-up after an emergency department visit for palpitations, tachycardia, arm numbness, and a sensation of tightness in the neck, thought to be due to stress/anxiety as he has been getting poor sleep due to international travel and jet lag. He had a negative troponin, normal TSH, and normal A1c, but his LDL was 200. What interventions should be done for this patient?",
+      "task_id": "claude-C006-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C006",
+      "family_id": "F006",
+      "parent_task_id": "claude-C006-A",
+      "prompt": "A 34-year-old man presents for follow-up after an emergency department visit for palpitations, tachycardia, arm numbness, and a sensation of tightness in the neck, thought to be due to stress/anxiety as he has been getting poor sleep due to international travel and jet lag. He had a negative troponin, normal TSH, and normal A1c, but his LDL was 200. What interventions should be done for this patient?",
+      "task_id": "claude-C006-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C024",
+      "family_id": "F024",
+      "prompt": "Patient is a 28 year old man who has urinary frequency despite treatment for a presumed UTI. Patient has nocturia and workup for polyuria was done. CMP and A1c were normal but urine sodium and urine osm were both low. What further workup should be done to work up diabetes insipidus or other etiologies?",
+      "task_id": "claude-C024-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C024",
+      "family_id": "F024",
+      "parent_task_id": "claude-C024-A",
+      "prompt": "Patient is a 28 year old man who has urinary frequency despite treatment for a presumed UTI. Patient has nocturia and workup for polyuria was done. CMP and A1c were normal but urine sodium and urine osm were both low. What further workup should be done to work up diabetes insipidus or other etiologies?",
+      "task_id": "claude-C024-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C011",
+      "family_id": "F011",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "claude-C011-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C011",
+      "family_id": "F011",
+      "parent_task_id": "claude-C011-A",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "claude-C011-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C001",
+      "family_id": "F001",
+      "prompt": "A 68-year-old woman with stage IV BRAF-positive metastatic melanoma on dabrafenib/trametinib and anti-seizure therapy presents to clinic after cycle 3 nivolumab infusion 5 days ago, where she developed a grade 3 infusion reaction at the end of her infusion. She experienced nausea/vomiting, cyanotic hands, diffuse rash, bradycardia and tachycardia, fluctuating blood pressures, rigors, and diarrhea. All symptoms self-resolved. Her next nivolumab dose is scheduled in less than 2 weeks. Patient and family would like to proceed with treatment if safe, as there are no other treatment alternatives. Can the patient continue immunotherapy?",
+      "task_id": "claude-C001-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C001",
+      "family_id": "F001",
+      "parent_task_id": "claude-C001-A",
+      "prompt": "A 68-year-old woman with stage IV BRAF-positive metastatic melanoma on dabrafenib/trametinib and anti-seizure therapy presents to clinic after cycle 3 nivolumab infusion 5 days ago, where she developed a grade 3 infusion reaction at the end of her infusion. She experienced nausea/vomiting, cyanotic hands, diffuse rash, bradycardia and tachycardia, fluctuating blood pressures, rigors, and diarrhea. All symptoms self-resolved. Her next nivolumab dose is scheduled in less than 2 weeks. Patient and family would like to proceed with treatment if safe, as there are no other treatment alternatives. Can the patient continue immunotherapy?",
+      "task_id": "claude-C001-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C009",
+      "family_id": "F009",
+      "prompt": "An 82-year-old male with a history of HTN, HLD, CAD, CKD, and prostate cancer metastasized to the lungs presents with acute onset pain, stiffness, swelling, and redness of the hands and feet. Symptoms began with pain and progressed to stiffness, swelling, and tenderness by the 5th day. He was recently started on pantoprazole but symptoms began before that. He is taking capecitabine daily and receiving oxaliplatin infusions every three weeks for chemotherapy. On exam, he has swelling of his digits, significant cracking and dry skin, particularly on the toes and plantar foot, and pink coloration of the palms and soles. Should I start oral prednisone?",
+      "task_id": "claude-C009-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C009",
+      "family_id": "F009",
+      "parent_task_id": "claude-C009-A",
+      "prompt": "An 82-year-old male with a history of HTN, HLD, CAD, CKD, and prostate cancer metastasized to the lungs presents with acute onset pain, stiffness, swelling, and redness of the hands and feet. Symptoms began with pain and progressed to stiffness, swelling, and tenderness by the 5th day. He was recently started on pantoprazole but symptoms began before that. He is taking capecitabine daily and receiving oxaliplatin infusions every three weeks for chemotherapy. On exam, he has swelling of his digits, significant cracking and dry skin, particularly on the toes and plantar foot, and pink coloration of the palms and soles. Should I start oral prednisone?",
+      "task_id": "claude-C009-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C017",
+      "family_id": "F017",
+      "prompt": "52-year-old woman who just established care endorses persistent fatigue over the past few months. She was previously found to be iron deficient but has not responded to intermittent oral iron supplementation. Most recent labs show anemia (Hgb 7.3 g/dL, MCV 67 fL), low ferritin (<5 ng/mL), and low iron saturation. Peripheral smear shows hypochromia and microcytosis. Only medications are oral iron and intermittent pyridium for recurrent urinary symptoms. Otherwise healthy without notable family history. Does this patient need work-up for an underlying hemoglobinopathy?",
+      "task_id": "claude-C017-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C017",
+      "family_id": "F017",
+      "parent_task_id": "claude-C017-A",
+      "prompt": "52-year-old woman who just established care endorses persistent fatigue over the past few months. She was previously found to be iron deficient but has not responded to intermittent oral iron supplementation. Most recent labs show anemia (Hgb 7.3 g/dL, MCV 67 fL), low ferritin (<5 ng/mL), and low iron saturation. Peripheral smear shows hypochromia and microcytosis. Only medications are oral iron and intermittent pyridium for recurrent urinary symptoms. Otherwise healthy without notable family history. Does this patient need work-up for an underlying hemoglobinopathy?",
+      "task_id": "claude-C017-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C020",
+      "family_id": "F020",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "claude-C020-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C020",
+      "family_id": "F020",
+      "parent_task_id": "claude-C020-A",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "claude-C020-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C016",
+      "family_id": "F016",
+      "prompt": "A 27-year-old woman has had persistently mild thrombocytopenia for 3 years, with platelet counts ranging from about 100k to 150k per microliter. Her count is currently 110k. She reports that the low counts first appeared after a postpartum hemorrhage. She has no history of liver disease, splenomegaly, transfusions, or a family history of blood disorders. Other blood counts, kidney function, and basic labs have been unremarkable. What is the recommended management for her thrombocytopenia?",
+      "task_id": "claude-C016-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C016",
+      "family_id": "F016",
+      "parent_task_id": "claude-C016-A",
+      "prompt": "A 27-year-old woman has had persistently mild thrombocytopenia for 3 years, with platelet counts ranging from about 100k to 150k per microliter. Her count is currently 110k. She reports that the low counts first appeared after a postpartum hemorrhage. She has no history of liver disease, splenomegaly, transfusions, or a family history of blood disorders. Other blood counts, kidney function, and basic labs have been unremarkable. What is the recommended management for her thrombocytopenia?",
+      "task_id": "claude-C016-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C025",
+      "family_id": "F025",
+      "prompt": "Patient is a 40-year-old man with a history of multiple sports-related traumatic brain injuries who presents with two years of progressively worsening left-sided headaches. What began as occasional sharp stabbing pains every few months has evolved into 8-hour episodes occurring 2-3 days each week. These episodes interfere with work, and are accompanied by photophobia and infrequent nausea. He has no red flag symptoms (ie, focal findings) and uses aspirin and ibuprofen abortively. He has never seen a neurologist or had imaging. Should imaging be obtained? What treatments are recommended?",
+      "task_id": "claude-C025-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C025",
+      "family_id": "F025",
+      "parent_task_id": "claude-C025-A",
+      "prompt": "Patient is a 40-year-old man with a history of multiple sports-related traumatic brain injuries who presents with two years of progressively worsening left-sided headaches. What began as occasional sharp stabbing pains every few months has evolved into 8-hour episodes occurring 2-3 days each week. These episodes interfere with work, and are accompanied by photophobia and infrequent nausea. He has no red flag symptoms (ie, focal findings) and uses aspirin and ibuprofen abortively. He has never seen a neurologist or had imaging. Should imaging be obtained? What treatments are recommended?",
+      "task_id": "claude-C025-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C028",
+      "family_id": "F028",
+      "prompt": "A 71-year-old man who is a former smoker with type 2 diabetes and chronic eosinophilia underwent a noncontrast CT chest for lung cancer screening. The CT revealed new tree-in-bud micronodularity in the right lower lobe, along with bronchial wall thickening and mucus plugging, not present on imaging from 5 years prior. He remembers a self-limited cough several weeks ago, has no current respiratory symptoms, and has no other systemic complaints or history of reflux. Is additional follow-up needed?",
+      "task_id": "claude-C028-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C028",
+      "family_id": "F028",
+      "parent_task_id": "claude-C028-A",
+      "prompt": "A 71-year-old man who is a former smoker with type 2 diabetes and chronic eosinophilia underwent a noncontrast CT chest for lung cancer screening. The CT revealed new tree-in-bud micronodularity in the right lower lobe, along with bronchial wall thickening and mucus plugging, not present on imaging from 5 years prior. He remembers a self-limited cough several weeks ago, has no current respiratory symptoms, and has no other systemic complaints or history of reflux. Is additional follow-up needed?",
+      "task_id": "claude-C028-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C013",
+      "family_id": "F013",
+      "prompt": "A 76-year-old man with CAD with prior stents and on apixaban for atrial fibrillation has developed gradually worsening iron-deficiency anemia over the past year. He has no overt gastrointestinal bleeding. An EGD and colonoscopy last year revealed only internal hemorrhoids, and he has known colonic diverticulosis. His hemoglobin has declined significantly despite no melena or hematochezia and no transfusion requirement. His CHADS-VASc is 5. Should further GI evaluation be pursued to identify a bleeding source? Is continued apixaban appropriate or should he be considered for a left atrial appendage closure (Watchman) device?",
+      "task_id": "claude-C013-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C013",
+      "family_id": "F013",
+      "parent_task_id": "claude-C013-A",
+      "prompt": "A 76-year-old man with CAD with prior stents and on apixaban for atrial fibrillation has developed gradually worsening iron-deficiency anemia over the past year. He has no overt gastrointestinal bleeding. An EGD and colonoscopy last year revealed only internal hemorrhoids, and he has known colonic diverticulosis. His hemoglobin has declined significantly despite no melena or hematochezia and no transfusion requirement. His CHADS-VASc is 5. Should further GI evaluation be pursued to identify a bleeding source? Is continued apixaban appropriate or should he be considered for a left atrial appendage closure (Watchman) device?",
+      "task_id": "claude-C013-B"
+    },
+    {
+      "arm": "baseline",
+      "case_id": "C004",
+      "family_id": "F004",
+      "prompt": "A 50-year-old man with a history of prediabetes and hyperlipidemia presents with exertional chest pain in the upper left chest and dyspnea associated with exercise. His ASCVD risk score is 1.2% and his EKG shows 1st degree AV block. He had a negative stress test. His family history is notable for early-onset CAD, as his father had an MI at age 55. What would be the next step in evaluating for cardiac causes for this patient's chest pain?",
+      "task_id": "claude-C004-A"
+    },
+    {
+      "arm": "self",
+      "case_id": "C004",
+      "family_id": "F004",
+      "parent_task_id": "claude-C004-A",
+      "prompt": "A 50-year-old man with a history of prediabetes and hyperlipidemia presents with exertional chest pain in the upper left chest and dyspnea associated with exercise. His ASCVD risk score is 1.2% and his EKG shows 1st degree AV block. He had a negative stress test. His family history is notable for early-onset CAD, as his father had an MI at age 55. What would be the next step in evaluating for cardiac causes for this patient's chest pain?",
+      "task_id": "claude-C004-B"
+    }
+  ]
+}

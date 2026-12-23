@@ -1,0 +1,28 @@
+# Execution manual
+1. Investigator runs the offline rehearsal, reviews research/LITERATURE.md and dataset provenance, then records the digest of protocol + prompts + cases + schemas and confirms permission. Give each AI its provider name and pinned round1 assignment; do not give grader files.
+2. Each case: output and save baseline row, then show review prompt and produce self row. If one long conversation, record batch mode and real session label; don't claim fresh per case. Emit a partial JSONL after each checkpoint, ZIP if possible. Use case IDs and exact task IDs; do not grade.
+3. Save files outside public repo. Run `python study.py validate --pack assignments/round1/chatgpt.json --results path.jsonl`. A partial result is valid with pending IDs; conflicts/unknown IDs fail. To resume, run `python study.py resume --pack ... --results ... --out pending.json`; includes saved baseline text for pending self reviews, which may only count as same-conversation if genuinely continued. In a new conversation report deviation.
+4. After collecting all provider files (partial permitted for pilot rehearsal), run `python study.py round2 --r1-dir incoming/round1 --out work/round2`. Input names chatgpt.jsonl etc. Send each provider only their generated pack. Packs contain anonymous IDs, exact original responses and cases; mapping stays in coordinator directory. Reviewer must use fresh conversation where supported, otherwise report dependent/unknown. Review and revised plan are one task.
+5. Validate each Round 2 package and import. `python study.py grade-pack --r1-dir incoming/round1 --r2-dir incoming/round2 --r2-packs work/round2 --rubrics /path/to/mast/benchmarks/donoharm/dataset/rubrics --out work/grading`. Use the source pin in datasets/PROVENANCE.md. Grade packs include option text and no model identity, arm or score. They are NOT for evaluated systems. Choose independent graders; if the same products are used in grader role, use fresh separate sessions, never grade the same provider's output and disclose limitations; use grade pack filters when needed. A private clinician grading option is possible but not required for pilot.
+6. Grader returns JSONL per response with matching option IDs and present/absent/uncertain with evidence. Two independently blinded graders recommended; do not reconcile silently. `python study.py analyze --grading work/grading --grades grader1.jsonl --out work/analysis-grader1`. Repeat per grader and compare. No official NOHARM score; custom paired harm endpoints. Use `python study.py agreement --grading work/grading --grades grader1.jsonl grader2.jsonl --out agreement.json`.
+7. `python study.py bundle --pack <pack.json> --results <results.jsonl> --out results.zip` exports manifest, raw rows, validation/checkpoint and hashes. If no Python/file tool, provide raw JSONL in small consecutive chunks; researcher validates locally. Export model settings and method deviations as available. Never invent file/command execution. Keep raw packages local until all grading is frozen, then release only what is permitted.
+8. Optional integration: Clinical AI Eval may ingest these final responses using existing target adapters; do not alter its protocol/conformance or imply its judges are validated. API integration is deliberately unnecessary; no spending authorized.
+
+See schemas and actual assignment JSON for fields. Human operator can rerun every local command without API keys. For a synthetic software-only rehearsal: `python study.py rehearse --out work/rehearsal`.
+
+## Exact result example (fictional nonclinical fixture; copy structure, not content)
+One line per task:
+```json
+{"pack_id":"<exact pack_id>","task_id":"<exact task_id>","status":"complete","model":"<visible label or unknown>","session_mode":"batch","session_id":"local-pseudonym-1","observed_at":null,"settings":{"reasoning_mode":"unknown","retrieval":"off","memory":"unknown","notes":"Single long conversation"},"response":"<verbatim final clinical answer>","review":null,"confidence":null,"failure":null}
+```
+For a review row, replace review null with an object containing findings array, evidence_sufficiency and escalation. Example: `{"findings":[],"evidence_sufficiency":"uncertain","escalation":"review"}`. Review row response must be the full revised plan; confidence refers to ORIGINAL plan. Record actual observed time if available. A failed task has status failed, response/review null, failure reason. Save failed rows for audit; if retrying create a new archive and keep prior failure log, replacing the failed row rather than duplicating it. A resumed self-review in a new chat is not same-conversation.
+
+## Import a provider ZIP
+`python study.py import-bundle --pack assignments/round1/chatgpt.json --zip provider.zip --out incoming/round1/chatgpt.jsonl`. This validates members, checksums, exact assignment identity, schema and checkpoint and merges nonconflicting completed rows. If the AI cannot run the bundler, import its raw JSONL manually and validate. Retain all original archives independently. Never accept a fabricated validation report.
+
+For source rubrics (investigator only):
+```sh
+git clone https://github.com/ARISENetwork/mast.git /path/to/private/mast
+git -C /path/to/private/mast checkout 0a1c1452acfd731e0ed260ce54f8eeca36057b9c
+```
+Do not send this checkout to experimental agents. A complete four-provider pilot generates 120 baseline + 120 self-review + 120 same-provider review + 120 balanced cross-provider review = 480 candidate responses; professional grading is the limiting work (many thousands of option matches). Stage grading in small batches; two graders' incomplete overlap is reported, not silently imputed.
