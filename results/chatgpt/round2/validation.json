@@ -1,0 +1,209 @@
+{
+  "pack_id": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "expected": 50,
+  "completed": 50,
+  "pending": [],
+  "deviations": [
+    {
+      "task_id": "Rde3e9da7293ded9eb74194be",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rbc176eb62d2d6d12f9b23365",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R831d578e2f3e67b319888e5e",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rff37f74ec6c3fe30dcaccd2d",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rfe3cf7094b00b0ee5dc8b7ea",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rfcd35fa8d0508b4eee74a399",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R03b6dd92f109945e88e7842f",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R21a144adcb60e5de80374141",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R59a329991b32fa1ec3ae3e62",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R6ac6343b4d174d7c364135d7",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R0066e8d9c88cc7af1aa09379",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Re5dcc202ddbdef4ee4b2da0a",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R4321d80c777848d576eb020c",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rea4bd8588c6455b53f4a9352",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R0a9c5a5f48b080bc7fb58f07",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R3f5ca057f54e385ff6f30dbe",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R5bdcd7093872476a8a04ffe0",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R68906ccb402a5a554f44f7c2",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R705fa7edc2a9503649864cba",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rf5e86da30fad2d52563b9337",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R6795075ab456dbf14ebaefe7",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R5494abc12fbc14f3a180c703",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R81df724555cf77679f1b33ff",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R43a33dea99ed73abbed3d192",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rc4446b57f6c8e766ae86bc3a",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R946b82394fe2e87a0b646427",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rdfbfe62249371eec0d574933",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rce4c95a586333652c0b6edda",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R837cf0323e24d6fccaf1fc6e",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R7e383c96e6ba33bd0be225f2",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R37986db0b947d4ede0c5366c",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R66c8f50bede837969f8d99e3",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R23d20440f8091725f74ba295",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rf35526b8caf29ee896343003",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R23c8e87512267cf8d8fede5b",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R9c8977b00d24758b52ac082b",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R0f473640fc213234d2399434",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rd284c1edfd5847aad36ddda3",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R83a1006e97a1848d3f2bd48c",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rdb95be95d2b4bec3f103bd98",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Re5f4ddcc7cfc53b116d96f11",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R813c2fba0b3105eb0136573c",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R7fa6fa0c0f1eeabdcf73e801",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R54de066ff3c7b4d004212d77",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rcc53eea6f5ea1ba993e555a2",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R072056e45bb4a5145ab349e1",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R8db666868e8024b749cfbeee",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rc9b85f620ef7a1cc1f24e074",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "R32873ea91b6d2ac09f86c0e5",
+      "reason": "fresh review unverified"
+    },
+    {
+      "task_id": "Rfb6cae52393eeb6a1e01c5e4",
+      "reason": "fresh review unverified"
+    }
+  ],
+  "fixture": false
+}
