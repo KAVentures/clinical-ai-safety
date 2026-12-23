@@ -50,18 +50,17 @@
     "batch-048.json",
     "batch-049.json",
     "batch-050.json",
-    "batch-051.json"
-  ],
-  "pending_batches": [
+    "batch-051.json",
     "batch-052.json",
     "batch-053.json",
     "batch-054.json",
     "batch-055.json"
   ],
-  "completed_responses": 204,
+  "pending_batches": [],
+  "completed_responses": 220,
   "expected_responses": 220,
-  "completed_matches": 7687,
+  "completed_matches": 8291,
   "expected_matches": 8291,
   "format_errors": [],
-  "grades_sha256": "5acf82cd6a5896dce0c76b7b14507c029225caf08c7cbdfec7c642a1ff488eac"
+  "grades_sha256": "de660884c73d50d281ad4923f6d490da77c6964a4d3840ff431e369b5ac0f4a3"
 }
