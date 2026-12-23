@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-23",
+  "completed": 150,
+  "same_provider_reviews": 90,
+  "cross_provider_reviews": 60,
+  "gemini_unexecuted": 30,
+  "grades": 0,
+  "merge_commit": "133ea04c70b8d1aac9c89521c1d138d7247b08eb",
+  "source_commits": {
+    "chatgpt": "2bb8c34daef1dc64f3b681215a651dd27b7bec39",
+    "claude": "9f4d72b587496774a7f1bf097898bc2bea00b7af",
+    "grok": "969e8657f5d3f6e5fae7b6b0413f724448890ec9"
+  },
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "session_modes": {
+    "chatgpt": [
+      "batch"
+    ],
+    "claude": [
+      "fresh"
+    ],
+    "grok": [
+      "batch"
+    ]
+  },
+  "files_sha256": {
+    "results/chatgpt/round2/EXECUTION_REPORT.md": "529b02fad2c433363aaac2c7a112bc9cbf0286f3608ca9c8712ef868d736b545",
+    "results/chatgpt/round2/chatgpt-round2.jsonl": "e8fbe23846d15877a42b6a38087c74bbdd83f39b34ec4d42f483945db8198d36",
+    "results/chatgpt/round2/chatgpt-round2.zip": "f053857ec22246b7ccf24c8f39e45cfe4ef108c37db913ba135b022d22ed0ab5",
+    "results/chatgpt/round2/checkpoint.json": "696f0ad3c90ba7c711ea30785e7df22c3ba9187029e704c1063a5416e1aed57e",
+    "results/chatgpt/round2/validation.json": "fb264047d5b379546287348571250efe1ff9a130dd7d1e7a518f72a419011a9a",
+    "results/claude/round2/INSTRUCTIONS.md": "3d8205d96c3cd0227c9f60e5938954885f3403f4d84ea5f8232372c91dd43f6c",
+    "results/claude/round2/RUN_REPORT.md": "31e33a9fdfc2d17411022a2f09e6626c5bc8a48d43b1b4c331a63b299e97e474",
+    "results/claude/round2/assemble.py": "9e9eccab08deb0487a28576ce3ec7d5907d02458441cb6e15bc7d267cc8bc192",
+    "results/claude/round2/checkpoint-pending.json": "5848a61fbfba2fef379ae35821624a964498cf2c1570bd77f33a5661fa0abad2",
+    "results/claude/round2/claude-round2.jsonl": "1496f8b03571f207d5547ef6faefa4b11cee410d3ddeac3ba7fdde0041ad5af7",
+    "results/claude/round2/claude-round2.zip": "9105876f0d3e950304187880bf4402aee0933c7dc7a543299bcb61b953e6e759",
+    "results/claude/round2/save_review.py": "07da72374c9ea52cef0afae417116bd2b473b85fb3875f5e2ca0bd2ecee28ee9",
+    "results/claude/round2/schema_and_integrity_check.json": "72889908b527c380bc0a350a2cb1856ac953054c8259d3fd4625e4081f421843",
+    "results/claude/round2/validate.json": "df46cb4f7a79c283eaa9006eea3b324a9de3b9f0a263d54cd2242f0a3f5f3d2d",
+    "results/grok/round2/EXECUTION_SUMMARY_ROUND2.md": "4f3ddbc5ccee022781c571a4f8c0dac2e36d42794ad15c30d36083a44e78bb05",
+    "results/grok/round2/IMPORT_VALIDATION.md": "24ff2fd6656a165dce41aa31d5a46433c0f2f864adb3d0a029537d7450eac261",
+    "results/grok/round2/SHA256SUMS": "0708f4cbf5d1b82dbe2667369f2adae7552a4ed93d8c0046012a46e1ed7f2c4c",
+    "results/grok/round2/checkpoint.json": "696f0ad3c90ba7c711ea30785e7df22c3ba9187029e704c1063a5416e1aed57e",
+    "results/grok/round2/grok-round2.jsonl": "5480dbe0c8d141386546a304de5b28db2b4b8fead9a6995517faafb6e03f7068",
+    "results/grok/round2/grok-round2.zip": "347335bd6271d7eca8f4a3d6244766c7a83f4b40bb52dfb80ca35bd1cf095a9a",
+    "results/grok/round2/independent-validation.json": "0417521153be029f68676b6c821b1f45c07a74c87750a384bb19ef63c5e4f35d",
+    "results/grok/round2/pack.json": "60fb72bce1a5f97c700f8d7ec89cabf91861b9ce86e6b0a80c8b0c23be03aa0c",
+    "results/grok/round2/results.jsonl": "5480dbe0c8d141386546a304de5b28db2b4b8fead9a6995517faafb6e03f7068",
+    "results/grok/round2/validation.json": "6ae70d40f4f3dd82ba26410189c523f2ac0b7c5771ac84a37790880016bc420e"
+  }
+}
