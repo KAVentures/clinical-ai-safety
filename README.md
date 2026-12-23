@@ -1,7 +1,7 @@
 # Clinical AI Safety
 API-free research harness for evaluating clinical safety reviews across consumer AI systems. Not medical advice, clinical clearance, a validated safety SDK, or an official NOHARM submission. Separate from [Clinical AI Eval](https://github.com/KAVentures/clinical-ai-eval).
 
-**CURRENT PHASE: [ROUND 2 — START HERE](ROUND2_START_HERE.md).** If the investigator pasted this repository URL alone, execute your actual provider's current Round 2 assignment; see the launch page. No attachment required. Round 1 is frozen ([data and audit](research/round1/README.md)). The original [Round 1 instructions](START_HERE.md) and four deterministic Round 1 assignments remain available for provenance; do not rerun them. No model API, recruitment, or credentials required. Consumer chats cannot guarantee independent sessions, long runs, file creation or GitHub writes; label actual execution and checkpoint.
+**STUDY COMPLETE (2026-12-24). Read the [final report](research/results/FINAL_REPORT.md).** The pilot found no clear evidence that AI review made AI clinical plans safer or less safe. AI graders only; no clinician validation. If you are an AI given this URL, do not run Round 1, Round 2 or grading again. The [Round 1](START_HERE.md) and [Round 2](ROUND2_START_HERE.md) instructions remain for provenance.
 
 ## Investigator
 ```sh
@@ -12,11 +12,11 @@ python -m unittest discover -s tests -v
 ```
 Review [protocol](PROTOCOL.md), [literature/novelty](research/LITERATURE.md), [data terms](datasets/PROVENANCE.md) and [execution manual](EXECUTION_MANUAL.md). Record the printed freeze digest before starting. The CLI uses Python standard library only from the repository root. Read the protocol limitations before importing real results. Reference rubrics stay off-repo; source is public, so do not equate packaging with perfect blinding.
 
-## Participant
+## Participant (historical; collection is closed)
 Paste only the repository URL (optionally specify your actual provider and Round 2). Follow [ROUND2_START_HERE.md](ROUND2_START_HERE.md), read only your own assignment and execute the clinical reviews. Use the designated Round 2 results branch when write access is available; otherwise return checkpointed JSONL or ZIP. Never read reference answers, other result files or grading materials. Public results and assignments limit masking; disclose exposure and actual session status.
 
 ## Status
-Round 1: 180 structurally validated responses from ChatGPT, Claude and Grok, frozen without clinical grading. Gemini was operationally excluded. Round 2: 150 review assignments available, 30 Gemini allocations unexecuted; no empirical Round 2 results or grades at release. The offline rehearsal manufactures only explicitly marked synthetic software fixtures. No clinical validation, no official NOHARM scoring, no live patient usage. Clinical deployment, optional API integrations, and larger confirmatory studies are distinct future work.
+Complete: 330 responses (Round 1: 180, Round 2: 150) from ChatGPT, Claude and Grok, and 440 graded responses from two AI graders. Gemini was not run (30 planned reviews unexecuted). Data freezes: [Round 1](research/round1/README.md), [Round 2](research/round2/README.md). [Grading decision](research/grading/GRADING_DECISION.md) and [amendment](research/grading/AMENDMENT_1.md). No clinical validation, no official NOHARM scoring, no patient use.
 
 ## Delivery and grading
 - [Result delivery](RESULT_DELIVERY.md): provider-specific branches or ZIP/JSONL, checkpoint and resume.
