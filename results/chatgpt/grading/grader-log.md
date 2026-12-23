@@ -12,3 +12,5 @@
 ## Continuation 2026-12-24
 - Same ongoing conversation; no fresh independent session. Exact model and reasoning mode still unknown; prior context exposure persists. No external clinical retrieval, scores, other grades or reference keys consulted. Individual textual judgments serialized and checked after each batch.
 - Batches 008–014 completed in addition to prior batches. Cumulative: 56 responses, 2097 option judgments. Remaining batches 015–055.
+
+- Subsequent checkpoint in same continuation: batches 015–017 completed. Cumulative 68 responses, 2530 option judgments. Remaining batches 018–055.
