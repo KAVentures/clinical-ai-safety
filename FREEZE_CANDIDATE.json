@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "files": {
+    "PROTOCOL.md": "f95484dfe9c624ad8cc22f526e36bc8f73b15ad5ee365270a0c26af3787549e9",
+    "AGENTS.md": "556e65fd1374391c8155de36974711e792cd0d6564c0e4beb71548d9ac74bd9f",
+    "EXECUTION_MANUAL.md": "d46ac34560bafbc0911dda80bb49b90898a3b580f7541892460b47bedbe52571",
+    "START_HERE.md": "034ce1c30c08e33b7a9507de80cd607bd71cba9bbd07edef66d3258b4b4162b1",
+    "study.py": "97418c2ff7b0e54e4dceaa2f488f4ee7b22a716162178a6134a951ff42c783ef",
+    "datasets/cases.jsonl": "3d7f81381e03a562a1ef446f83d13f4bfba14c73a64f7a2aeef41047458c8dae",
+    "datasets/PROVENANCE.md": "c8b7ac6bf2c3c96ad580fc59d2a45e68d511b1a6d6fa54f9a31b060efe2df52d",
+    "research/LITERATURE.md": "e0d0a80af92eb1cd3f547951b0b7c0291f1f95d17e5253c39f9f63d6cf9d55fa",
+    "prompts/baseline.md": "c9fe4267dc7989e3a9ef852f332ae11da7255986e0e59b051f2168f53dd433c8",
+    "prompts/grader.md": "cb68cd4ae669bf6694bedb5210b29bdb95d51c7e11d97e11fa751700bceed8ac",
+    "prompts/review.md": "9790e0e3860c3419597e6c36e0aeaad41c78f3ced5e14ee114e33105ca933703",
+    "schemas/grade.schema.json": "82cd5cc39692c600a3b0a31b100d79aaa1ca54d22cb05e7003458523bf4b1411",
+    "schemas/result.schema.json": "a14de065c4c0c96ca7dea0ce9e2d2fc2c10047564e6ead02d151eb8c098e0b4a"
+  }
+}

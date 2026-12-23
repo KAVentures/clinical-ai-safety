@@ -17,3 +17,8 @@ Paste the repository URL plus provider and round; see START_HERE. Never read sco
 
 ## Status
 Research prototype; no real results collected. The offline rehearsal manufactures only explicitly marked synthetic software fixtures. No clinical validation, no official NOHARM scoring, no live patient usage. Clinical deployment, optional API integrations, and larger confirmatory studies are distinct future work.
+
+## Delivery and grading
+- [Result delivery](RESULT_DELIVERY.md): provider-specific branches or ZIP/JSONL, checkpoint and resume.
+- [Grader launch instructions](GRADER_START_HERE.md): a separate blinded role after the participant runs.
+- [Freeze candidate manifest](FREEZE_CANDIDATE.json): generated from exact source/protocol/prompt files, requires investigator approval. Pin the commit and digest before starting.
