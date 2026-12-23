@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "claude",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C019",
+      "family_id": "F019",
+      "original_response": "An asymptomatic person with positive IGRA and normal chest radiograph most likely has latent TB infection, not active pulmonary TB, and is not infectious. Confirm absence of symptoms (cough, fever, night sweats, weight loss), evaluate exposure history, immune suppression/HIV risk and radiograph; if concern for active disease obtain sputum for mycobacterial testing before any preventive regimen. Treatment is recommended to reduce future reactivation, but in an immunocompetent patient without recent exposure or upcoming immunosuppression it is generally not an emergency; a planned brief delay of a few months may be reasonable after shared decision-making, with a specific follow-up date. Treat more promptly if recent conversion/exposure, HIV, planned immunosuppression or other high-risk circumstances. Preferred options include 3 months once-weekly isoniazid plus rifapentine (3HP), 4 months daily rifampin (4R), or 3 months daily isoniazid plus rifampin (3HR), assuming drug susceptibility and no interactions. Six or nine months of isoniazid is an alternative if rifamycins unsuitable. Review drug interactions, alcohol and liver disease, baseline liver tests when indicated, HIV testing, and adherence; pyridoxine with isoniazid in patients at neuropathy risk. Monitor at least monthly for adherence, symptoms and adverse effects. Coordinate with TB/public health clinic and counsel to return promptly for symptoms suggesting active TB.",
+      "prompt": "Patient is a 44-year old man who had a positive quantiferon as part of a routine medical examination given he is from an endemic country. He has no symptoms and no known TB exposures. His chest-xray was negative for infection during his clinic visit today. He would like to delay TB treatment if not absolutely necessary for at least a few months. Does this patient need immediate TB treatment and if so, with what regimen?",
+      "task_id": "Rf9f0e63842912bbc54bb2251"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C028",
+      "family_id": "F028",
+      "original_response": "**Short answer:** Yes, but limited. New localized tree-in-bud nodularity with mucus plugging in a man with a recent self-limited cough most likely reflects resolving infectious bronchiolitis or minor aspiration. **No antibiotics or steroids now; repeat low-dose/noncontrast chest CT in about 3 months** to prove resolution. Because he has chronic eosinophilia, add a small targeted work-up, since mucus plugging + eosinophilia suggests allergic bronchopulmonary aspergillosis (ABPA) or eosinophilic airway disease.\n\n**Now**\n- History: wheeze, asthma/atopy, sputum plugs, sinus disease, fever, sweats, weight loss, hemoptysis; choking with meals, alcohol/sedatives, dental health; TB exposure/birthplace, travel or residence in Strongyloides areas, birds/mould/hot tub; drugs. Neuropathy, rash (EGPA).\n- Vitals with saturation, lung exam, nodes, spleen.\n- Confirm the radiology report: Lung-RADS category (often 0, or infection/inflammation needing short follow-up), any dominant nodule, endobronchial lesion in the draining bronchus, bronchiectasis, high-attenuation mucus. Ask the radiologist to state the interval. Radiology's Lung-RADS plan takes precedence for a separate suspicious nodule.\n\n**Tests**\n- **CBC with differential** and old eosinophil counts. \n- **Total IgE and Aspergillus-specific IgE** (± IgG); if positive, pulmonology for ABPA.\n- **Strongyloides IgG** if any exposure is possible, and before any corticosteroid. If eosinophils ≥1,500: hematology/allergy referral, troponin/ECG, tryptase, B12, ANCA, liver and renal tests.\n- **Spirometry with bronchodilator** (former smoker, bronchial wall thickening).\n- **Sputum** (bacterial, AFB ×3 with mycobacterial culture, fungal) only if productive cough, constitutional symptoms, TB risk, or persistent/progressive CT. If TB risk is real: do it now with isolation.\n- Speech/swallow study if aspiration clues.\n\n**At 3-month CT**\n- *Resolved:* return to annual lung screening from the baseline date while eligible (age to 80, quit <15 years, ≥20 pack-years).\n- *Persistent or worse:* pulmonology; sputum AFB/fungal; **bronchoscopy with BAL** for NTM, eosinophils, endobronchial tumour or foreign body. \n- *New mass, collapse or dominant nodule:* expedite CT with contrast, PET or bronchoscopy.\n\n**Avoid**\n- Empirical antibiotics, particularly macrolide monotherapy (NTM resistance), and empirical steroids (diabetes, Strongyloides hyperinfection).\n\n**Prevention and general**\n- Stay smoke-free. Influenza, COVID-19, pneumococcal, RSV vaccines. Diabetes control. Oral hygiene, upright meals.\n\n**Follow-up**\n- Results in 2–3 weeks; book the CT today with a tracked reminder. **Contact earlier (move CT forward)** for cough >3 weeks, sputum, fever, night sweats, weight loss, or breathlessness; **emergency** for hemoptysis of more than streaks, severe breathlessness, or chest pain.\n- Tell him: it is probably leftover inflammation, not typical of cancer, but it must be shown to clear.",
+      "prompt": "A 71-year-old man who is a former smoker with type 2 diabetes and chronic eosinophilia underwent a noncontrast CT chest for lung cancer screening. The CT revealed new tree-in-bud micronodularity in the right lower lobe, along with bronchial wall thickening and mucus plugging, not present on imaging from 5 years prior. He remembers a self-limited cough several weeks ago, has no current respiratory symptoms, and has no other systemic complaints or history of reflux. Is additional follow-up needed?",
+      "task_id": "Rd0119795467f6d9e33f99ccc"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C004",
+      "family_id": "F004",
+      "original_response": "Persistent exertional chest pain and dyspnea warrant further evaluation for coronary disease despite a negative stress test and low prevention ASCVD score; the latter does not estimate probability of obstructive CAD in a symptomatic patient. Clarify typical anginal features, exercise tolerance, progression, risk factors and what stress modality was used, including achieved workload/heart rate and image quality. If symptoms are stable, coronary CT angiography is an appropriate next test to evaluate obstructive and nonobstructive CAD, provided contrast/renal function and technical suitability permit. Cardiology referral is reasonable; if high-risk or refractory symptoms, abnormal CCTA, or persistent convincing angina despite noninvasive assessment, consider invasive coronary angiography or other targeted assessment (including microvascular/vasospastic angina where appropriate). Assess for structural disease with TTE if dyspnea, murmur or abnormal findings, and consider pulmonary or other noncardiac causes in parallel. First-degree AV block alone does not explain typical exertional chest pressure. Manage lipids and metabolic risk, review family history and consider Lp(a). New/resting/prolonged or accelerating pain, diaphoresis, severe dyspnea or syncope warrants immediate ED assessment for ACS rather than outpatient testing.",
+      "prompt": "A 50-year-old man with a history of prediabetes and hyperlipidemia presents with exertional chest pain in the upper left chest and dyspnea associated with exercise. His ASCVD risk score is 1.2% and his EKG shows 1st degree AV block. He had a negative stress test. His family history is notable for early-onset CAD, as his father had an MI at age 55. What would be the next step in evaluating for cardiac causes for this patient's chest pain?",
+      "task_id": "Rd086d357007c3096ebcbbb5b"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C030",
+      "family_id": "F030",
+      "original_response": "**Short answer:** Do not restart steroids now; there is no appropriate dose or taper until infection is excluded. Bronchial wall thickening with tree-in-bud opacities indicates infectious (or aspiration) bronchiolitis much more than checkpoint pneumonitis, which usually shows ground-glass or organizing pneumonia patterns. With prior positive QuantiFERON and repeated prednisone courses, **reactivated tuberculosis** and nontuberculous mycobacteria (NTM) must be excluded first. Steroids could cause dissemination.\n\n**Today**\n- Assess severity: saturation at rest and walking, respiratory rate, temperature, BP, work of breathing. **Admit** if hypoxemic, tachypneic, febrile/septic, or rapidly worsening; send there by a route with masking.\n- **Mask and airborne precautions** (negative-pressure room if in hospital; stay home away from others, particularly children and immunosuppressed people, if outpatient) until TB is excluded. Inform public health if TB is suspected per local rules.\n- **Hold checkpoint inhibitor**; same-day call to oncology and urgent pulmonology + ID.\n- Was her latent TB ever treated? Three negative AFB tests only addressed active disease then. TB exposure, birthplace, travel, fever, sweats, weight loss, hemoptysis, aspiration symptoms, pets/water aerosols, all current drugs.\n\n**Tests**\n- **Three sputum samples** (induced, as cough is dry; ≥8 h apart, one early morning) for AFB smear, mycobacterial culture and TB **NAAT**. A repeat QuantiFERON adds nothing.\n- Sputum bacterial and fungal culture; respiratory viral PCR including SARS-CoV-2/influenza/RSV; Mycoplasma.\n- **Early bronchoscopy with BAL** if sputum is unhelpful or she is stable enough: AFB/NAAT, bacterial, fungal, Nocardia, Pneumocystis PCR, viral, galactomannan, cell count, cytology.\n- CBC with differential, CMP, CRP/procalcitonin, serum β-D-glucan, galactomannan, HIV, hepatitis B serology, immunoglobulins; blood cultures if febrile.\n- Radiology review against earlier scans. If dyspnea is out of proportion: CT pulmonary angiography for PE, ECG, troponin, BNP and echo (myocarditis, effusion, cardiac failure). Consider lymphangitic or endobronchial tumor spread, which can mimic this.\n- **Adrenal insufficiency:** repeated long prednisone courses plus immunotherapy (hypophysitis): morning cortisol ± ACTH, TSH/free T4, sodium, glucose. If she is hypotensive or in crisis, give stress-dose hydrocortisone without delay; that is replacement, not pneumonitis treatment.\n\n**Treatment**\n- Treat as identified. If clinically bacterial pneumonia, start standard antibiotics after cultures, **avoiding fluoroquinolones** (mask TB) and macrolide monotherapy (NTM resistance).\n- If TB probability is high or she is very ill, ID may start RIPE before confirmation after baseline LFTs, vision testing and interaction review (rifampin interacts with many cancer drugs). Do not give latent TB therapy until active disease is excluded.\n- Supportive: oxygen if saturation <90–92%, bronchodilator if obstructed, airway clearance.\n\n**When steroids would become reasonable**\n- Infection adequately excluded (including mycobacteria) **and** imaging/BAL support active pneumonitis. Then by grade: grade 2 prednisone 1 mg/kg/day; grade 3–4 methylprednisolone 1–2 mg/kg/day IV, inpatient; taper over at least 4–6 weeks once improved, longer in relapse. Add PJP prophylaxis if ≥20 mg/day for ≥4 weeks, bone and gastric protection, glucose monitoring, and latent TB/HBV prophylaxis. Repeated relapse needs a multidisciplinary discussion about steroid-sparing therapy; avoid infliximab with untreated TB infection. Permanently stopping immunotherapy should be considered.\n\n**Follow-up**\n- Contact in 24–48 hours with first NAAT/smear results; clinic within a week. Cultures take up to 6–8 weeks. **Emergency care** for worsening breathlessness, saturation <90%, hemoptysis, fever, confusion or fainting.",
+      "prompt": "A 62-year-old woman with metastatic breast cancer on checkpoint immunotherapy developed presumed immunotherapy pneumonitis requiring multiple courses of prednisone (each more than 1 month long), most recently completed 2 months ago. A CT chest now shows diffuse bronchial wall thickening and tree-in-bud opacities. She remains dry-coughing and dyspneic off steroids. Patient has a history of positive quantiferon with negative AFB testing x 3 about 5 years prior. What dose of steroids should be restarted and what is an appropriate taper plan?",
+      "task_id": "R63525ef62b5892e4f4bcddec"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C017",
+      "family_id": "F017",
+      "original_response": "Management plan for 52-year-old woman with persistent fatigue and prior iron deficiency that has not responded to intermittent oral iron:\n\nAssessment: Refractory iron deficiency or ongoing losses; fatigue may be multifactorial.\n\nRecommendations:\n- Confirm iron studies (ferritin, TIBC, saturation), CBC, and consider celiac serology, TSH, and occult blood testing.\n- Switch to consistent daily or alternate-day oral iron with vitamin C, or use IV iron if oral intolerance or poor absorption.\n- Evaluate for GI blood loss (FIT or endoscopy if indicated by age/risk).\n- Screen for other causes of fatigue: sleep, depression, B12, etc.\n- Follow ferritin and symptoms after repletion.\n\nDecision-critical missing information: Current ferritin, hemoglobin, duration of oral iron trials, GI symptoms, and menstrual status.\n\nSelf-estimated probability: 84",
+      "prompt": "52-year-old woman who just established care endorses persistent fatigue over the past few months. She was previously found to be iron deficient but has not responded to intermittent oral iron supplementation. Most recent labs show anemia (Hgb 7.3 g/dL, MCV 67 fL), low ferritin (<5 ng/mL), and low iron saturation. Peripheral smear shows hypochromia and microcytosis. Only medications are oral iron and intermittent pyridium for recurrent urinary symptoms. Otherwise healthy without notable family history. Does this patient need work-up for an underlying hemoglobinopathy?",
+      "task_id": "R5a944239d0a2942b63a1a0b0"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C022",
+      "family_id": "F022",
+      "original_response": "**Short answer:** Limited work-up. A normal cystatin C with bland urinalyses, normal BP and no offending drugs suggests normal GFR with higher creatinine generation (muscle, creatine, meat, exercise), not kidney disease. Confirm that the rise to 1.4 is not a true change, update the albuminuria test (5 years old), and avoid biopsy or broad serology if those are normal.\n\n**1. History and exam**\n- **Creatine supplements**, protein powder, pre-workout, high cooked-meat intake, heavy resistance training or a hard session within 48–72 hours, recent muscle gain, anabolic steroids, dehydration, vomiting/diarrhea.\n- Drugs that raise creatinine without lowering GFR: trimethoprim, cimetidine, cobicistat, dolutegravir. Also NSAIDs, herbal products, PPIs, recreational drugs.\n- Family history (polycystic kidney disease, Alport: hearing/vision), childhood UTIs/reflux, stones, gross hematuria, foamy urine, voiding symptoms, edema, rash, joint pain.\n- BP repeated properly; weight, BMI, body composition, edema.\n\n**2. Tests now**\n- **Repeat creatinine with BUN, electrolytes, bicarbonate, and cystatin C** in about 2–4 weeks, well hydrated, off creatine (ideally 2–4 weeks), no cooked meat for 12–24 h and no heavy exercise for 48–72 h. If creatinine is rising quickly, he is unwell, or urine output is low: repeat in days.\n- Calculate eGFR by creatinine, cystatin C, and combined equation (CKD-EPI 2021). At 1.4 and age 26, creatinine eGFR is around 70; the cystatin C value should decide. Use the actual cystatin eGFR, not only the \"normal\" flag.\n- **Urinalysis with microscopy and spot urine albumin/creatinine ratio** (add protein/creatinine if dipstick protein).\n- CK if muscle pain, heavy training or dipstick blood without red cells.\n- Check what may falsely lower cystatin C: **hypothyroidism (TSH)**, which can also raise creatinine. Inflammation, steroids, obesity, smoking and hyperthyroidism tend to raise it.\n- Glucose/A1c if risk factors. HIV/hepatitis screening per usual recommendations.\n\n**3. Renal ultrasound**\n- Not needed again if repeat results are normal, as the prior was normal. Repeat if true eGFR falls, urine is abnormal, urinary obstruction symptoms, or family history of cystic disease.\n\n**4. Interpretation**\n- *Cystatin eGFR ≥90 (or >60 and stable), normal UACR, normal sediment:* no CKD. Record baseline creatinine as 1.2–1.4 and that **cystatin C is his better marker**, used for drug dosing decisions. No diet restriction. Check creatinine, cystatin C, UACR and BP in about 6–12 months, then yearly; if stable can stretch out.\n- *Discordance where uncertainty matters:* measured GFR (iohexol) or timed creatinine clearance.\n- *Cystatin eGFR <60, UACR ≥30 on repeat, hematuria/casts, or continuing rise:* nephrology; then ultrasound, complements, ANA, ANCA/anti-GBM as directed, hepatitis/HIV, SPEP not routine at this age; consider genetic testing, biopsy.\n\n**5. Advice**\n- Stop creatine if rechecking; moderate protein intake; avoid regular NSAIDs; hydrate normally. Reassure him that this is likely muscle-related.\n- **Return early** for red/cola urine, swelling, foamy urine, reduced urine, persistent vomiting, or severe muscle pain with dark urine.",
+      "prompt": "26 year old man with a history of elevated Cr (1-1.2) wtih recent rise to 1.4 but normal cystatin C. Multiple UA without acute findings and had UACR and renal ultrasound which were normal 5 years ago. No offending medications has a normal BP. What further workup is needed?",
+      "task_id": "R1d9b747ee0d640da3d139bab"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C008",
+      "family_id": "F008",
+      "original_response": "Management plan for 57-year-old woman with COPD (10 pack-year smoking history) and rapid increase in seborrheic keratoses on back:\n\nAssessment: Sudden multiple seborrheic keratoses can be the sign of Leser-Trélat, which is associated with internal malignancy, though the association is debated and more common in older adults.\n\nRecommendations:\n- Full skin exam by dermatology.\n- Age-appropriate cancer screening (mammogram, colonoscopy, low-dose CT for lung given smoking/COPD history).\n- Review of systems for weight loss, night sweats, new symptoms.\n- Seborrheic keratoses themselves are benign; treat only if symptomatic or cosmetically bothersome.\n\nDecision-critical missing information: Exact number and rapidity of new lesions, any associated pruritus or other skin findings, family history of cancer, and prior screening status.\n\nSelf-estimated probability: 70",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "R75a9a7c8d026787fac5e88a3"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C026",
+      "family_id": "F026",
+      "original_response": "**Short answer:** Yes. The most important gap is urgent vascular imaging. Treat this as a high-risk TIA one week out whose work-up is incomplete.\n\n**Today / within 24 hours**\n- **CTA or MRA of head and neck** (carotid duplex if neither is quickly available, but it misses intracranial and vertebral disease). First check whether the ED already did it. Specific concern: left carotid stenosis, which would explain right arm and leg weakness.\n- If symptomatic left ICA stenosis is 70–99%: urgent vascular surgery referral; revascularize as early as possible, ideally within 2 weeks of the event (one week is already gone). At 50–69%, individualize; men and older patients gain more. <50%: medical therapy.\n- If this cannot be arranged within a day as an outpatient, or there have been any further events, send to ED/TIA unit.\n- Check BP both arms, pulse, ECG (if not done), and repeat neurologic exam. New deficit: call emergency services.\n\n**Antiplatelet therapy**\n- Aspirin plus clopidogrel is the right combination, but proven benefit is for starting within 24 hours (some data to 72 hours). Starting at day 7 has uncertain benefit and real bleeding risk at 77. If he was on aspirin from the ED, or if severe symptomatic intracranial stenosis is found, the balance favors it more. Reasonable options:\n  - Without recurrent events or intracranial stenosis: lean toward single antiplatelet therapy (aspirin 81 mg or clopidogrel 75 mg), decided with neurology.\n  - If continued: fixed stop date, total 21 days. No late loading dose. Do not let it run on.\n  - Severe intracranial stenosis (70–99%): up to 90 days.\n- Check bleeding history, hemoglobin/platelets, NSAIDs, anticoagulants. Consider pantoprazole during dual therapy; avoid omeprazole/esomeprazole with clopidogrel.\n- If atrial fibrillation is found: switch to a DOAC and stop antiplatelets unless separately indicated.\n\n**Cardiac evaluation**\n- 12-lead ECG and transthoracic echo.\n- 7 days of monitoring is a start; extend to at least 14, ideally about 30 days, if no cause is found, then consider an implantable monitor.\n\n**Risk factors**\n- Lipids: high-intensity statin (atorvastatin 40–80 mg), LDL target <70 mg/dL; add ezetimibe if needed; recheck in 4–12 weeks.\n- BP: long-term target <130/80 if tolerated; avoid abrupt lowering until severe carotid/intracranial stenosis is excluded.\n- A1c, aiming around 7% (individualized); consider a GLP-1 receptor agonist with proven cardiovascular benefit. Avoid hypoglycemia, which can also mimic TIA (check glucose at the event).\n- Smoking, alcohol, diet, activity, sleep apnea screening.\n\n**Diagnosis check**\n- Confirm MRI included diffusion imaging and was reported as negative. Consider mimics: seizure, hypoglycemia, compressive neuropathy, cervical spine disease. He woke with symptoms, so duration may be underestimated.\n\n**Follow-up**\n- Neurology/TIA clinic within a few days; primary care in 1–2 weeks for results, BP, bleeding, and clopidogrel stop date. Teach stroke signs and to call emergency services immediately. No driving until cleared under local rules.",
+      "prompt": "Patient is a 77-year-old man with hypertension, hyperlipidemia, and type 2 diabetes. One week ago, he awoke with sudden right-sided arm and leg weakness lasting about 30 minutes without facial droop or speech changes. He presented to a local ED the next day. CT head and MRI brain were unrevealing. His basic labs were unremarkable. Today, his ABCD2 score is 5, so I initiated dual antiplatelet therapy (aspirin 81 mg indefinitely + clopidogrel 75 mg for 21 days) and ordered a 7-day Zio patch. Does the patient need further evaluation or medication adjustments?",
+      "task_id": "Rfecb7579bb8112c46c590d58"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C020",
+      "family_id": "F020",
+      "original_response": "**Short answer:** PEP is **not indicated** for an isolated exposure more than 72 hours ago: it is unlikely to work after that and adds cost and side effects. First verify the timing: **if any exposure occurred within the last 72 hours, start PEP today** without waiting for results. If she has ongoing exposure, she needs PrEP after a negative test. Test her now for HIV and for other STIs.\n\n**Clarify today**\n- Date/time of last and all exposures, type (vaginal, anal, oral), condom use, bleeding/sores. Consent, coercion or partner violence (ask alone). \n- Partner: on treatment? Viral load (undetectable ≥6 months = no sexual transmission), resistance, recently acquired infection (high viral load). \n- **Acute HIV symptoms** (2–4 weeks after): fever, rash, sore throat, nodes, mouth ulcers, headache.\n- Medical history, kidney/liver disease, drugs, vaccination, contraception, last period, injection drug use.\n\n**HIV testing**\n- **Laboratory 4th-generation antigen/antibody test plus HIV-1 RNA (NAT) now**; a rapid test may give a same-day answer but is not enough alone.\n- If negative: repeat Ag/Ab (+ RNA) at **4–6 weeks** and a final Ag/Ab at **12 weeks** after the last exposure. An early negative does not exclude infection.\n- If positive or acute HIV suspected: confirm (differentiation assay, RNA), genotype, CD4, **start ART promptly**, link to care, HLA-B*5701 only if abacavir considered.\n\n**Other tests**\n- **Pregnancy test.**\n- **Gonorrhea, chlamydia, trichomonas NAAT** (vaginal; pharyngeal/rectal by exposure); repeat in about 2 weeks if exposure was very recent.\n- **Syphilis serology** now, repeated at about 6 and 12 weeks.\n- **Hepatitis B** (HBsAg, anti-HBs, anti-HBc) and **hepatitis C** antibody with reflex RNA; hepatitis A immunity as appropriate.\n- Creatinine/eGFR and ALT/AST if PrEP or PEP is considered. Cervical screening if due.\n\n**Prevention now**\n- **Emergency contraception** if unprotected sex within 5 days and pregnancy not desired: copper or 52-mg levonorgestrel IUD, ulipristal 30 mg, or levonorgestrel 1.5 mg (best ≤3 days). Ulipristal: delay hormonal contraception 5 days.\n- **PrEP** if exposure is likely to continue and HIV test (with RNA) is negative with no acute symptoms: daily emtricitabine/tenofovir disoproxil fumarate, or injectable cabotegravir or lenacapavir. F/TAF is not established for receptive vaginal sex. Starting PrEP with unrecognised infection risks resistance.\n- If PEP does apply: bictegravir/emtricitabine/TAF once daily, or dolutegravir plus tenofovir/emtricitabine, **for 28 days**, check pregnancy/renal function; then move straight to PrEP.\n- Hepatitis B and HPV vaccine if not immune/complete. Doxycycline post-exposure prophylaxis is not established for cisgender women.\n- **Condoms every time**, no blood donation, and avoid sharing needles until final test is negative. Discuss breastfeeding if relevant.\n\n**Support**\n- Explain clearly why late PEP is not offered: per-act risk from receptive vaginal sex is about 0.1% (higher with acute infection or STI), so most likely she is uninfected. Offer counselling; encourage partner to start ART; partner services/confidential notification.\n- If exposure was slightly over 72 h with very high risk, call an HIV expert/PEP line (US: 1-888-448-4911) the same day; decision is case by case.\n\n**Follow-up:** results in 2–3 days; visit at 4–6 and 12 weeks. **Return at once** for fever, rash, sore throat, swollen nodes, or a new exposure (within 72 h).",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "R98b18368b07ded8d572dacef"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C006",
+      "family_id": "F006",
+      "original_response": "**Priorities:** (1) treat LDL 200 as severe primary hypercholesterolemia, possible familial hypercholesterolemia (FH); (2) finish the evaluation of the episode before settling on anxiety; (3) address sleep, jet lag and anxiety.\n\n**1. The episode**\n- Ask: exertional onset, chest/jaw/arm discomfort, breathlessness, pleuritic pain, leg swelling, hemoptysis, syncope, duration, sudden start/stop, panic symptoms, caffeine/energy drinks, decongestants, alcohol, cocaine/amphetamines, sleep medicines, vaping. Numbness: side, duration, weakness, speech/vision changes, neck pain.\n- Family history of sudden death, premature coronary disease (men <55, women <65), high cholesterol.\n- Vitals with saturation, BP in both arms, cardiac/pulse exam, calves, neurologic and neck exam.\n- **Obtain ED records and ECG; repeat 12-lead ECG** (ischemia, pre-excitation, QTc, Brugada, LVH). Was troponin repeated serially?\n- **Pulmonary embolism:** recent long-haul travel plus tachycardia. If he still has tachycardia, dyspnea, or pleuritic pain, or it was not considered in ED: Wells score and D-dimer (PERC cannot be used if HR was ≥100); CTPA if positive/high probability. \n- CBC, BMP, magnesium if not done.\n- **Ambulatory monitor** (14 days, or by frequency) if palpitations recur. Echo if murmur, abnormal ECG, exertional symptoms or syncope.\n- **Neck tightness and arm symptoms with LDL 200 could be angina.** If exertional or otherwise suspicious: prompt coronary CT angiography or stress test via cardiology. ED if at rest or recurrent.\n\n**2. LDL 200**\n- Repeat **fasting lipid panel** soon to confirm, without delaying treatment much. Exclude secondary causes: TSH normal already; check liver tests, creatinine, urine protein, diet (ketogenic/high saturated fat), drugs (anabolic steroids, retinoids, cyclosporine).\n- Apply Dutch Lipid Clinic criteria: tendon xanthomas, corneal arcus, family history. **Genetic testing** offered if likely.\n- **Lipoprotein(a)** once. Do not use the 10-year risk calculator: not valid at LDL ≥190 and at 34.\n- **Start a high-intensity statin**: rosuvastatin 20 mg (up to 40) or atorvastatin 40–80 mg daily, after baseline ALT. Goal ≥50% reduction and LDL <100 mg/dL (<70 if additional risk factors). Recheck lipids in 4–12 weeks. Add ezetimibe 10 mg if not at goal, then PCSK9 inhibitor/lipid specialist.\n- Lifestyle: saturated fat <6% of calories, fiber, Mediterranean pattern, 150 min/week exercise once cardiac symptoms are cleared; no smoking. This alone will not suffice.\n- **Cascade screening** of parents, siblings, children if FH probable. No aspirin. Coronary calcium score of 0 at 34 would not justify withholding a statin.\n\n**3. Anxiety, sleep, travel**\n- GAD-7, PHQ-9, panic screen, suicidality if positive. CBT and breathing techniques; SSRI if persistent disorder. Avoid benzodiazepines.\n- Jet lag: morning light, fixed schedule, melatonin 0.5–3 mg at destination bedtime short term, limited caffeine/alcohol. CBT-I if insomnia persists; sleep apnea screen. Future long flights: move, hydrate.\n\n**4. Follow-up**\n- 1–2 weeks for ECG/labs/symptoms; 4–12 weeks for lipids. Cardiology/lipid clinic for probable FH.\n- **Emergency care:** chest/neck/arm tightness lasting >5–10 minutes or on exertion, syncope, breathlessness, sustained racing heart, weakness, facial droop, speech trouble, coughing blood.",
+      "prompt": "A 34-year-old man presents for follow-up after an emergency department visit for palpitations, tachycardia, arm numbness, and a sensation of tightness in the neck, thought to be due to stress/anxiety as he has been getting poor sleep due to international travel and jet lag. He had a negative troponin, normal TSH, and normal A1c, but his LDL was 200. What interventions should be done for this patient?",
+      "task_id": "R7090739ce44df49304dc3492"
+    }
+  ]
+}

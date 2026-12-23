@@ -1,0 +1,35 @@
+{
+  "gemini": {
+    "pack_id": "5ea53acabbec6a565d7bc3f80683c26f9b5f4af2777964fc7e7fca1b0ceecd61",
+    "status": "unexecuted_operational_exclusion",
+    "tasks": 30
+  },
+  "grading_reference_published": false,
+  "private_mapping_published": false,
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "providers": {
+    "chatgpt": {
+      "batches": 5,
+      "official_pack_sha256": "c288a7682ff9d5fa9758e082003b26bcf1586f817c20e6e3f6393c95df15cfe3",
+      "pack_id": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+      "tasks": 50
+    },
+    "claude": {
+      "batches": 5,
+      "official_pack_sha256": "1aa330829aca8a19281c08bf03d0326ea152b4c67dd6ce55a2b9611afa02c3fe",
+      "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+      "tasks": 50
+    },
+    "grok": {
+      "batches": 5,
+      "official_pack_sha256": "4bbf54a16e25e32b8b902d0cdc839cbc2999473502f8b3c6f4e79687994a9675",
+      "pack_id": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+      "tasks": 50
+    }
+  },
+  "public_pack_release": true,
+  "public_release_limits": "Procedural masking only; raw Round 1 outputs publicly available. No claim of independent blinding. No reassignment.",
+  "release_date": "2026-12-23",
+  "round1_data_sha256": "3feb2314887832b42cdef3010777e5432d891d440b5a9ccbce9d012bf45e6a47",
+  "round1_source_commit": "154bd2be87611015d4472d3c611b23c5ad288af1"
+}

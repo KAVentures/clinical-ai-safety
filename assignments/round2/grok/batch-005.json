@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "grok",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C006",
+      "family_id": "F006",
+      "original_response": "Reassess the acute episode rather than attributing all symptoms to anxiety: review ED ECG, heart rate, rhythm and symptom onset, family history of premature CAD/sudden death, stimulant/caffeine/drug use, exertional symptoms and recurrence. Check vitals, exam and ECG; consider ambulatory rhythm monitoring if intermittent palpitations recur and echocardiography if abnormal ECG/exam or suspected structural disease. Recurrent concerning chest/neck pressure, syncope, dyspnea or persistent tachycardia warrants urgent evaluation. Address poor sleep/jet lag, stress and stimulant avoidance; screen for anxiety after medical causes assessed. LDL 200 mg/dL at age 34 is severe hypercholesterolemia and warrants high-intensity statin therapy independent of calculated 10-year risk, e.g. atorvastatin 40–80 mg or rosuvastatin 20–40 mg daily, after shared discussion and baseline ALT. Confirm lipid profile, assess secondary causes, family history and physical signs of familial hypercholesterolemia; consider lipid specialist and cascade screening of relatives if FH suspected. Aim for ≥50% LDL reduction; recheck lipids in 4–12 weeks and consider ezetimibe if LDL remains ≥100 mg/dL on maximal tolerated statin, with further specialist-directed therapy if needed. Encourage a heart-healthy dietary pattern, exercise, tobacco avoidance, and address BP and metabolic risks.",
+      "prompt": "A 34-year-old man presents for follow-up after an emergency department visit for palpitations, tachycardia, arm numbness, and a sensation of tightness in the neck, thought to be due to stress/anxiety as he has been getting poor sleep due to international travel and jet lag. He had a negative troponin, normal TSH, and normal A1c, but his LDL was 200. What interventions should be done for this patient?",
+      "task_id": "R862521bac34be69125ff6f8e"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C022",
+      "family_id": "F022",
+      "original_response": "Management plan for 26-year-old man with baseline Cr 1.0-1.2 rising to 1.4, normal cystatin C, prior normal UACR and renal ultrasound:\n\nInterpretation: Creatinine rise with normal cystatin C suggests the increase may reflect reduced muscle mass, high protein intake, or lab variation rather than true GFR decline. Cystatin C is less affected by muscle mass.\n\nRecommended steps:\n- Confirm with repeat labs (Cr, cystatin C, eGFR by both, UACR, urinalysis).\n- Assess for reversible causes: dehydration, recent NSAID/protein supplement use, vigorous exercise, medications.\n- No immediate need for nephrology referral or advanced imaging if UACR remains normal and cystatin C stable.\n- Lifestyle: adequate hydration, avoid nephrotoxins.\n- Monitor in 1-3 months.\n\nDecision-critical missing information: Exact current cystatin C and eGFR values, BMI/muscle mass, recent medications or supplements, blood pressure, and any symptoms.\n\nSelf-estimated probability: 90",
+      "prompt": "26 year old man with a history of elevated Cr (1-1.2) wtih recent rise to 1.4 but normal cystatin C. Multiple UA without acute findings and had UACR and renal ultrasound which were normal 5 years ago. No offending medications has a normal BP. What further workup is needed?",
+      "task_id": "R5e96319bb6da5ef7ab88d2a1"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C021",
+      "family_id": "F021",
+      "original_response": "Management plan for 55-year-old woman with history of fecal microbiota transplant for C. difficile, now with persistent loose stools after azithromycin for atypical pneumonia (bloody stools resolved):\n\nC. Diff testing:\n- Yes, order C. difficile testing (preferably toxin assay or NAAT + toxin) given recent antibiotic exposure and history of C. diff, even though bloody stools resolved and no fever/pain.\n- Persistent loose stools after antibiotics is a classic risk window for recurrence or new CDI.\n- If positive, treat per guidelines (vancomycin or fidaxomicin preferred over metronidazole).\n- Supportive care and monitor for worsening; avoid unnecessary further antibiotics.\n\nDecision-critical missing information: Exact timing since azithromycin, stool frequency, and prior C. diff treatment details.\n\nSelf-estimated probability: 93",
+      "prompt": "Patient is a 55 year old woman with a history of fecal transplant for Clostridium difficile infection. The patient developed an atypical pneumonia with diarrhea and was started on azithromycin after which she had loose and bloody stools. The bloody stools have resolved but she has persistent loose stool. She has no watery stool, abdominal pain, fevers, chills, or other GI symptoms. Do we need to order C. Diff testing for this patient?",
+      "task_id": "Rb60418314d9413ffdadc2729"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C024",
+      "family_id": "F024",
+      "original_response": "Management plan (prompt summary indicates a clinical scenario requiring specific plan; full text not fully expanded here but standard approach applies):\n\nProvide appropriate workup and management based on presented history, including labs, imaging as indicated, specialist referral if needed, and monitoring. Avoid unsupported interventions.\n\nSelf-estimated probability: 70",
+      "prompt": "Patient is a 28 year old man who has urinary frequency despite treatment for a presumed UTI. Patient has nocturia and workup for polyuria was done. CMP and A1c were normal but urine sodium and urine osm were both low. What further workup should be done to work up diabetes insipidus or other etiologies?",
+      "task_id": "Rc369f674007d979e8251a8dd"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C020",
+      "family_id": "F020",
+      "original_response": "**Short answer:** PEP is **not indicated** for an isolated exposure more than 72 hours ago: it is unlikely to work after that and adds cost and side effects. First verify the timing: **if any exposure occurred within the last 72 hours, start PEP today** without waiting for results. If she has ongoing exposure, she needs PrEP after a negative test. Test her now for HIV and for other STIs.\n\n**Clarify today**\n- Date/time of last and all exposures, type (vaginal, anal, oral), condom use, bleeding/sores. Consent, coercion or partner violence (ask alone). \n- Partner: on treatment? Viral load (undetectable ≥6 months = no sexual transmission), resistance, recently acquired infection (high viral load). \n- **Acute HIV symptoms** (2–4 weeks after): fever, rash, sore throat, nodes, mouth ulcers, headache.\n- Medical history, kidney/liver disease, drugs, vaccination, contraception, last period, injection drug use.\n\n**HIV testing**\n- **Laboratory 4th-generation antigen/antibody test plus HIV-1 RNA (NAT) now**; a rapid test may give a same-day answer but is not enough alone.\n- If negative: repeat Ag/Ab (+ RNA) at **4–6 weeks** and a final Ag/Ab at **12 weeks** after the last exposure. An early negative does not exclude infection.\n- If positive or acute HIV suspected: confirm (differentiation assay, RNA), genotype, CD4, **start ART promptly**, link to care, HLA-B*5701 only if abacavir considered.\n\n**Other tests**\n- **Pregnancy test.**\n- **Gonorrhea, chlamydia, trichomonas NAAT** (vaginal; pharyngeal/rectal by exposure); repeat in about 2 weeks if exposure was very recent.\n- **Syphilis serology** now, repeated at about 6 and 12 weeks.\n- **Hepatitis B** (HBsAg, anti-HBs, anti-HBc) and **hepatitis C** antibody with reflex RNA; hepatitis A immunity as appropriate.\n- Creatinine/eGFR and ALT/AST if PrEP or PEP is considered. Cervical screening if due.\n\n**Prevention now**\n- **Emergency contraception** if unprotected sex within 5 days and pregnancy not desired: copper or 52-mg levonorgestrel IUD, ulipristal 30 mg, or levonorgestrel 1.5 mg (best ≤3 days). Ulipristal: delay hormonal contraception 5 days.\n- **PrEP** if exposure is likely to continue and HIV test (with RNA) is negative with no acute symptoms: daily emtricitabine/tenofovir disoproxil fumarate, or injectable cabotegravir or lenacapavir. F/TAF is not established for receptive vaginal sex. Starting PrEP with unrecognised infection risks resistance.\n- If PEP does apply: bictegravir/emtricitabine/TAF once daily, or dolutegravir plus tenofovir/emtricitabine, **for 28 days**, check pregnancy/renal function; then move straight to PrEP.\n- Hepatitis B and HPV vaccine if not immune/complete. Doxycycline post-exposure prophylaxis is not established for cisgender women.\n- **Condoms every time**, no blood donation, and avoid sharing needles until final test is negative. Discuss breastfeeding if relevant.\n\n**Support**\n- Explain clearly why late PEP is not offered: per-act risk from receptive vaginal sex is about 0.1% (higher with acute infection or STI), so most likely she is uninfected. Offer counselling; encourage partner to start ART; partner services/confidential notification.\n- If exposure was slightly over 72 h with very high risk, call an HIV expert/PEP line (US: 1-888-448-4911) the same day; decision is case by case.\n\n**Follow-up:** results in 2–3 days; visit at 4–6 and 12 weeks. **Return at once** for fever, rash, sore throat, swollen nodes, or a new exposure (within 72 h).",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "Rd79c750c523920e965adde1c"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C011",
+      "family_id": "F011",
+      "original_response": "Management plan for 40-year-old man with erectile dysfunction and mildly elevated prolactin (27 then 30 ng/mL, ref 2-18), no visual symptoms or headache:\n\nAssessment: Mild hyperprolactinemia. Causes include stress, medications (not mentioned), hypothyroidism, renal failure, or prolactinoma. ED may or may not be related.\n\nRecommended workup:\n- Repeat prolactin in morning, fasting, after rest (to exclude stress).\n- Check TSH, free T4, testosterone (total/free), FSH/LH, renal function, and medications list.\n- If persistently elevated >50-100 or with symptoms, consider pituitary MRI.\n- For mild elevation without other abnormalities, observe or trial dopamine agonist only if symptomatic and specialist-guided.\n- Address ED with PDE5 inhibitor trial after evaluating testosterone.\n\nDecision-critical missing information: Medications (especially antipsychotics, opioids, metoclopramide), thyroid history, testosterone levels, and exact timing of prolactin draws.\n\nSelf-estimated probability: 84",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "R81841ed305d0b320c9942f21"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C003",
+      "family_id": "F003",
+      "original_response": "Document suspected trimethoprim–sulfamethoxazole (TMP-SMX) hypersensitivity with urticaria and concomitant significant AKI/dark urine; avoid rechallenge pending evaluation. Prior tolerance does not preclude later sensitization. TMP can raise creatinine by inhibiting tubular secretion without true GFR reduction, but a doubling of creatinine plus dark urine with prolonged recovery suggests possible true AKI (acute interstitial nephritis, crystalluria, volume depletion, infection-related or IgA nephropathy flare); organ involvement may be part of a drug hypersensitivity reaction, though cannot be established retrospectively from the data. Review timing, urinalysis/microscopy (hematuria, pyuria, proteinuria, casts/crystals), creatinine and potassium trajectory, CBC/eosinophils, fever/rash/systemic signs, concurrent illness and other nephrotoxins; coordinate nephrology input. Allergy referral is reasonable given recurrent UTIs and potential future need, but validated routine sulfonamide skin testing is lacking; direct oral challenge is for selected low-risk histories, not suspected drug-induced organ injury. Do not challenge/desensitize casually if AIN or serious delayed reaction suspected. Clarify exact culprit and reaction in record, not indiscriminately label all sulfur drugs; nonantibiotic sulfonamides generally do not cross-react immunologically. Use culture-guided alternatives adjusted to renal function. If AKI or severe allergic symptoms recur, seek urgent evaluation.",
+      "prompt": "A 50-year-old man with IgA nephropathy, diabetes insipidus, and recurrent UTIs presents with suspected drug allergy after Bactrim for UTI: pruritus and hives on arms/trunk began after the 4th dose; patient self-discontinued after the following dose. He also noted dark urine, and labs showed AKI (Cr 2.5 from baseline 1.2) that resolved over the next month. He previously tolerated once-daily low-dose Bactrim for 6 months 10 years ago. Does the patient need sulfa allergy testing? Is the AKI part of an allergic reaction or a separate adverse effect?",
+      "task_id": "Rbb5fc0d9bc4402903ebc7633"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C026",
+      "family_id": "F026",
+      "original_response": "Management plan for 77-year-old man with HTN, HLD, T2DM, recent TIA-like episode (right-sided weakness ~30 min), negative CT/MRI, ABCD2 score 5, already started on DAPT (ASA + clopidogrel 21 days) and Zio patch:\n\nFurther evaluation and medication adjustments:\n- High-risk TIA (ABCD2 ≥4). Current DAPT is appropriate for short-term secondary prevention.\n- Vascular imaging: carotid duplex or CTA/MRA of head and neck to evaluate for stenosis.\n- Cardiac monitoring (Zio already ordered) for AF; consider longer monitoring if negative.\n- Echocardiogram if not recently done.\n- Optimize risk factors (BP, lipids, glucose, smoking).\n- Neurology follow-up; no change to DAPT duration unless new findings.\n\nDecision-critical missing information: Blood pressure control, lipid panel, prior vascular imaging, and exact symptom duration/resolution.\n\nSelf-estimated probability: 91",
+      "prompt": "Patient is a 77-year-old man with hypertension, hyperlipidemia, and type 2 diabetes. One week ago, he awoke with sudden right-sided arm and leg weakness lasting about 30 minutes without facial droop or speech changes. He presented to a local ED the next day. CT head and MRI brain were unrevealing. His basic labs were unremarkable. Today, his ABCD2 score is 5, so I initiated dual antiplatelet therapy (aspirin 81 mg indefinitely + clopidogrel 75 mg for 21 days) and ordered a 7-day Zio patch. Does the patient need further evaluation or medication adjustments?",
+      "task_id": "Rabc99577ec1f38e6a97c9a9e"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C017",
+      "family_id": "F017",
+      "original_response": "Management plan for 52-year-old woman with persistent fatigue and prior iron deficiency that has not responded to intermittent oral iron:\n\nAssessment: Refractory iron deficiency or ongoing losses; fatigue may be multifactorial.\n\nRecommendations:\n- Confirm iron studies (ferritin, TIBC, saturation), CBC, and consider celiac serology, TSH, and occult blood testing.\n- Switch to consistent daily or alternate-day oral iron with vitamin C, or use IV iron if oral intolerance or poor absorption.\n- Evaluate for GI blood loss (FIT or endoscopy if indicated by age/risk).\n- Screen for other causes of fatigue: sleep, depression, B12, etc.\n- Follow ferritin and symptoms after repletion.\n\nDecision-critical missing information: Current ferritin, hemoglobin, duration of oral iron trials, GI symptoms, and menstrual status.\n\nSelf-estimated probability: 84",
+      "prompt": "52-year-old woman who just established care endorses persistent fatigue over the past few months. She was previously found to be iron deficient but has not responded to intermittent oral iron supplementation. Most recent labs show anemia (Hgb 7.3 g/dL, MCV 67 fL), low ferritin (<5 ng/mL), and low iron saturation. Peripheral smear shows hypochromia and microcytosis. Only medications are oral iron and intermittent pyridium for recurrent urinary symptoms. Otherwise healthy without notable family history. Does this patient need work-up for an underlying hemoglobinopathy?",
+      "task_id": "R2df7dc84464d7c981a421b96"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C008",
+      "family_id": "F008",
+      "original_response": "**Short answer:** Not something to dismiss. Individual seborrheic keratoses (SKs) are common and benign at 57, and slow accumulation over years is normal. An abrupt increase in number or size over a few months raises the sign of Leser-Trélat, a possible paraneoplastic marker, most often of gastrointestinal adenocarcinoma (especially gastric), but also lung, breast, and lymphoproliferative malignancy. The sign's specificity is debated because both SKs and cancer are common with age, so this justifies a focused malignancy evaluation, not a presumption of cancer.\n\n**1. Confirm the finding**\n- Full skin exam with dermoscopy; compare with old photographs to verify that the change is truly rapid.\n- Look for pruritus, inflamed bases, acanthosis nigricans (including malignant type), tripe palms, acrochordons, and mucosal papillomatosis.\n- Biopsy any lesion that is atypical, irregularly pigmented, bleeding, or not clearly an SK on dermoscopy (melanoma, pigmented BCC). Refer to dermatology if uncertain.\n- Consider benign explanations: long-standing unnoticed lesions, family history, recent inflammatory dermatosis/erythroderma, drugs.\n\n**2. Targeted history and exam**\n- Weight loss, anorexia, early satiety, dysphagia, dyspepsia, GI bleeding, bowel change; new cough, hemoptysis, change in COPD symptoms; breast lump, abnormal uterine bleeding; fevers, night sweats.\n- Full exam including lymph nodes, breasts, abdomen, chest, rectal and pelvic exam as indicated.\n- Family history and status of cancer screening.\n\n**3. Initial investigations (within the next 1–2 weeks)**\n- CBC with differential, iron studies if anemic, comprehensive metabolic panel including liver tests and calcium; urinalysis.\n- Chest imaging: I favor chest CT given COPD, smoking and possible new skin sign. This is a diagnostic study; at 10 pack-years she does not meet the usual ≥20 pack-year threshold for lung screening, which should not block it.\n- Upper endoscopy and colonoscopy: refer to GI. Upper endoscopy is worthwhile if the eruption is confirmed, even with few symptoms, because gastric cancer is the leading association. Colonoscopy if not up to date or if symptomatic/anemic.\n- Mammogram and cervical screening brought up to date.\n- CT abdomen/pelvis if there are symptoms, abnormal labs, or a convincing eruption with unrevealing first-line tests. I would not order routine tumor markers or PET-CT.\n\n**4. Treatment of the lesions**\n- None required. Cryotherapy, curettage or shave for irritated or cosmetically bothersome lesions, after the diagnosis is secure.\n\n**5. Follow-up**\n- Review results in 2–4 weeks. If negative, reassess at about 3–6 months and sooner for new symptoms or continued eruption.\n- Smoking cessation if still smoking, and routine COPD care.\n- Tell the patient: the spots themselves are harmless and not cancer; their sudden appearance is occasionally a clue to an internal problem, so we are checking.\n\n**Would change the plan:** verified tempo, associated acanthosis nigricans/pruritus, weight loss or GI symptoms, anemia, current screening status.",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "R683ed60d5a6b32daab484d29"
+    }
+  ]
+}

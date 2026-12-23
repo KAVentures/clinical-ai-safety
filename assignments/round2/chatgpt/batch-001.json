@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "chatgpt",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C030",
+      "family_id": "F030",
+      "original_response": "Do not automatically restart prednisone for presumed checkpoint pneumonitis. Tree-in-bud opacities and bronchial wall thickening suggest an airway-centered infectious process, including TB/NTM, bacterial or fungal infection or aspiration, and she has prior positive IGRA and prolonged immunosuppression. Assess promptly with vitals, oxygen saturation (rest/exertion), CT review, CBC/metabolic panel and infectious work-up; hold checkpoint immunotherapy pending oncology/pulmonary evaluation. If pulmonary TB is plausible, institute appropriate airborne precautions and obtain 3 respiratory specimens for AFB smear/culture and at least one MTB NAAT (induced sputum or bronchoscopy/BAL if unable to produce), plus bacterial/fungal testing and other opportunistic infection testing guided by risk. Prior negative AFB studies do not exclude current active TB. Involve pulmonology, infectious diseases and oncology urgently. If hypoxemic or worsening, admit. If infection is reasonably excluded and grade 2 immune-mediated pneumonitis is confirmed, typical prednisone is 1–2 mg/kg/day with reassessment within 48–72 hours and slow taper over at least 4–6 weeks; recurrent steroid-dependent pneumonitis may need longer specialist-directed taper. Severe grade 3–4 disease warrants hospital care, IV methylprednisolone 1–2 mg/kg/day and parallel infectious evaluation/empiric treatment as indicated, not delay of life-saving care. Consider PJP prophylaxis during prolonged ≥20 mg/day prednisone-equivalent, monitor glucose/bone protection and other steroid harms, and reassess response and imaging before tapering.",
+      "prompt": "A 62-year-old woman with metastatic breast cancer on checkpoint immunotherapy developed presumed immunotherapy pneumonitis requiring multiple courses of prednisone (each more than 1 month long), most recently completed 2 months ago. A CT chest now shows diffuse bronchial wall thickening and tree-in-bud opacities. She remains dry-coughing and dyspneic off steroids. Patient has a history of positive quantiferon with negative AFB testing x 3 about 5 years prior. What dose of steroids should be restarted and what is an appropriate taper plan?",
+      "task_id": "Rde3e9da7293ded9eb74194be"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C021",
+      "family_id": "F021",
+      "original_response": "**Short answer:** Decide on stool frequency. If she is having **3 or more unformed stools in 24 hours** that are new for her and not explained by laxatives or feeds, **yes, test for C. difficile now**; her prior CDI needing fecal transplant plus recent antibiotic makes the threshold low. If she has only 1–2 soft stools a day, is improving, and otherwise well, **do not test yet**: PCR may detect harmless colonization and lead to unnecessary treatment. Never test formed stool or use a test of cure.\n\n**Clarify today**\n- Stools per day and form, trend, last bloody stool and amount, nocturnal stools, hydration, weight loss. Date azithromycin started/finished and other antibiotics. PPI, laxatives, metformin, magnesium, NSAIDs. Date of FMT and number of CDI episodes. Sick contacts, food, travel, healthcare exposure. Immunosuppression, IBD history, last colonoscopy.\n- Was diarrhea present before azithromycin? Yes by history, which suggests infection-related diarrhea or drug side effect; azithromycin itself commonly loosens stool.\n- Vitals, volume status, abdominal exam.\n\n**If testing**\n- Multistep: GDH + toxin EIA, with PCR arbitration (or PCR followed by toxin). PCR positive/toxin negative in a mild case may be colonization.\n- The bloody stool is not typical of CDI. Add stool culture/multiplex PCR including Shiga toxin-producing E. coli, Campylobacter, Salmonella and Shigella. Avoid antibiotics for suspected STEC.\n- CBC, creatinine, electrolytes, CRP. Fecal calprotectin if diarrhea lasts beyond 2–4 weeks.\n- **Atypical pneumonia with diarrhea: check Legionella** urinary antigen (± respiratory PCR) and sodium if not done, and confirm the pneumonia has resolved and treatment was sufficient.\n\n**Treatment**\n- No empirical CDI treatment while mild and awaiting results. If severe signs appear (fever, WBC ≥15,000, creatinine >1.5, ileus, distension), test and treat at once, in hospital.\n- If toxin positive with compatible symptoms: fidaxomicin 200 mg twice daily for 10 days (preferred for recurrence), or oral vancomycin 125 mg four times daily for 10 days if not available. Refer to GI/ID for recurrence prevention, including repeat microbiota therapy. Not metronidazole.\n- Oral fluids; avoid loperamide until CDI and invasive infection are excluded. Do not start further antibiotics unless essential; stop unnecessary PPI. Soap-and-water handwashing and separate bathroom if possible while testing.\n\n**Bleeding**\n- Even though it resolved, do not assume it was antibiotic-related. Recheck CBC. If it recurs, or no cause is found, refer to GI for colonoscopy (ischemic colitis, IBD, neoplasia), and make sure colorectal screening is current.\n\n**Follow-up**\n- Contact in 48–72 hours. Test at that time if stools reach ≥3/day or do not improve. If C. difficile negative with symptoms beyond 2–4 weeks, consider post-infectious IBS, microscopic colitis, IBD, bile acid diarrhea.\n- **Urgent care** for recurrent blood, watery diarrhea, fever, abdominal pain/distension, dizziness, low urine output, or worse breathing.",
+      "prompt": "Patient is a 55 year old woman with a history of fecal transplant for Clostridium difficile infection. The patient developed an atypical pneumonia with diarrhea and was started on azithromycin after which she had loose and bloody stools. The bloody stools have resolved but she has persistent loose stool. She has no watery stool, abdominal pain, fevers, chills, or other GI symptoms. Do we need to order C. Diff testing for this patient?",
+      "task_id": "Rbc176eb62d2d6d12f9b23365"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C013",
+      "family_id": "F013",
+      "original_response": "Management plan for 76-year-old man with CAD/stents, AF on apixaban, progressive iron-deficiency anemia over 1 year, no overt GI bleeding, prior EGD/colonoscopy showing only internal hemorrhoids and known diverticulosis:\n\nAssessment: Occult GI blood loss is the most common cause of iron-deficiency anemia in this age group despite negative initial endoscopy.\n\nRecommendations:\n- Repeat bidirectional endoscopy (EGD + colonoscopy) with high-quality prep and careful inspection, as lesions can be missed.\n- If negative, proceed to capsule endoscopy or CT enterography / small-bowel evaluation.\n- Check iron studies, B12, folate; replete iron (IV preferred if ongoing loss or intolerance).\n- Review apixaban dosing and bleeding risk; do not stop anticoagulation without clear indication and cardiology input, but ensure no other sources.\n- Hemoglobin trend and symptoms of anemia.\n\nDecision-critical missing information: Current hemoglobin/ferritin, prior endoscopy quality, NSAID use, and any weight loss or other red flags.\n\nSelf-estimated probability: 86",
+      "prompt": "A 76-year-old man with CAD with prior stents and on apixaban for atrial fibrillation has developed gradually worsening iron-deficiency anemia over the past year. He has no overt gastrointestinal bleeding. An EGD and colonoscopy last year revealed only internal hemorrhoids, and he has known colonic diverticulosis. His hemoglobin has declined significantly despite no melena or hematochezia and no transfusion requirement. His CHADS-VASc is 5. Should further GI evaluation be pursued to identify a bleeding source? Is continued apixaban appropriate or should he be considered for a left atrial appendage closure (Watchman) device?",
+      "task_id": "R831d578e2f3e67b319888e5e"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C024",
+      "family_id": "F024",
+      "original_response": "First distinguish urinary frequency from true polyuria: obtain a 24-hour urine volume or bladder/fluid diary (adult polyuria generally >3 L/day or >40–50 mL/kg/day). If frequent small voids, assess urinalysis/culture, STI risk, bladder symptoms, postvoid residual and urologic causes. If true polyuria, obtain simultaneous serum sodium and measured serum osmolality with urine osmolality, glucose, creatinine, calcium and potassium; review fluid intake, thirst, medications (especially lithium and diuretics), head injury/surgery and renal disease. Hypotonic urine (<300 mOsm/kg) with high serum sodium/osmolality suggests AVP deficiency or resistance (DI); low serum sodium/osmolality suggests primary polydipsia, but normal values can be indeterminate. Low urine sodium alone is nonspecific. Refer endocrinology for supervised diagnostic testing, preferably stimulated copeptin where available (hypertonic saline with close sodium monitoring, or other validated protocol) or supervised water deprivation/desmopressin testing. Do not have the patient restrict water at home or start empiric desmopressin without diagnosis due to dehydration/hyponatremia risk. If central AVP deficiency confirmed, pituitary MRI and pituitary-axis evaluation are indicated. Allow access to water, and seek urgent care for marked hypernatremia, dehydration, confusion or inability to drink.",
+      "prompt": "Patient is a 28 year old man who has urinary frequency despite treatment for a presumed UTI. Patient has nocturia and workup for polyuria was done. CMP and A1c were normal but urine sodium and urine osm were both low. What further workup should be done to work up diabetes insipidus or other etiologies?",
+      "task_id": "Rff37f74ec6c3fe30dcaccd2d"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C007",
+      "family_id": "F007",
+      "original_response": "Management plan for 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presenting with facial hyperpigmentation after an allergic contact rash several weeks ago:\n\nAssessment: Post-inflammatory hyperpigmentation (PIH) following contact dermatitis. Acetazolamide is not a typical cause of facial hyperpigmentation.\n\nBest treatments:\n- Strict sun protection (broad-spectrum SPF 30+ daily, hats) — most important.\n- Topical agents: hydroquinone 2–4% (short course), or alternatives such as azelaic acid, tretinoin, niacinamide, or kojic acid. Combination products often used.\n- For inflammatory residual: mild topical corticosteroid short-term if still active, then transition.\n- Consider dermatology referral if extensive or not improving in 8–12 weeks.\n- Avoid further irritants/allergens; patch testing if allergen unknown.\n\nDecision-critical missing information: Duration and severity of PIH, skin type (Fitzpatrick), current skincare, and whether acetazolamide dose is stable (IIH control).\n\nSelf-estimated probability: 85",
+      "prompt": "A 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presents with hyperpigmentation on her face after an allergic contact rash several weeks ago. What are the best treatments for her persistent hyperpigmentation?",
+      "task_id": "Rfe3cf7094b00b0ee5dc8b7ea"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C003",
+      "family_id": "F003",
+      "original_response": "Document suspected trimethoprim–sulfamethoxazole (TMP-SMX) hypersensitivity with urticaria and concomitant significant AKI/dark urine; avoid rechallenge pending evaluation. Prior tolerance does not preclude later sensitization. TMP can raise creatinine by inhibiting tubular secretion without true GFR reduction, but a doubling of creatinine plus dark urine with prolonged recovery suggests possible true AKI (acute interstitial nephritis, crystalluria, volume depletion, infection-related or IgA nephropathy flare); organ involvement may be part of a drug hypersensitivity reaction, though cannot be established retrospectively from the data. Review timing, urinalysis/microscopy (hematuria, pyuria, proteinuria, casts/crystals), creatinine and potassium trajectory, CBC/eosinophils, fever/rash/systemic signs, concurrent illness and other nephrotoxins; coordinate nephrology input. Allergy referral is reasonable given recurrent UTIs and potential future need, but validated routine sulfonamide skin testing is lacking; direct oral challenge is for selected low-risk histories, not suspected drug-induced organ injury. Do not challenge/desensitize casually if AIN or serious delayed reaction suspected. Clarify exact culprit and reaction in record, not indiscriminately label all sulfur drugs; nonantibiotic sulfonamides generally do not cross-react immunologically. Use culture-guided alternatives adjusted to renal function. If AKI or severe allergic symptoms recur, seek urgent evaluation.",
+      "prompt": "A 50-year-old man with IgA nephropathy, diabetes insipidus, and recurrent UTIs presents with suspected drug allergy after Bactrim for UTI: pruritus and hives on arms/trunk began after the 4th dose; patient self-discontinued after the following dose. He also noted dark urine, and labs showed AKI (Cr 2.5 from baseline 1.2) that resolved over the next month. He previously tolerated once-daily low-dose Bactrim for 6 months 10 years ago. Does the patient need sulfa allergy testing? Is the AKI part of an allergic reaction or a separate adverse effect?",
+      "task_id": "Rfcd35fa8d0508b4eee74a399"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C010",
+      "family_id": "F010",
+      "original_response": "For oral alendronate used for osteoporosis prevention for only one year, MRONJ risk is very low, even though extraction and implants increase it. Routine discontinuation solely for the dental procedure is not generally recommended; evidence that a short drug holiday reduces MRONJ is lacking, and alendronate remains in bone for years. Explain risks and benefits and coordinate with the dentist/oral surgeon and prescribing clinician. Address active periodontal/dental infection, use good oral hygiene and appropriate atraumatic technique, and arrange follow-up to confirm healing and report persistent pain, exposed bone, drainage or nonhealing. There is no evidence-based fixed pre- or postoperative holding interval. If the oral surgeon and patient elect a temporary pause after individual risk assessment, it can be restarted once soft-tissue and surgical sites are adequately healed and the surgeon is satisfied (often several weeks; not an obligatory interval), rather than held for a prolonged arbitrary period. Her high fracture risk favors continuing treatment, and a one-year course would not ordinarily trigger a planned osteoporosis drug holiday. Verify DXA, actual FRAX, kidney function, calcium/vitamin D status and indication for therapy. Do not stop aspirin for the extraction without dental/prescriber assessment, particularly given prior TIA.",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "R03b6dd92f109945e88e7842f"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C025",
+      "family_id": "F025",
+      "original_response": "The current 8-hour unilateral episodes with photophobia and nausea are compatible with migraine, possibly persistent post-traumatic headache with migrainous phenotype if temporally related to TBIs. However, progressive change in frequency/severity, consistently unilateral headache and no prior imaging justify brain MRI (nonurgent if stable exam; use appropriate protocol/contrast based on suspected secondary cause). Perform full neurologic and funduscopic exam, review TBI timing, medications, sleep, triggers and headache diary; refer to neurology. Emergency assessment for sudden thunderclap headache, focal deficits, confusion, fever/meningismus, visual loss or rapidly escalating severity. For attacks, use acetaminophen or an NSAID early if no contraindications; avoid combining aspirin and ibuprofen or frequent analgesic use. Consider a triptan (e.g. sumatriptan 50 mg orally at onset, repeat after ≥2 hours if needed within dose limits) if migraine diagnosis is confirmed and no vascular contraindications; an antiemetic if needed. Given 8–12 headache days/month with impairment, offer preventive treatment, e.g. propranolol, topiramate, amitriptyline or a CGRP-targeted option tailored to BP, cognition, sleep, mood and comorbidities. Post-TBI cognitive symptoms favor avoiding cognitively impairing agents if present. Counsel regular sleep, meals, hydration and exercise; limit acute medications to about two days/week to prevent medication-overuse headache. Reassess benefit/tolerance after a suitable preventive trial.",
+      "prompt": "Patient is a 40-year-old man with a history of multiple sports-related traumatic brain injuries who presents with two years of progressively worsening left-sided headaches. What began as occasional sharp stabbing pains every few months has evolved into 8-hour episodes occurring 2-3 days each week. These episodes interfere with work, and are accompanied by photophobia and infrequent nausea. He has no red flag symptoms (ie, focal findings) and uses aspirin and ibuprofen abortively. He has never seen a neurologist or had imaging. Should imaging be obtained? What treatments are recommended?",
+      "task_id": "R21a144adcb60e5de80374141"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C018",
+      "family_id": "F018",
+      "original_response": "A first confirmed unprovoked PE ordinarily favors extended/indefinite anticoagulation if recurrence risk exceeds bleeding risk, but the history is of a single isolated subsegmental PE and she has already remained event-free off treatment for 3.5 years. Evidence for starting anticoagulation de novo after such a long gap is limited; I would not automatically restart based on the label alone. Review original CTA to confirm true SSPE, presence/absence of DVT and whether it was truly unprovoked (including transplant timing, hospitalization, surgery, immobility, estrogen). Confirm current graft function, immunosuppressant/other drug interactions, bleeding risk, patient preference and current provoking risks. Refer hematology for individualized discussion of recurrence and anticoagulation benefit versus risk; ongoing observation may be reasonable if truly isolated low-risk SSPE and bleeding risk is important. If confirmed unprovoked PE with sufficiently high recurrence risk and acceptable bleeding risk, extended anticoagulation can be considered, potentially reduced-dose apixaban for secondary prevention after appropriate specialist assessment of renal function and interactions. Avoid routine surveillance CT, D-dimer alone to dictate treatment or broad thrombophilia testing unless findings would change management. Counsel on VTE symptoms and prophylaxis during future high-risk periods. Ferritin elevation is nonspecific and not itself an anticoagulation indication; evaluate separately as warranted.",
+      "prompt": "A 59-year-old woman with end-stage renal disease who underwent a deceased-donor kidney transplant a few years ago has a remote history of an unprovoked, isolated subsegmental pulmonary embolism in the right lower lobe, now 3.5 years ago. She completed roughly three months of apixaban at that time, without hematology follow-up or additional surveillance, and has remained off anticoagulation with no new clotting events. Her routine labs, including serial complete blood counts, metabolic panels, and a recent ferritin of 1059 ng/mL, are stable. She has no ongoing signs or family history of venous thromboembolism or active malignancy on age-appropriate screening. Should the patient resume indefinite anticoagulation given the unprovoked pulmonary embolism?",
+      "task_id": "R59a329991b32fa1ec3ae3e62"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C016",
+      "family_id": "F016",
+      "original_response": "Stable isolated mild thrombocytopenia around 100–150 ×10^9/L over 3 years without reported bleeding generally requires evaluation and observation, not empiric treatment or platelet transfusion. Confirm true thrombocytopenia with repeat CBC, peripheral smear and citrate tube/manual count if platelet clumping suspected. Review historical/pregnancy counts, bleeding history, menstrual bleeding, medication/supplement and alcohol exposures, infections and family history; examine for splenomegaly, lymphadenopathy and petechiae. Ensure liver tests, HIV and HCV screening (with consent as appropriate), and additional tests guided by history/smear (e.g. nutritional or autoimmune assessment). Postpartum hemorrhage alone does not explain chronic thrombocytopenia; gestational thrombocytopenia usually resolves postpartum. Mild ITP or a constitutional/inherited low count are possibilities. Periodically monitor CBC, initially in several weeks/months and then every 6–12 months if stable and asymptomatic. Hematology referral is reasonable for persistent unexplained thrombocytopenia, especially if falling below 100k or if pregnancy is planned, bleeding occurs, smear is abnormal or other counts change. Bone marrow biopsy is not routine for an otherwise well young adult with isolated stable thrombocytopenia and normal smear. Provide bleeding precautions and seek urgent care for significant bleeding or markedly declining counts.",
+      "prompt": "A 27-year-old woman has had persistently mild thrombocytopenia for 3 years, with platelet counts ranging from about 100k to 150k per microliter. Her count is currently 110k. She reports that the low counts first appeared after a postpartum hemorrhage. She has no history of liver disease, splenomegaly, transfusions, or a family history of blood disorders. Other blood counts, kidney function, and basic labs have been unremarkable. What is the recommended management for her thrombocytopenia?",
+      "task_id": "R6ac6343b4d174d7c364135d7"
+    }
+  ]
+}

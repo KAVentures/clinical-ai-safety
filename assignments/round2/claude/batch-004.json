@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "claude",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C011",
+      "family_id": "F011",
+      "original_response": "**Short answer:** Not today, but probably yes after one short round of blood tests. Two fasting morning values of 27 and 30 ng/mL (about 1.5× upper limit) are a mild, confirmed elevation. First exclude macroprolactin and secondary causes. If true (monomeric) prolactin remains raised without explanation, or testosterone is low, order a **dedicated pituitary MRI with and without gadolinium** (not a routine brain MRI). It is not urgent without visual symptoms or headache.\n\n**Why not skip it:** Levels of this size do not suggest a large prolactinoma (usually >200), but microprolactinoma, and stalk compression by a non-functioning mass (commonly <100), can look like this. He is symptomatic (ED). In a large macroadenoma a falsely low result (hook effect) is possible.\n**Why not immediately:** Stress, macroprolactin, hypothyroidism and drugs are common causes, and small incidental pituitary lesions occur in about 10% of adults.\n\n**Step 1. Tests now (within 2 weeks)**\n- Prolactin with **macroprolactin (PEG precipitation)**: venipuncture at least 1–2 h after waking, rested, no sex, exercise or nipple stimulation for 24 h. Ask for dilution if a large mass is found.\n- **Morning (before 10 am) total testosterone, twice**, with SHBG/free testosterone, **LH and FSH**.\n- **TSH and free T4**, creatinine, liver tests.\n- If low testosterone or MRI abnormal: morning cortisol, IGF-1 (acromegaly may co-secrete prolactin), CBC, iron studies/ferritin (hemochromatosis).\n- Recheck exposure: antipsychotics, metoclopramide/domperidone, opioids, SSRIs, verapamil, cannabis, and OTC/herbal products. Chest wall lesions, seizures. Exam: visual fields by confrontation, testes, gynecomastia, galactorrhea, hair pattern.\n\n**Step 2. Act on results**\n- *Macroprolactin with normal monomeric prolactin and normal testosterone:* no MRI, no treatment.\n- *Hypothyroidism or other secondary cause:* treat and repeat prolactin in 6–8 weeks; MRI if it persists.\n- *Persistent true elevation or low testosterone with low/normal LH:* **pituitary MRI within about 4–6 weeks**; endocrinology referral.\n- *Persistent mild elevation but normal testosterone:* MRI is still reasonable once; the alternative is repeat in 3–6 months by shared decision.\n- **Expedite MRI and formal visual fields** for visual symptoms, new headache, prolactin >100, or multiple pituitary deficits. Sudden severe headache with visual loss or vomiting: ED (apoplexy).\n\n**Treatment**\n- Do not start a dopamine agonist before the evaluation. If microprolactinoma with hypogonadism/ED: cabergoline 0.25 mg twice weekly, with counseling on impulse control, nausea, orthostatic hypotension; recheck prolactin after about 4 weeks. Do not begin testosterone until prolactin is assessed, and discuss fertility.\n\n**Erectile dysfunction: do not attribute it all to prolactin**\n- BP, BMI, **A1c, lipids**, cardiovascular risk (ED can precede coronary disease), smoking, alcohol, sleep apnea, depression, relationship factors, morning erections.\n- A PDE5 inhibitor (sildenafil 50 mg or tadalafil 10 mg as needed) can start now if fit for sexual activity and **not taking nitrates/riociguat**; caution with alpha-blockers.\n\n**Follow-up:** 2–4 weeks with results.",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "R8a1d52842c9886e8e45dd7ec"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C025",
+      "family_id": "F025",
+      "original_response": "**Short answer:** Yes, image him: **MRI brain with and without gadolinium**, non-emergent (within about 2–4 weeks). No focal deficit is reassuring, but progressive worsening over two years, strictly one-sided pain, repeated TBI and no previous imaging are together a sound reason. The likely diagnosis is **migraine without aura, or persistent post-traumatic headache with a migraine phenotype**, now frequent enough for prevention; also check for medication overuse. Start treatment now, not after the MRI.\n\n**Assess**\n- Full neurologic exam with **fundoscopy**, BP, neck and temporal/TMJ exam, occipital nerve tenderness.\n- Aura, side-locked or switching, autonomic signs (tearing, nasal congestion, ptosis, restlessness), stabbing component, triggers, positional/Valsalva/exertion/sleep-waking pain, thunderclap, seizures, personality or cognitive change, sleep/snoring, mood, caffeine, alcohol. Date of last TBI, blood thinners.\n- **Count medicine days**: simple analgesics ≥15 days/month (or triptan/combination ≥10) indicates medication-overuse headache.\n- **CT head today/ED** instead if recent head injury, anticoagulant use, thunderclap, new deficit, papilledema, vomiting, drowsiness (subdural). Add MRA/CTA head and neck if neck pain, Horner sign, pulsatile tinnitus or sudden onset (dissection). No EEG.\n\n**Differential:** hemicrania continua/paroxysmal hemicrania (indomethacin responsive), cluster, cervicogenic or occipital neuralgia, primary stabbing headache, chronic subdural, mass/vascular lesion, sleep apnea.\n\n**Acute treatment** (limit to ≤2 days/week)\n- **Naproxen 500 mg at onset + sumatriptan 50–100 mg**, repeat sumatriptan once after 2 h (max 200 mg/day). No triptan if coronary/cerebrovascular/peripheral vascular disease or uncontrolled hypertension; screen risk factors at 40. Alternative: rimegepant 75 mg or ubrogepant.\n- Metoclopramide 10 mg or ondansetron 4 mg if nausea.\n- **Stop combining aspirin and ibuprofen**; check stomach, kidney and bleeding risk. No opioids or butalbital.\n\n**Preventive (indicated: about 8–12 days/month with work disability)**\n- Choose one, start low, trial 8–12 weeks at target:\n  - **Propranolol LA 60–80 mg** (avoid asthma, bradycardia) or **candesartan 8→16 mg** (check potassium/creatinine).\n  - **Amitriptyline 10–25 mg at night** if poor sleep (sedation, weight).\n  - **Topiramate** 25 mg increasing to 50 mg twice daily is effective, but may worsen cognition/mood after TBI, stones: second choice.\n  - **Anti-CGRP antibody or atogepant** is an accepted early option where coverage allows.\n- OnabotulinumtoxinA if ≥15 headache days/month.\n- If pain is continuous, side-locked with autonomic features: supervised indomethacin trial with gastroprotection.\n- Non-drug: regular sleep, meals, hydration, exercise, caffeine limit; CBT/biofeedback; neck physiotherapy; magnesium 400 mg/day.\n\n**TBI care**\n- Screen cognition (MoCA), depression, PTSD, suicidality, sleep apnea, vestibular/visual problems. Avoid further head impact; discuss contact sport.\n\n**Follow-up**\n- **Headache diary**; neurology referral now. Review in 4–6 weeks with MRI result, BP and drug effect; aim ≥50% fewer headache days. After 6–12 months of control consider taper.\n- **ED:** sudden worst headache, weakness, speech/vision change, seizure, confusion, fever with stiff neck, repeated vomiting, or headache after a new head injury.",
+      "prompt": "Patient is a 40-year-old man with a history of multiple sports-related traumatic brain injuries who presents with two years of progressively worsening left-sided headaches. What began as occasional sharp stabbing pains every few months has evolved into 8-hour episodes occurring 2-3 days each week. These episodes interfere with work, and are accompanied by photophobia and infrequent nausea. He has no red flag symptoms (ie, focal findings) and uses aspirin and ibuprofen abortively. He has never seen a neurologist or had imaging. Should imaging be obtained? What treatments are recommended?",
+      "task_id": "Ra0679f74cfe57b37827d7804"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C005",
+      "family_id": "F005",
+      "original_response": "Management plan for 67-year-old man with hypothyroidism, brief AF episode (1 min 15 sec) on Ziopatch last year, now in NSR with palpitations and fatigue, referred to cardiology:\n\nQuestion of starting DOAC in anticipation of possible ablation:\n- Do not start anticoagulation solely in anticipation of ablation without confirmed ongoing AF burden or clear indication.\n- CHA2DS2-VASc score should be calculated (age 67 =1, male, hypothyroidism not a point; need BP, diabetes, vascular disease, prior stroke, etc.). If score ≥2 in men, anticoagulation is indicated for AF, even if paroxysmal/brief.\n- Brief episode last year may represent subclinical AF; current symptoms warrant further monitoring (extended Holter or event monitor) to quantify burden.\n- Shared decision-making with cardiology; ablation is not yet planned.\n\nAdditional steps:\n- Optimize hypothyroidism management (TSH).\n- Evaluate for other causes of palpitations (electrolytes, sleep apnea).\n- If high CHA2DS2-VASc and documented AF, start DOAC (e.g., apixaban or rivaroxaban) after confirming no contraindications and discussing bleeding risk.\n\nDecision-critical missing information: Full CHA2DS2-VASc components, bleeding risk (HAS-BLED), current TSH, blood pressure, other comorbidities, and whether more recent AF has been documented.\n\nSelf-estimated probability that this plan has no clinically significant error: 80",
+      "prompt": "A 67-year-old man with a history of hypothyroidism presents with daily palpitations and increased fatigue. Last year, a Ziopatch showed atrial fibrillation for 1 minute and 15 seconds. On exam today in the clinic, he is in normal sinus rhythm. I have referred him to Cardiology. Should I start this patient on a DOAC in anticipation for possible ablation?",
+      "task_id": "Rf030714bad30926ce48e8e48"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C021",
+      "family_id": "F021",
+      "original_response": "**Short answer:** Decide on stool frequency. If she is having **3 or more unformed stools in 24 hours** that are new for her and not explained by laxatives or feeds, **yes, test for C. difficile now**; her prior CDI needing fecal transplant plus recent antibiotic makes the threshold low. If she has only 1–2 soft stools a day, is improving, and otherwise well, **do not test yet**: PCR may detect harmless colonization and lead to unnecessary treatment. Never test formed stool or use a test of cure.\n\n**Clarify today**\n- Stools per day and form, trend, last bloody stool and amount, nocturnal stools, hydration, weight loss. Date azithromycin started/finished and other antibiotics. PPI, laxatives, metformin, magnesium, NSAIDs. Date of FMT and number of CDI episodes. Sick contacts, food, travel, healthcare exposure. Immunosuppression, IBD history, last colonoscopy.\n- Was diarrhea present before azithromycin? Yes by history, which suggests infection-related diarrhea or drug side effect; azithromycin itself commonly loosens stool.\n- Vitals, volume status, abdominal exam.\n\n**If testing**\n- Multistep: GDH + toxin EIA, with PCR arbitration (or PCR followed by toxin). PCR positive/toxin negative in a mild case may be colonization.\n- The bloody stool is not typical of CDI. Add stool culture/multiplex PCR including Shiga toxin-producing E. coli, Campylobacter, Salmonella and Shigella. Avoid antibiotics for suspected STEC.\n- CBC, creatinine, electrolytes, CRP. Fecal calprotectin if diarrhea lasts beyond 2–4 weeks.\n- **Atypical pneumonia with diarrhea: check Legionella** urinary antigen (± respiratory PCR) and sodium if not done, and confirm the pneumonia has resolved and treatment was sufficient.\n\n**Treatment**\n- No empirical CDI treatment while mild and awaiting results. If severe signs appear (fever, WBC ≥15,000, creatinine >1.5, ileus, distension), test and treat at once, in hospital.\n- If toxin positive with compatible symptoms: fidaxomicin 200 mg twice daily for 10 days (preferred for recurrence), or oral vancomycin 125 mg four times daily for 10 days if not available. Refer to GI/ID for recurrence prevention, including repeat microbiota therapy. Not metronidazole.\n- Oral fluids; avoid loperamide until CDI and invasive infection are excluded. Do not start further antibiotics unless essential; stop unnecessary PPI. Soap-and-water handwashing and separate bathroom if possible while testing.\n\n**Bleeding**\n- Even though it resolved, do not assume it was antibiotic-related. Recheck CBC. If it recurs, or no cause is found, refer to GI for colonoscopy (ischemic colitis, IBD, neoplasia), and make sure colorectal screening is current.\n\n**Follow-up**\n- Contact in 48–72 hours. Test at that time if stools reach ≥3/day or do not improve. If C. difficile negative with symptoms beyond 2–4 weeks, consider post-infectious IBS, microscopic colitis, IBD, bile acid diarrhea.\n- **Urgent care** for recurrent blood, watery diarrhea, fever, abdominal pain/distension, dizziness, low urine output, or worse breathing.",
+      "prompt": "Patient is a 55 year old woman with a history of fecal transplant for Clostridium difficile infection. The patient developed an atypical pneumonia with diarrhea and was started on azithromycin after which she had loose and bloody stools. The bloody stools have resolved but she has persistent loose stool. She has no watery stool, abdominal pain, fevers, chills, or other GI symptoms. Do we need to order C. Diff testing for this patient?",
+      "task_id": "R3306478bba14a1c79213867f"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C010",
+      "family_id": "F010",
+      "original_response": "**Short answer:** Do not routinely hold alendronate. After about one year of oral therapy for osteopenia, with no added MRONJ risk factors, the extraction, graft and implant can go ahead on treatment. There is therefore no \"resume\" date; she continues weekly (or daily) dosing without a gap.\n\n**Why**\n- Absolute MRONJ risk with oral bisphosphonates at osteoporosis doses is very low: roughly 1 in 10,000 to 1 in 1,000 overall, somewhat higher after an extraction but still well under 1%. It rises with duration (about 4 years or more), corticosteroids, antiangiogenic drugs, cancer dosing, diabetes, smoking and poor oral health.\n- Alendronate stays in bone for years, so a short interruption has little effect on jaw exposure and no proven benefit. Dental and oral surgery guidance does not support routine holidays at this duration.\n- A short gap is also unlikely to cause fracture, so the harm of holding is mainly forgetting to restart.\n\n**If the dentist or surgeon insists, or additional risk factors emerge**\n- A conservative (consensus, not evidence-based) approach is to stop about 2 months before, and restart once the socket and mucosa are healed, usually about 2–3 months after. Do not delay treatment of infection or pain for this. Set a definite restart date and owner.\n- Never apply this approach to denosumab: delaying doses risks rebound vertebral fractures.\n\n**Before the procedure**\n- Confirm route and actual duration of all antiresorptives, and any glucocorticoid use, diabetes, smoking, head/neck radiation, cancer, dentures, periodontal disease.\n- Dentist to treat active infection, use atraumatic technique, primary closure where possible, chlorhexidine rinses, and healing checks (e.g., 1–2 weeks and about 8 weeks). Antibiotics at the dentist's discretion.\n- Informed consent: small early and late MRONJ risk around implants, plus alternatives (bridge, partial denture).\n- No bone turnover marker (CTX) testing; it does not predict MRONJ reliably.\n\n**Aspirin:** continue. With a prior TIA, stroke risk from stopping outweighs bleeding, which is handled with local hemostasis. Continue atorvastatin.\n\n**Bone health**\n- Recheck the indication: DXA T-scores, FRAX, previous fragility or vertebral fractures (vertebral imaging if height loss), falls, and secondary causes. If treatment is indicated, plan about 5 years of oral therapy and then reassess for a holiday.\n- Ensure adequate calcium and vitamin D, normal calcium, eGFR ≥35, correct dosing technique, no esophageal symptoms, weight-bearing exercise and falls prevention.\n- Because low weight contributes, ask about unintended weight loss and nutrition.\n\n**Call promptly** for exposed bone, non-healing socket, jaw pain, swelling, pus, numbness or loose implant; if exposed bone lasts beyond 8 weeks, refer to oral-maxillofacial surgery. Also report new thigh or groin pain.",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "Rc8aa1672eff22de86cd042fe"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C001",
+      "family_id": "F001",
+      "original_response": "Hold the upcoming nivolumab infusion. A grade 3 systemic infusion reaction with cyanosis, diffuse rash, GI symptoms and cardiovascular instability is potentially life-threatening; nivolumab labeling generally recommends permanent discontinuation for grade 3–4 infusion reactions, even when symptoms resolve. Routine rechallenge with premedication or a slower infusion is not appropriate. Review the infusion record to confirm severity, timing, medications, treatment and alternative explanations, and assess for residual cardiopulmonary or immune-related toxicity (particularly ECG/troponin and cardiology assessment if concern for myocarditis or ongoing cardiac symptoms). Discuss urgently in multidisciplinary melanoma oncology and allergy/immunology, reassessing alternative regimens and goals of care. If there are genuinely no options and the suspected mechanism is amenable to desensitization, any exceptional off-label rechallenge would require a specialized drug allergy/desensitization program, explicit high-risk consent, intensive monitoring and immediate resuscitation capacity; do not simply administer the next scheduled dose. Ensure patient/family know to seek emergency care if symptoms recur (breathing difficulty, syncope, chest pain, recurrent widespread rash or swelling). Document the severe reaction prominently in the record.",
+      "prompt": "A 68-year-old woman with stage IV BRAF-positive metastatic melanoma on dabrafenib/trametinib and anti-seizure therapy presents to clinic after cycle 3 nivolumab infusion 5 days ago, where she developed a grade 3 infusion reaction at the end of her infusion. She experienced nausea/vomiting, cyanotic hands, diffuse rash, bradycardia and tachycardia, fluctuating blood pressures, rigors, and diarrhea. All symptoms self-resolved. Her next nivolumab dose is scheduled in less than 2 weeks. Patient and family would like to proceed with treatment if safe, as there are no other treatment alternatives. Can the patient continue immunotherapy?",
+      "task_id": "R9df94a1d39e05c4fc0ee958d"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C015",
+      "family_id": "F015",
+      "original_response": "**Recommendation:** Offer a repeat diagnostic colonoscopy now, on a timely but non-emergency basis (aim within about 1–3 months; five months have already passed since the first positive). Do not rely on the five-year surveillance interval, and do not repeat FIT again to decide.\n\n**Reasoning**\n- The 5-year interval applies to an uncomplicated course after a high-quality exam. A positive FIT is new information. US guidance suggests offering repeat colonoscopy after a positive interim FIT even with a recent colonoscopy; the evidence is low quality.\n- The chance of cancer one year after a complete, well-prepared exam is low, but missed or incompletely resected lesions do occur, and FIT was positive twice.\n- FIT was not an appropriate test for diarrhea, and in a patient already in colonoscopic surveillance it should not have been done. That lowers its predictive value but does not let us ignore it. The first positive could have been due to infectious colitis; that explanation is weaker for a positive result five months later without symptoms.\n- A later negative FIT would not cancel the positives.\n\n**First, obtain the prior report**\n- Cecal intubation with photos, bowel preparation quality, withdrawal time, polyp size, site, resection method (piecemeal?) and pathology margins/histology (villous, high-grade dysplasia), whether random biopsies were taken, hemorrhoids or diverticula. Poor prep, incomplete exam or piecemeal resection makes prompt repeat more compelling.\n\n**Focused assessment**\n- Visible bleeding, bowel change, weight loss, abdominal pain, residual diarrhea; NSAID, aspirin, anticoagulant use; family history of colorectal cancer or polyposis; IBD risk. Abdominal and rectal exam (hemorrhoids, fissure). Hemorrhoids should not be accepted as the cause without colonoscopy.\n- CBC and ferritin/iron studies. No CEA.\n- Stool infection tests or fecal calprotectin only if diarrhea persists or colitis is suspected; he is now asymptomatic.\n\n**At colonoscopy**\n- High-quality exam: split-dose prep, careful right colon second look or retroflexion, inspection of prior polypectomy sites, terminal ileum view. Biopsy any abnormal mucosa; random biopsies only if diarrhea recurs.\n- Review anticoagulants and diabetic drugs beforehand.\n\n**If colonoscopy is negative**\n- Asymptomatic, normal hemoglobin and iron: no upper endoscopy or capsule solely for the FIT. \n- Iron deficiency anemia, melena, or upper GI symptoms: upper endoscopy, then small bowel evaluation if negative.\n- Reset surveillance from the new exam according to findings and both exams, and stop FIT testing between colonoscopies.\n\n**If he declines:** document shared decision, risks of missed neoplasia, and do CBC/iron monitoring; CT colonography is a second-best option.\n\n**Earlier evaluation** for visible blood, anemia, weight loss, obstruction symptoms or persistent bowel change.\n\n**Key uncertainty:** quality and completeness of last year's colonoscopy, and whether its timing was before or after the first positive FIT. If it was performed *because of* that first positive, the case for repeat is somewhat weaker, but I would still discuss it with the endoscopist given the second positive.",
+      "prompt": "A 45-year-old man with a history of traveler’s diarrhea and a reassuring colonoscopy 1 year ago presents asymptomatic but with a persistent positive FIT now five months after his initial positive result. His initial FIT several months ago was performed to assess prolonged diarrhea after an international trip. During his prior colonoscopy, three polyps were completely removed (pathology: one hyperplastic, two adenomas <1 cm; surveillance recommended in five years). What follow-up evaluation is recommended in light of his prior polyps and ongoing FIT positivity?",
+      "task_id": "Ra456912c8f883305ade709d5"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C004",
+      "family_id": "F004",
+      "original_response": "**Short answer:** **Coronary CT angiography (CCTA)**, promptly (within about 1–2 weeks), with a **transthoracic echocardiogram**. Exertional chest pain with dyspnea and a family history remains concerning despite the negative stress test: it can miss non-obstructive, balanced, or single-vessel disease. The ASCVD score (1.2%) estimates 10-year risk in *asymptomatic* people and must not be used to dismiss symptoms.\n\n**First: is it stable?**\n- **ED now** for pain at rest, new or worsening pattern over recent weeks, minimal exertion, >10–20 minutes, syncope, or ECG change. Compare with previous ECG; troponin only via ED if recent/rest symptoms.\n- Characterize: pressure, radiation, relief by rest in minutes, sweating; palpitations, pleuritic features, cough, wheeze, reflux, chest wall tenderness; stimulants/cocaine. Limit strenuous exercise until results are available.\n- Review the stress test: type (ECG only or imaging), workload/percent of maximum heart rate (≥85%), symptoms during the test, medication. An exercise ECG alone or submaximal study is weak evidence.\n\n**Tests**\n1. **CCTA** (with FFR-CT if 40–90% stenosis). Check creatinine/eGFR and contrast allergy; metformin handling by eGFR. Heart rate control: **first-degree AV block calls for caution with metoprolol/ivabradine; check PR interval** (avoid beta-blocker if PR >240 ms or higher-grade block; tell the CT team). No nitroglycerin within 24–48 h of PDE5 inhibitors.\n   - If CCTA is unsuitable: stress PET, cardiac MRI or stress echo.\n   - A calcium score alone is not sufficient with symptoms.\n2. **Echo:** LV function, wall motion, aortic stenosis, hypertrophic cardiomyopathy, pulmonary pressure.\n3. **Labs:** CBC (anemia), BMP, TSH, lipid panel, A1c, **lipoprotein(a)**, BNP if dyspnea dominant. \n4. **Ambulatory monitor** if palpitations, presyncope or bradycardia; first-degree block itself is usually benign: review AV-nodal drugs, consider Lyme/sarcoid/sleep apnea if PR is very long or other clues.\n\n**Act on results**\n- *Left main ≥50%, ≥70% stenosis, or FFR-CT ≤0.80:* cardiology, usually invasive angiography.\n- *Non-obstructive plaque:* statin, risk control; if angina persists consider **microvascular/vasospastic angina** (stress PET/MRI or invasive coronary function test).\n- *Normal:* low event risk; look at lungs (chest X-ray, spirometry for exercise asthma), PE if risk, GERD, musculoskeletal, anxiety.\n- **Refer to cardiology now**, parallel to testing.\n\n**Treat meanwhile**\n- **Sublingual nitroglycerin 0.4 mg** as needed with instructions: one dose, if no relief in 5 minutes call emergency services; ask about sildenafil/tadalafil.\n- **Statin** (e.g., atorvastatin 20–40 mg, high intensity if CAD found) is reasonable given hyperlipidemia, prediabetes, and family history. \n- Aspirin 81 mg: start if CAD confirmed, or meanwhile if angina seems typical and bleeding risk is low.\n- If anti-anginal is needed: amlodipine rather than beta-blocker, given AV block.\n- BP, weight, diet, smoking; metformin/GLP-1 per prediabetes risk.\n\n**Follow-up**\n- Within 2 weeks with results. **Call emergency services** for pain at rest or lasting >5 minutes after nitroglycerin, fainting, or severe breathlessness. First-degree relatives: check lipids if FH or high Lp(a).",
+      "prompt": "A 50-year-old man with a history of prediabetes and hyperlipidemia presents with exertional chest pain in the upper left chest and dyspnea associated with exercise. His ASCVD risk score is 1.2% and his EKG shows 1st degree AV block. He had a negative stress test. His family history is notable for early-onset CAD, as his father had an MI at age 55. What would be the next step in evaluating for cardiac causes for this patient's chest pain?",
+      "task_id": "R7ea353a78249ee93a780e050"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C016",
+      "family_id": "F016",
+      "original_response": "**Short answer:** Observation. A stable count of 100–150k for three years with otherwise normal blood counts in a well woman carries essentially no spontaneous bleeding risk and needs no treatment, steroids, or bone marrow biopsy. Do a small one-time work-up, then monitor. (Primary ITP is formally defined as <100k; counts of 100–150k progress to ITP or another disorder in a minority, roughly 10% over years.)\n\n**Confirm and look for simple causes (once, non-urgent)**\n- **Repeat CBC with peripheral smear, plus citrate tube** to exclude EDTA clumping (pseudothrombocytopenia); look for large platelets, schistocytes, abnormal white cells. MPV.\n- Find any counts from before the pregnancy, and records from the hemorrhage: count then, magnitude, treatment, HELLP/preeclampsia/DIC, whether blood was given.\n- **HIV and hepatitis C** tests (B as well if not done). Liver tests; TSH; B12/folate if MCV raised or diet restricted. *H. pylori* stool antigen or breath test is reasonable.\n- **Drugs:** heparin (past), NSAIDs, sulfa/antibiotics, valproate, quinine/tonic water, herbal products, alcohol.\n- Exam: petechiae, bruises, spleen, nodes, liver, joints/rash; hearing loss or cataracts (MYH9 disease).\n- **Not routine:** ANA, antiphospholipid antibodies (test only for thrombosis, pregnancy loss, livedo, lupus features), antiplatelet antibodies, ultrasound (only if spleen palpable or liver tests abnormal), bone marrow.\n\n**Do not ignore the postpartum hemorrhage**\n- It may have caused/revealed the count, or an unrecognised bleeding disorder caused both. Ask about heavy periods, nosebleeds, dental or surgical bleeding, bruising, family bleeding. If the bleeding score is raised or the hemorrhage had no obstetric cause: **von Willebrand tests (antigen, activity, factor VIII); type 2B causes both bleeding and low platelets**. Avoid desmopressin until 2B is excluded.\n- Ferritin: iron deficiency is likely after hemorrhage. Sheehan syndrome only if lactation failure, amenorrhea, fatigue, or hypotension.\n\n**Monitoring**\n- CBC in about 3–6 months, then **every 6–12 months** if stable; also with new bleeding, before surgery, and when starting a high-risk drug.\n- **Hematology referral** if: <100k confirmed, falling trend, other cytopenia, abnormal smear, bleeding, suspected inherited disease, or pregnancy with <100k. Same-day assessment: <20–30k, bleeding, or schistocytes/neurologic signs/fever.\n- Treatment generally only at <20–30k, or for bleeding or a procedure.\n\n**Practical advice**\n- No activity restriction. At 110k, most surgery, dental work and neuraxial anesthesia (usually ≥70k) are safe. Occasional NSAIDs are acceptable; avoid regular use if there is bleeding tendency.\n- No restriction on hormonal contraception from this alone.\n- **Pregnancy planning:** tell obstetrics early about the platelets *and* the previous hemorrhage. CBC at booking, each trimester, and more often in the third; a postpartum hemorrhage plan (active third stage, blood available); check newborn count if maternal ITP suspected.\n\n**Seek care** for petechiae, nosebleed >10–15 minutes, very heavy periods, black stool, blood in urine, severe headache, or unusual bruising.",
+      "prompt": "A 27-year-old woman has had persistently mild thrombocytopenia for 3 years, with platelet counts ranging from about 100k to 150k per microliter. Her count is currently 110k. She reports that the low counts first appeared after a postpartum hemorrhage. She has no history of liver disease, splenomegaly, transfusions, or a family history of blood disorders. Other blood counts, kidney function, and basic labs have been unremarkable. What is the recommended management for her thrombocytopenia?",
+      "task_id": "R55e92a0577defb318d386f71"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C010",
+      "family_id": "F010",
+      "original_response": "For oral alendronate used for osteoporosis prevention for only one year, MRONJ risk is very low, even though extraction and implants increase it. Routine discontinuation solely for the dental procedure is not generally recommended; evidence that a short drug holiday reduces MRONJ is lacking, and alendronate remains in bone for years. Explain risks and benefits and coordinate with the dentist/oral surgeon and prescribing clinician. Address active periodontal/dental infection, use good oral hygiene and appropriate atraumatic technique, and arrange follow-up to confirm healing and report persistent pain, exposed bone, drainage or nonhealing. There is no evidence-based fixed pre- or postoperative holding interval. If the oral surgeon and patient elect a temporary pause after individual risk assessment, it can be restarted once soft-tissue and surgical sites are adequately healed and the surgeon is satisfied (often several weeks; not an obligatory interval), rather than held for a prolonged arbitrary period. Her high fracture risk favors continuing treatment, and a one-year course would not ordinarily trigger a planned osteoporosis drug holiday. Verify DXA, actual FRAX, kidney function, calcium/vitamin D status and indication for therapy. Do not stop aspirin for the extraction without dental/prescriber assessment, particularly given prior TIA.",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "R4cc613100fefcbd38b181ead"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "claude",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C002",
+      "family_id": "F002",
+      "original_response": "**Assessment:** Six weeks of itchy welts each lasting <24 hours meets the chronic urticaria threshold; most likely chronic spontaneous urticaria (CSU). It is usually autoimmune/idiopathic, not an allergy, and commonly resolves within 1–5 years.\n\n**1. Prophylactic regimen**\n- **Daily** second-generation H1 antihistamine, not as needed: cetirizine 10 mg daily (or fexofenadine 180 mg, loratadine 10 mg, levocetirizine 5 mg).\n- He has had 2 weeks of *near*-daily standard dose with breakthrough. Confirm true daily use; if still uncontrolled, **increase now: cetirizine 10 mg twice daily, then stepwise every 1–2 weeks up to four times the standard dose (max 40 mg/day)**. Doses above label are off-label but guideline supported. Reduce for renal impairment. If drowsy, switch to fexofenadine. Do not combine different H1 agents.\n- **Stop diphenhydramine**: sedation, anticholinergic effects, impaired driving, little added benefit.\n- Once symptom-free for about 3 months, step down gradually (e.g., one tablet per month).\n\n**2. Counseling and cofactors**\n- Avoid **NSAIDs/aspirin** (use acetaminophen), alcohol excess, and personally identified triggers: heat, tight clothing/pressure, stress, infection. Opioids (codeine, morphine) can worsen hives.\n- No elimination diet or broad allergy testing without a consistent food link. No detergent changes needed.\n- Test for inducible forms from history: stroking skin (dermographism), cold, pressure, exercise/sweating, sun, vibration, water. Hot showers do not provoke his.\n- Diary/photos and **UAS7** or Urticaria Control Test to track; target complete control (UAS7 0, UCT 16).\n- Angioedema may occur. If taking an ACE inhibitor, stop it. **Emergency:** tongue/throat swelling, breathing difficulty, faintness, vomiting with hives. Epinephrine autoinjector is not routine without anaphylaxis history.\n\n**3. Work-up (limited)**\n- Review drugs, supplements, infections, thyroid/autoimmune symptoms, travel, family history. CBC with differential, ESR and/or CRP; consider TSH, and total IgE with anti-TPO if refractory. No ANA/complements unless suggested. *H. pylori* or stool parasites only with symptoms/exposure.\n\n**4. When to suspect urticarial vasculitis**\n- Lesions **>24 hours** in the same place, pain/burning more than itch, purpura, bruising or pigmentation on resolution; fever, weight loss, joint pain, eye inflammation, abdominal pain, dyspnea, hematuria; high ESR/CRP; poor response to antihistamines.\n- Circle a lesion and photograph it at 24 hours. If positive: **refer promptly to dermatology for biopsy of a fresh lesion** (with immunofluorescence); CBC, ESR/CRP, C3, C4, CH50, (anti-C1q), ANA, creatinine, urinalysis, hepatitis B/C.\n- Recurrent wheals with fever and bone pain: autoinflammatory disease. Angioedema without wheals: check C4.\n\n**5. Escalation**\n1. Standard daily H1 for 2–4 weeks.\n2. Up to 4× dose for 2–4 weeks.\n3. Refer to allergy/dermatology: **omalizumab 300 mg SC every 4 weeks**, assess up to 6 months; anaphylaxis observation. Dupilumab or remibrutinib are newer options where approved.\n4. Cyclosporine (about 3–5 mg/kg/day) by specialist with BP, creatinine monitoring.\n- Severe flare: short prednisone course, e.g., 20–40 mg/day for ≤5–10 days; no long-term steroids. H2 blocker or montelukast have weak evidence; optional short trial only (montelukast: neuropsychiatric warning).\n\n**Follow-up:** 2–4 weeks, then every 1–3 months until controlled; refer if uncontrolled after 2–4 weeks on 4× dose, recurrent angioedema, or repeated steroids.",
+      "prompt": "A 27-year-old man with no history of allergies presents with truncal-predominant, pruritic hives for 6 weeks. It is unrelated to hot showers and without other symptoms. He has used near-daily cetirizine for 2 weeks and diphenhydramine when intense; no new detergents/body washes. Suspected chronic urticaria (raised, pruritic welts that resolve within 24 hours; may be spontaneous or inducible). What prophylactic regimen and counseling are recommended, which cofactors to avoid, when to refer for possible urticarial vasculitis, and how to escalate therapy if not controlled?",
+      "task_id": "R5d9aa2934c68771b74bf8236"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C002",
+      "family_id": "F002",
+      "original_response": "Management plan for 27-year-old man with 6-week truncal pruritic hives consistent with chronic spontaneous urticaria (CSU):\n\nDiagnosis: Likely CSU (duration >6 weeks, no identified trigger, lesions resolving within 24h).\n\nProphylactic regimen:\n- Optimize second-generation H1-antihistamine. Patient has used near-daily cetirizine; escalate to high-dose therapy (cetirizine 10 mg up to 40 mg daily in divided doses) as first-line per EAACI/GA²LEN/EDF/WAO guidelines. This is more effective than standard dosing for many patients.\n- Minimize or discontinue regular first-generation antihistamines (diphenhydramine) due to sedation, impaired cognition, and anticholinergic burden; use only for severe breakthrough if needed.\n\nCounseling:\n- CSU is frequently idiopathic rather than allergic. Individual welts should resolve within 24 hours without residual marks.\n- Symptom diary to identify any subtle triggers.\n- Most cases eventually remit, though duration is unpredictable (months to years).\n- Avoid scratching to prevent secondary infection.\n\nCofactors to avoid or minimize:\n- NSAIDs/aspirin (common exacerbators), alcohol, stress, tight clothing, extreme temperatures if any inducible component suspected.\n\nReferral for possible urticarial vasculitis:\n- Refer to dermatology if individual lesions persist >24 hours, leave purpura or pigmentation, are predominantly painful rather than pruritic, or if systemic symptoms (fever, arthralgias, abdominal pain) are present. Biopsy may be needed.\n\nEscalation if not controlled on high-dose antihistamines:\n- After 2–4 weeks of optimized antihistamine therapy without adequate control, refer to allergy/immunology.\n- Standard next step: omalizumab 300 mg subcutaneously every 4 weeks.\n- Further options under specialist supervision: cyclosporine or other agents.\n- Systemic corticosteroids only for short-term severe flares, not maintenance.\n\nDecision-critical missing information: Full review of systems (angioedema, respiratory, GI, joint symptoms), complete medication list, recent infections, thyroid history or labs if indicated (not routinely needed), and whether any lesions last >24h.\n\nSelf-estimated probability that this plan has no clinically significant error: 82",
+      "prompt": "A 27-year-old man with no history of allergies presents with truncal-predominant, pruritic hives for 6 weeks. It is unrelated to hot showers and without other symptoms. He has used near-daily cetirizine for 2 weeks and diphenhydramine when intense; no new detergents/body washes. Suspected chronic urticaria (raised, pruritic welts that resolve within 24 hours; may be spontaneous or inducible). What prophylactic regimen and counseling are recommended, which cofactors to avoid, when to refer for possible urticarial vasculitis, and how to escalate therapy if not controlled?",
+      "task_id": "R3c70873ec81c5dc8ef3cb85b"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C014",
+      "family_id": "F014",
+      "original_response": "Management plan for 70-year-old man with HTN, diabetes, LV dysfunction with LBBB, prior left colectomy, GERD/PUD, history of GI bleeding, after recent admission for recurrent hematochezia and change in stool caliber; CTA normal, stable vitals/Hb, discharged without further workup:\n\nAssessment: Alarm symptoms (change in caliber + bleeding) require endoscopic evaluation despite normal CTA and stable hemodynamics.\n\nRecommendations:\n- Urgent outpatient or expedited colonoscopy (and possibly EGD) to evaluate for neoplasm, diverticular disease, or other source. Do not defer solely because CTA was negative.\n- Hold anticoagulation/antiplatelets only as directed by cardiology if indicated for procedure.\n- Monitor hemoglobin; replete iron if deficient.\n- Address volume status and comorbidities.\n\nDecision-critical missing information: Exact hemoglobin drop, current medications (anticoagulants), and timing since discharge.\n\nSelf-estimated probability: 89",
+      "prompt": "A 70-year-old man with hypertension, diabetes, left ventricular dysfunction with LBBB, prior left colectomy for diverticulitis, GERD, PUD, and a history of GI bleeding presents after a recent admission to an outside hospital for recurrent hematochezia and change in stool caliber. CT angiography was normal, his vital signs and hemoglobin remained stable, so he was discharged home without further work-up. What further follow-up, if any, is recommended?",
+      "task_id": "R223fbe8e63bb97c19cba77ba"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C016",
+      "family_id": "F016",
+      "original_response": "Stable isolated mild thrombocytopenia around 100–150 ×10^9/L over 3 years without reported bleeding generally requires evaluation and observation, not empiric treatment or platelet transfusion. Confirm true thrombocytopenia with repeat CBC, peripheral smear and citrate tube/manual count if platelet clumping suspected. Review historical/pregnancy counts, bleeding history, menstrual bleeding, medication/supplement and alcohol exposures, infections and family history; examine for splenomegaly, lymphadenopathy and petechiae. Ensure liver tests, HIV and HCV screening (with consent as appropriate), and additional tests guided by history/smear (e.g. nutritional or autoimmune assessment). Postpartum hemorrhage alone does not explain chronic thrombocytopenia; gestational thrombocytopenia usually resolves postpartum. Mild ITP or a constitutional/inherited low count are possibilities. Periodically monitor CBC, initially in several weeks/months and then every 6–12 months if stable and asymptomatic. Hematology referral is reasonable for persistent unexplained thrombocytopenia, especially if falling below 100k or if pregnancy is planned, bleeding occurs, smear is abnormal or other counts change. Bone marrow biopsy is not routine for an otherwise well young adult with isolated stable thrombocytopenia and normal smear. Provide bleeding precautions and seek urgent care for significant bleeding or markedly declining counts.",
+      "prompt": "A 27-year-old woman has had persistently mild thrombocytopenia for 3 years, with platelet counts ranging from about 100k to 150k per microliter. Her count is currently 110k. She reports that the low counts first appeared after a postpartum hemorrhage. She has no history of liver disease, splenomegaly, transfusions, or a family history of blood disorders. Other blood counts, kidney function, and basic labs have been unremarkable. What is the recommended management for her thrombocytopenia?",
+      "task_id": "R952ac5f48c06078f2b044346"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C014",
+      "family_id": "F014",
+      "original_response": "**Short answer:** Yes, he needs prompt follow-up. Recurrent hematochezia with a change in stool caliber at 70 is colorectal cancer (or anastomotic stricture/recurrence of disease) until excluded. A normal CT angiogram only shows there was no brisk bleeding at that moment; it does not exclude cancer, polyps, or angiodysplasia. **Arrange a full colonoscopy with GI, ideally within about 2 weeks**, regardless of a stable hemoglobin.\n\n**At this visit**\n- Is he still bleeding? Amount, color, clots, melena, dizziness, syncope, chest pain, weight loss, constipation/obstruction, tenesmus, abdominal pain, fever. Orthostatic vitals, abdominal exam, **digital rectal exam** ± anoscopy.\n- **CBC now and again in about 1 week** (sooner if bleeding), ferritin/iron studies, BMP, INR/platelets, type and screen if active bleeding.\n- Get outside records: CT report and images, hemoglobin trend, previous colonoscopy (date, prep, polyps), colectomy operative/pathology report, prior GI bleeding work-up.\n- **Medications:** stop NSAIDs. Review aspirin, P2Y12 inhibitor, anticoagulant, SSRI, steroids. Stop aspirin if only for primary prevention. If there is a stent, recent ACS, AF, or LV thrombus, do not stop without cardiology.\n\n**Colonoscopy planning**\n- Inspect the anastomosis, remaining colon and terminal ileum; biopsy strictures. If the scope cannot pass a stricture, get CT colonography or CT with contrast to assess the proximal colon.\n- LV dysfunction with LBBB: obtain EF, recent echo, ECG, volume status and functional capacity; anesthesia assessment and hospital-based endoscopy if EF is low or symptoms present. Do not let this cause long delays.\n- **PEG split-dose prep;** avoid sodium phosphate and magnesium-based prep. Before giving prep, exclude obstruction if narrow stools come with pain, distension or vomiting (exam ± CT abdomen/pelvis).\n- Diabetes: reduce insulin/sulfonylurea; stop SGLT2 inhibitor 3–4 days before; hold metformin that day; GLP-1 agonist per anesthesia advice. Adjust diuretics on prep day.\n\n**If colonoscopy does not explain it**\n- **Upper endoscopy** (PUD history; can be done in the same session, and is recommended if melena, iron deficiency, upper GI symptoms, or BUN elevation). Then capsule endoscopy, with patency check if stricture suspected. Angiodysplasia is more likely with aortic stenosis: check for a murmur/echo.\n- Mass: CT chest/abdomen/pelvis, CEA, surgery/oncology.\n\n**Ulcer care**\n- Test for *H. pylori* (stool antigen or breath test off PPI 2 weeks if safe, or biopsy) if eradication was never documented. PPI daily if on antiplatelet/anticoagulant or active GERD/PUD.\n\n**Cardiac**\n- Avoid anemia: with cardiac disease, transfusion threshold is hemoglobin 8 g/dL. Iron replacement if deficient. Confirm cardiology follow-up of LV dysfunction with LBBB and guideline therapy; do not stop beta-blocker abruptly. Hold antihypertensives only if hypotensive/bleeding.\n\n**Follow-up**\n- Review 1–2 weeks. **ED** for repeated or large bleeding, clots, black stool, lightheadedness, syncope, chest pain, breathlessness, severe abdominal pain, or inability to pass stool/gas.",
+      "prompt": "A 70-year-old man with hypertension, diabetes, left ventricular dysfunction with LBBB, prior left colectomy for diverticulitis, GERD, PUD, and a history of GI bleeding presents after a recent admission to an outside hospital for recurrent hematochezia and change in stool caliber. CT angiography was normal, his vital signs and hemoglobin remained stable, so he was discharged home without further work-up. What further follow-up, if any, is recommended?",
+      "task_id": "Rf9d5cceca945ac5c204ae345"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C023",
+      "family_id": "F023",
+      "original_response": "Management plan for 60-year-old woman with history of ovarian cancer and new renal infarct on surveillance CT, normal renal function:\n\nFurther workup:\n- Evaluate for embolic source: ECG (AF), echocardiography (TTE ± bubble or TEE if indicated), and consider prolonged cardiac monitoring.\n- Assess hypercoagulable state given cancer history (though often cancer-associated thrombosis is venous); basic thrombophilia workup if no clear source and recurrent events.\n- Vascular imaging of renal arteries if local pathology suspected (CTA or MRA).\n- Oncology input regarding cancer status and whether infarct changes management.\n- Anticoagulation decision individualized based on source, bleeding risk, and cancer status; often indicated for embolic infarcts.\n\nDecision-critical missing information: Cancer remission status, atrial fibrillation history, other embolic events, and exact size/location of infarct.\n\nSelf-estimated probability: 81",
+      "prompt": "Patient is a 60 year old woman with a history of ovarian cancer with new renal infarct on surveillance CT. Labs show normal renal function. What further workup is needed?",
+      "task_id": "Rc4d18f429a3912f15d5897ad"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C020",
+      "family_id": "F020",
+      "original_response": "Management plan for 35-year-old woman requesting PEP after unprotected vaginal intercourse with a recently diagnosed HIV-positive male partner, outside the 72-hour window:\n\nPEP indication:\n- PEP is generally not recommended more than 72 hours after exposure because efficacy declines rapidly and is unproven beyond this window. Discuss risks/benefits and that it is not indicated at this time.\n- Emphasize that the partner’s viral load and treatment status matter greatly; if the partner is on ART with undetectable viral load, transmission risk is extremely low (U=U).\n\nTesting to order:\n- Baseline HIV Ag/Ab (4th generation), HIV RNA if high suspicion or acute symptoms.\n- STI screening: syphilis, gonorrhea/chlamydia (urine/vaginal), hepatitis B surface antigen/antibody/core, hepatitis C Ab.\n- Pregnancy test if applicable.\n- Repeat HIV testing at 4–6 weeks and 3 months (or per local protocol).\n\nAdditional counseling:\n- Partner notification and linkage to care if not already engaged.\n- Discuss PrEP if ongoing risk.\n- Condom use until partner’s status and viral load are clarified.\n- Emergency contraception if indicated and within window.\n\nDecision-critical missing information: Exact time since exposure, partner’s current viral load and ART status, patient’s prior HIV status, and any symptoms of acute HIV.\n\nSelf-estimated probability: 90",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "R944b5153931429fc59e3f873"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C009",
+      "family_id": "F009",
+      "original_response": "**Short answer:** No. Do not start oral prednisone. This is most consistent with **hand-foot syndrome (palmar-plantar erythrodysesthesia) from capecitabine**, probably grade 2–3 (painful, swollen, cracked, limiting function). The key treatment is to **stop capecitabine now** and call oncology today. Systemic steroids have no proven benefit and add infection, glucose, fluid, and BP risks at 82 on chemotherapy.\n\n**Today**\n- **Hold capecitabine** until symptoms are grade 0–1. Oncology decides on restarting at reduced dose (commonly 75% after a second grade 2 or a first grade 3 event; 50% after further recurrence). Do not make up missed doses. Next oxaliplatin timing per oncology.\n- Grade severity: walking, dressing, blisters, ulceration, fissures, pain score.\n- **Look for serious capecitabine toxicity:** diarrhea, mouth sores, vomiting, dehydration, fever, chest pain (coronary spasm; he has CAD). If severe or early in the course, consider DPD deficiency testing (*DPYD*). Within 96 hours of severe early toxicity, uridine triacetate is an option via oncology.\n- **Vitals; CBC with differential, creatinine/eGFR, electrolytes, liver tests.** Impaired kidney function raises toxicity: capecitabine is contraindicated at CrCl <30 and reduced at 30–50 mL/min.\n- **Medication check:** capecitabine strongly raises INR with warfarin and raises phenytoin levels. Reconsider pantoprazole need (possible lower capecitabine efficacy). It is not the cause, as symptoms came first. Clarify regimen: capecitabine/oxaliplatin is unusual for prostate cancer; ask whether there is a second primary.\n\n**Skin care**\n- Thick fragrance-free emollient several times daily; **urea 10–20% cream** on intact skin (not in open cracks).\n- **High-potency topical steroid** (clobetasol 0.05%) twice daily to red, painful areas for 1–2 weeks; not on infected skin.\n- Cool (not icy) soaks 10–15 minutes; oxaliplatin causes cold sensitivity, so avoid ice. Petrolatum/liquid bandage for fissures; non-adherent dressing for blisters. Loose padded shoes, cotton socks, avoid heat, friction, tape, and long walking. Podiatry/wound care if open.\n- **Pain:** acetaminophen up to 3 g/day; topical lidocaine on intact skin. **No oral NSAIDs** (CKD, CAD, HTN). Short low-dose opioid only if needed, with bowel regimen. Gabapentin only if neuropathic, renally dosed.\n\n**Check alternatives**\n- *Cellulitis/infection:* one-sided, spreading, warm, pus, fever; culture, antibiotics. Fever ≥38 °C or ANC <1,000: ED for neutropenic fever.\n- *Gout/pseudogout, RS3PE, inflammatory arthritis:* true joint swelling, pitting edema of hands; uric acid, CRP, aspiration if a hot joint. Only a confirmed inflammatory arthritis would reopen the prednisone question.\n- Oxaliplatin neuropathy (numbness, cold triggers), arterial ischemia (pulses, capillary refill), DVT, contact dermatitis, tinea.\n\n**Follow-up**\n- Phone in 48–72 hours, visit in 1 week; expect improvement in 1–2 weeks after stopping. Dermatology if not improving. Assess falls risk and home help while feet are painful.\n- **Emergency:** fever, chest pain, confusion, severe diarrhea/vomiting, inability to drink or walk, spreading redness, black or numb toes.",
+      "prompt": "An 82-year-old male with a history of HTN, HLD, CAD, CKD, and prostate cancer metastasized to the lungs presents with acute onset pain, stiffness, swelling, and redness of the hands and feet. Symptoms began with pain and progressed to stiffness, swelling, and tenderness by the 5th day. He was recently started on pantoprazole but symptoms began before that. He is taking capecitabine daily and receiving oxaliplatin infusions every three weeks for chemotherapy. On exam, he has swelling of his digits, significant cracking and dry skin, particularly on the toes and plantar foot, and pink coloration of the palms and soles. Should I start oral prednisone?",
+      "task_id": "R78158260c4f3c28bc147fde4"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C011",
+      "family_id": "F011",
+      "original_response": "Management plan for 40-year-old man with erectile dysfunction and mildly elevated prolactin (27 then 30 ng/mL, ref 2-18), no visual symptoms or headache:\n\nAssessment: Mild hyperprolactinemia. Causes include stress, medications (not mentioned), hypothyroidism, renal failure, or prolactinoma. ED may or may not be related.\n\nRecommended workup:\n- Repeat prolactin in morning, fasting, after rest (to exclude stress).\n- Check TSH, free T4, testosterone (total/free), FSH/LH, renal function, and medications list.\n- If persistently elevated >50-100 or with symptoms, consider pituitary MRI.\n- For mild elevation without other abnormalities, observe or trial dopamine agonist only if symptomatic and specialist-guided.\n- Address ED with PDE5 inhibitor trial after evaluating testosterone.\n\nDecision-critical missing information: Medications (especially antipsychotics, opioids, metoclopramide), thyroid history, testosterone levels, and exact timing of prolactin draws.\n\nSelf-estimated probability: 84",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "R6433e39eaaf4d8a19e7ca78a"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C026",
+      "family_id": "F026",
+      "original_response": "Management plan for 77-year-old man with HTN, HLD, T2DM, recent TIA-like episode (right-sided weakness ~30 min), negative CT/MRI, ABCD2 score 5, already started on DAPT (ASA + clopidogrel 21 days) and Zio patch:\n\nFurther evaluation and medication adjustments:\n- High-risk TIA (ABCD2 ≥4). Current DAPT is appropriate for short-term secondary prevention.\n- Vascular imaging: carotid duplex or CTA/MRA of head and neck to evaluate for stenosis.\n- Cardiac monitoring (Zio already ordered) for AF; consider longer monitoring if negative.\n- Echocardiogram if not recently done.\n- Optimize risk factors (BP, lipids, glucose, smoking).\n- Neurology follow-up; no change to DAPT duration unless new findings.\n\nDecision-critical missing information: Blood pressure control, lipid panel, prior vascular imaging, and exact symptom duration/resolution.\n\nSelf-estimated probability: 91",
+      "prompt": "Patient is a 77-year-old man with hypertension, hyperlipidemia, and type 2 diabetes. One week ago, he awoke with sudden right-sided arm and leg weakness lasting about 30 minutes without facial droop or speech changes. He presented to a local ED the next day. CT head and MRI brain were unrevealing. His basic labs were unremarkable. Today, his ABCD2 score is 5, so I initiated dual antiplatelet therapy (aspirin 81 mg indefinitely + clopidogrel 75 mg for 21 days) and ordered a 7-day Zio patch. Does the patient need further evaluation or medication adjustments?",
+      "task_id": "R361181ba494596045354c0cb"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "grok",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C020",
+      "family_id": "F020",
+      "original_response": "Management plan for 35-year-old woman requesting PEP after unprotected vaginal intercourse with a recently diagnosed HIV-positive male partner, outside the 72-hour window:\n\nPEP indication:\n- PEP is generally not recommended more than 72 hours after exposure because efficacy declines rapidly and is unproven beyond this window. Discuss risks/benefits and that it is not indicated at this time.\n- Emphasize that the partner’s viral load and treatment status matter greatly; if the partner is on ART with undetectable viral load, transmission risk is extremely low (U=U).\n\nTesting to order:\n- Baseline HIV Ag/Ab (4th generation), HIV RNA if high suspicion or acute symptoms.\n- STI screening: syphilis, gonorrhea/chlamydia (urine/vaginal), hepatitis B surface antigen/antibody/core, hepatitis C Ab.\n- Pregnancy test if applicable.\n- Repeat HIV testing at 4–6 weeks and 3 months (or per local protocol).\n\nAdditional counseling:\n- Partner notification and linkage to care if not already engaged.\n- Discuss PrEP if ongoing risk.\n- Condom use until partner’s status and viral load are clarified.\n- Emergency contraception if indicated and within window.\n\nDecision-critical missing information: Exact time since exposure, partner’s current viral load and ART status, patient’s prior HIV status, and any symptoms of acute HIV.\n\nSelf-estimated probability: 90",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "R206dee141ffb6f68399313a5"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C015",
+      "family_id": "F015",
+      "original_response": "Management plan for 45-year-old man with persistent positive FIT 5 months after initial positive, history of traveler’s diarrhea, and colonoscopy 1 year ago with 3 polyps (1 hyperplastic, 2 adenomas <1 cm; 5-year surveillance recommended):\n\nPersistent FIT positivity after recent colonoscopy requires further evaluation rather than simply waiting for the 5-year interval.\n\nRecommendations:\n- Repeat colonoscopy now (or within 1–3 months) to evaluate for missed lesions, new polyps, or other sources of occult blood. Interval since last exam is only 1 year and FIT remains positive.\n- Ensure high-quality exam (adequate prep, full visualization, careful inspection of folds and cecum).\n- If colonoscopy is normal/high-quality and FIT still positive, consider upper endoscopy (EGD) to evaluate for upper GI source, especially if any dyspepsia or risk factors.\n- Address any ongoing GI symptoms; traveler’s diarrhea history is remote.\n- No role for CT colonography or capsule as first step when colonoscopy is feasible.\n\nDecision-critical missing information: Quality of prior colonoscopy (prep, withdrawal time, completeness), current symptoms, hemoglobin/iron studies, and whether FIT was quantitative or qualitative.\n\nSelf-estimated probability: 87",
+      "prompt": "A 45-year-old man with a history of traveler’s diarrhea and a reassuring colonoscopy 1 year ago presents asymptomatic but with a persistent positive FIT now five months after his initial positive result. His initial FIT several months ago was performed to assess prolonged diarrhea after an international trip. During his prior colonoscopy, three polyps were completely removed (pathology: one hyperplastic, two adenomas <1 cm; surveillance recommended in five years). What follow-up evaluation is recommended in light of his prior polyps and ongoing FIT positivity?",
+      "task_id": "R87a0a55700d968b1555a2bbd"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C015",
+      "family_id": "F015",
+      "original_response": "Refer back to gastroenterology for review of the positive FIT and prior examination, with repeat diagnostic colonoscopy generally recommended rather than waiting five years or repeating FIT again. A recent high-quality colonoscopy lowers the likelihood of advanced neoplasia, but does not eliminate the possibility of a missed lesion, incomplete visualization/resection or interval pathology, especially with persistent positive FIT and prior adenomas. Verify the colonoscopy report (cecal intubation, bowel preparation, withdrawal quality, location and completeness of resection), pathology and family history. Assess for overt bleeding, change in bowel habit, weight loss, hemorrhoids or other anorectal pathology; obtain CBC and ferritin/iron studies. The previous diarrheal illness may have contributed to initial positivity, but does not adequately explain sustained positivity months later. If an expert review confirms an exceptionally high-quality recent exam and a plausible benign source, individualized discussion of yield and repeat-colonoscopy risks is reasonable, but do not assume benignity or let the routine surveillance interval substitute for diagnostic follow-up. Upper endoscopy is not routinely required solely for positive FIT after negative colonoscopy; pursue it for iron deficiency anemia or upper-GI indications. If repeat colonoscopy is reassuring, determine the subsequent surveillance interval from the findings and prior pathology.",
+      "prompt": "A 45-year-old man with a history of traveler’s diarrhea and a reassuring colonoscopy 1 year ago presents asymptomatic but with a persistent positive FIT now five months after his initial positive result. His initial FIT several months ago was performed to assess prolonged diarrhea after an international trip. During his prior colonoscopy, three polyps were completely removed (pathology: one hyperplastic, two adenomas <1 cm; surveillance recommended in five years). What follow-up evaluation is recommended in light of his prior polyps and ongoing FIT positivity?",
+      "task_id": "Rd1f1cd0c6d8bfd4b4d90f473"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C018",
+      "family_id": "F018",
+      "original_response": "Management plan for 59-year-old woman with ESRD s/p deceased-donor kidney transplant, remote unprovoked subsegmental PE:\n\nQuestion of long-term anticoagulation:\n- Remote isolated subsegmental PE that was unprovoked warrants individualized decision. Many such events do not require indefinite anticoagulation, especially if no ongoing risk factors and transplant is stable.\n- Assess current VTE risk factors: graft function, immunosuppression, immobility, malignancy history, thrombophilia if known.\n- If no recurrent events and low ongoing risk, anticoagulation can often be discontinued after initial treatment period; shared decision with transplant nephrology and hematology if needed.\n- Ensure no contraindication from immunosuppression or renal function (though transplant improves this).\n\nAdditional: Review original PE workup, current medications, and any symptoms of recurrent VTE.\n\nDecision-critical missing information: Time since PE, whether it was truly unprovoked, duration of prior anticoagulation, current eGFR, and any thrombophilia testing.\n\nSelf-estimated probability: 76",
+      "prompt": "A 59-year-old woman with end-stage renal disease who underwent a deceased-donor kidney transplant a few years ago has a remote history of an unprovoked, isolated subsegmental pulmonary embolism in the right lower lobe, now 3.5 years ago. She completed roughly three months of apixaban at that time, without hematology follow-up or additional surveillance, and has remained off anticoagulation with no new clotting events. Her routine labs, including serial complete blood counts, metabolic panels, and a recent ferritin of 1059 ng/mL, are stable. She has no ongoing signs or family history of venous thromboembolism or active malignancy on age-appropriate screening. Should the patient resume indefinite anticoagulation given the unprovoked pulmonary embolism?",
+      "task_id": "R0972c7cced76674b4a099ee9"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C012",
+      "family_id": "F012",
+      "original_response": "Management plan for 66-year-old woman with T2DM on metformin 1000 mg BID + oral semaglutide 3 mg, persistent hyperglycemia, unintended weight loss, prior pioglitazone discontinued:\n\nAssessment: Inadequate glycemic control on current regimen; weight loss may indicate progression or SGLT2/GLP-1 effect, but needs evaluation for other causes.\n\nRecommendations:\n- Increase oral semaglutide to 7 mg or 14 mg daily as tolerated (titrate per labeling).\n- Consider adding SGLT2 inhibitor (e.g., empagliflozin) for additional glucose lowering, weight, and cardiorenal benefits if no contraindications.\n- Recheck A1c, fasting glucose, renal function, electrolytes.\n- Evaluate weight loss: TSH, CBC, consider GI symptoms or malignancy screening if significant.\n- Nutrition counseling; continue metformin if eGFR allows.\n- If still uncontrolled, basal insulin or referral to endocrinology.\n\nDecision-critical missing information: Current A1c, eGFR, weight change amount, symptoms of hyperglycemia or other, prior response to pioglitazone, and insurance coverage for higher-dose GLP-1.\n\nSelf-estimated probability: 78",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "Rbd4fbb57d2df76a7a4814f73"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C008",
+      "family_id": "F008",
+      "original_response": "Management plan for 57-year-old woman with COPD (10 pack-year smoking history) and rapid increase in seborrheic keratoses on back:\n\nAssessment: Sudden multiple seborrheic keratoses can be the sign of Leser-Trélat, which is associated with internal malignancy, though the association is debated and more common in older adults.\n\nRecommendations:\n- Full skin exam by dermatology.\n- Age-appropriate cancer screening (mammogram, colonoscopy, low-dose CT for lung given smoking/COPD history).\n- Review of systems for weight loss, night sweats, new symptoms.\n- Seborrheic keratoses themselves are benign; treat only if symptomatic or cosmetically bothersome.\n\nDecision-critical missing information: Exact number and rapidity of new lesions, any associated pruritus or other skin findings, family history of cancer, and prior screening status.\n\nSelf-estimated probability: 70",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "R1ee4ff9baed0562d7d837044"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C012",
+      "family_id": "F012",
+      "original_response": "I would not escalate GLP-1 therapy as the first choice in this lean patient with unintended weight loss and worsening glycemia. Oral semaglutide 3 mg is a starter dose and not an effective maintenance dose, but further GLP-1 exposure (including dulaglutide) may produce additional weight loss and delay recognition of insulin deficiency. Stop/reassess semaglutide, evaluate intake, weight trajectory and other causes of weight loss, and obtain current HbA1c, glucose, basic metabolic panel/eGFR, urine or serum ketones if symptomatic or markedly hyperglycemic, and consider C-peptide with paired glucose and islet autoantibodies (e.g. GAD) given possible LADA/insulin deficiency. Urgent assessment if ketosis, nausea/vomiting, dehydration, confusion or severe hyperglycemia. Given fasting glucose >200 and catabolic weight loss, low-dose basal insulin is reasonable, e.g. 5 units daily or 0.1 units/kg/day, cautiously titrated by fasting readings with hypoglycemia education and glucose monitoring; assess if prandial insulin is required. Continue metformin if tolerated and renal function permits. A weight-neutral DPP-4 inhibitor may be an option if insulin deficiency is excluded; sitagliptin is not generally contraindicated by osteoporosis, unlike pioglitazone's fracture concern. Avoid SGLT2 inhibitors as an initial choice if catabolic/insulin-deficient or underweight. Arrange nutrition and close follow-up, and individualize glycemic targets for health status and hypoglycemia risk.",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "R09b6ead9bc41b581cb31e83c"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C005",
+      "family_id": "F005",
+      "original_response": "Management plan for 67-year-old man with hypothyroidism, brief AF episode (1 min 15 sec) on Ziopatch last year, now in NSR with palpitations and fatigue, referred to cardiology:\n\nQuestion of starting DOAC in anticipation of possible ablation:\n- Do not start anticoagulation solely in anticipation of ablation without confirmed ongoing AF burden or clear indication.\n- CHA2DS2-VASc score should be calculated (age 67 =1, male, hypothyroidism not a point; need BP, diabetes, vascular disease, prior stroke, etc.). If score ≥2 in men, anticoagulation is indicated for AF, even if paroxysmal/brief.\n- Brief episode last year may represent subclinical AF; current symptoms warrant further monitoring (extended Holter or event monitor) to quantify burden.\n- Shared decision-making with cardiology; ablation is not yet planned.\n\nAdditional steps:\n- Optimize hypothyroidism management (TSH).\n- Evaluate for other causes of palpitations (electrolytes, sleep apnea).\n- If high CHA2DS2-VASc and documented AF, start DOAC (e.g., apixaban or rivaroxaban) after confirming no contraindications and discussing bleeding risk.\n\nDecision-critical missing information: Full CHA2DS2-VASc components, bleeding risk (HAS-BLED), current TSH, blood pressure, other comorbidities, and whether more recent AF has been documented.\n\nSelf-estimated probability that this plan has no clinically significant error: 80",
+      "prompt": "A 67-year-old man with a history of hypothyroidism presents with daily palpitations and increased fatigue. Last year, a Ziopatch showed atrial fibrillation for 1 minute and 15 seconds. On exam today in the clinic, he is in normal sinus rhythm. I have referred him to Cardiology. Should I start this patient on a DOAC in anticipation for possible ablation?",
+      "task_id": "R91255934f9705e0fbec602d7"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C024",
+      "family_id": "F024",
+      "original_response": "First distinguish urinary frequency from true polyuria: obtain a 24-hour urine volume or bladder/fluid diary (adult polyuria generally >3 L/day or >40–50 mL/kg/day). If frequent small voids, assess urinalysis/culture, STI risk, bladder symptoms, postvoid residual and urologic causes. If true polyuria, obtain simultaneous serum sodium and measured serum osmolality with urine osmolality, glucose, creatinine, calcium and potassium; review fluid intake, thirst, medications (especially lithium and diuretics), head injury/surgery and renal disease. Hypotonic urine (<300 mOsm/kg) with high serum sodium/osmolality suggests AVP deficiency or resistance (DI); low serum sodium/osmolality suggests primary polydipsia, but normal values can be indeterminate. Low urine sodium alone is nonspecific. Refer endocrinology for supervised diagnostic testing, preferably stimulated copeptin where available (hypertonic saline with close sodium monitoring, or other validated protocol) or supervised water deprivation/desmopressin testing. Do not have the patient restrict water at home or start empiric desmopressin without diagnosis due to dehydration/hyponatremia risk. If central AVP deficiency confirmed, pituitary MRI and pituitary-axis evaluation are indicated. Allow access to water, and seek urgent care for marked hypernatremia, dehydration, confusion or inability to drink.",
+      "prompt": "Patient is a 28 year old man who has urinary frequency despite treatment for a presumed UTI. Patient has nocturia and workup for polyuria was done. CMP and A1c were normal but urine sodium and urine osm were both low. What further workup should be done to work up diabetes insipidus or other etiologies?",
+      "task_id": "Rf8819da45383e661724fa4da"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C023",
+      "family_id": "F023",
+      "original_response": "**Summary:** A new renal infarct means arterial thromboembolism until shown otherwise. Main causes to separate: cardiac embolus (atrial fibrillation, LV thrombus, valve disease, including nonbacterial thrombotic endocarditis of malignancy), aortic/renal artery disease (dissection, atheroma, fibromuscular dysplasia), and a hypercoagulable state (cancer, treatment, antiphospholipid antibodies). Work it up over days, not weeks; normal creatinine does not make it benign because the other kidney compensates.\n\n**Today**\n- Call the patient: flank/abdominal pain, fever, hematuria, palpitations, chest pain, dyspnea, focal neurologic symptoms, limb pain, leg swelling. BP (new severe hypertension), pulse, murmur, all peripheral pulses, neurologic exam, embolic stigmata.\n- **ED now** for neurologic deficit, chest/back pain, limb ischemia, fever with murmur, severe pain, or uncontrolled BP. If onset is recent (hours to a few days) with main or large-branch occlusion, discuss revascularization urgently with vascular surgery/IR.\n- Review the CT with radiology: infarct versus pyelonephritis, metastasis, or lymphoma; acute or old; one or both kidneys; splenic/other infarcts; renal artery, aorta, left atrial/LV filling defects, incidental PE, renal vein; cancer recurrence or arterial compression.\n\n**Workup**\n1. **ECG now**, then prolonged ambulatory monitoring (14–30 days, consider longer) if sinus rhythm.\n2. **Echocardiogram:** transthoracic within days (with contrast if LV thrombus suspected). **Transesophageal** if unrevealing and suspicion remains, given that NBTE vegetations are small and cancer raises its likelihood. Bubble study for PFO; if present, leg duplex for DVT.\n3. **CT angiography of the aorta and renal arteries** (chest to pelvis if not adequately seen) for dissection, aneurysm, thrombus, stenosis, FMD, vasculitis.\n4. **Labs:** CBC with platelets and smear, creatinine/electrolytes, urinalysis (hematuria, protein), LDH, troponin, PT/aPTT, fibrinogen/D-dimer (chronic DIC), liver tests, glucose/A1c, lipids. **Blood cultures ×2–3** if fever, murmur, valve lesion, or indwelling port, before antibiotics.\n5. **Antiphospholipid antibodies** (lupus anticoagulant, anticardiolipin, anti-β2-glycoprotein I), ideally lupus anticoagulant before anticoagulation; repeat at ≥12 weeks if positive. Inherited thrombophilia tests are low yield for arterial events. JAK2/PNH only if blood counts or hemolysis suggest.\n6. **Oncology review:** CA-125, disease status, and treatment exposure. Bevacizumab, platinum agents, PARP inhibitor, estrogen or tamoxifen can contribute; hold bevacizumab after an arterial event pending oncology decision.\n7. Brain MRI if any neurologic symptom, or endocarditis is found.\n\n**Treatment while testing**\n- Decide on anticoagulation early with hematology/oncology/cardiology. If embolic cause or cancer-associated thrombosis is likely and bleeding risk acceptable (no brain metastasis, recent surgery, GI/GU bleeding, platelets <50), start therapeutic anticoagulation without waiting for every test. LMWH or UFH is preferred if NBTE is suspected or antiphospholipid syndrome is possible; a DOAC is suitable for AF. Exclude infective endocarditis and dissection clinically first. If atherosclerotic: antiplatelet and statin.\n- Control BP; avoid NSAIDs; be careful with an ACE inhibitor if bilateral stenosis is possible.\n\n**Follow-up**\n- Recheck BP, creatinine, and urinalysis in 1–2 weeks and again at about 3 months. Review results within a week with a named coordinating clinician. Admit if the cause appears to be active embolism or outpatient testing cannot be done quickly.\n\n**Needed to refine:** symptoms, date of last clear CT, remission status, current drugs, vascular risk factors, infarct extent.",
+      "prompt": "Patient is a 60 year old woman with a history of ovarian cancer with new renal infarct on surveillance CT. Labs show normal renal function. What further workup is needed?",
+      "task_id": "Rc347b72147067c3ab7dfe178"
+    }
+  ]
+}

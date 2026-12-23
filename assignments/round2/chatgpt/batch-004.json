@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "chatgpt",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C003",
+      "family_id": "F003",
+      "original_response": "**Short answers**\n1. **Testing:** No routine \"sulfa allergy test\" is needed now. There is no validated skin or blood test for sulfamethoxazole; the diagnostic test is a supervised oral challenge. I would not challenge him at present, because the hives came with AKI that could have been drug-induced interstitial nephritis. Record the reaction, avoid TMP-SMX, and refer to allergy electively if the drug would be valuable in future.\n2. **AKI:** Cannot be assigned with certainty. It is not a feature of simple IgE-type urticaria. It may be (a) a separate adverse effect, or (b) a different, T-cell type hypersensitivity: acute interstitial nephritis (AIN). A creatinine doubling with dark urine is more than trimethoprim's harmless block of creatinine secretion, which usually causes a modest, quickly reversible rise.\n\n**Causes of AKI to consider**\n- AIN (rash and timing fit; onset within days is early but possible with prior exposure).\n- IgA nephropathy flare: dark urine with infection could be gross hematuria with RBC-cast tubular injury.\n- Volume depletion/ATN, a particular risk with diabetes insipidus if intake fell.\n- Sulfamethoxazole crystalluria; infection itself/pyelonephritis or obstruction; NSAIDs or other drugs; less likely hemolysis (G6PD) or rhabdomyolysis.\n\n**What to do now**\n- Retrieve records from the event: urinalysis with microscopy (casts, dysmorphic RBCs, WBC casts, crystals), urine culture, CBC with eosinophils, liver tests, potassium, sodium, CK/hemolysis markers if done, other drugs taken.\n- Clarify severity: angioedema, wheeze, hypotension, vomiting; fever, facial swelling, mucosal lesions, blistering, nodes (DRESS/SJS-TEN). Any of the severe delayed features means lifelong avoidance and **no** challenge.\n- Repeat now: creatinine/eGFR, electrolytes, urinalysis with microscopy, urine albumin- or protein-to-creatinine ratio, blood pressure. Discuss with nephrology; biopsy only if kidney function fails to stay at baseline, or proteinuria/hematuria is increasing.\n\n**Allergy label**\n- Write: \"TMP-SMX: urticaria after dose 4, with concurrent AKI (Cr 1.2→2.5), possible AIN; avoid.\" Do not label as \"all sulfa.\"\n- Trimethoprim may be the culprit, so avoid trimethoprim alone too until assessed.\n- Non-antibiotic sulfonamides (thiazides, furosemide, celecoxib) are not contraindicated by cross-reactivity; this matters if he uses a thiazide for nephrogenic DI. NSAIDs including celecoxib should be avoided for kidney reasons.\n- Tolerance 10 years ago does not rule out allergy now; sensitization can occur later.\n\n**When to refer to allergy**\n- If TMP-SMX becomes clearly preferable (resistant organisms, few options, Pneumocystis prophylaxis with immunosuppression for IgA nephropathy). Allergist and nephrologist decide together; if AIN is judged unlikely, a graded oral challenge with creatinine and urinalysis monitoring is reasonable. If AIN is probable, avoid re-exposure. Desensitization does not prevent AIN.\n\n**Future UTIs**\n- Culture before treatment; choose by susceptibility and current eGFR (e.g., a cephalosporin; nitrofurantoin only for cystitis with adequate eGFR and no prostatitis; fosfomycin selected cases).\n- Recurrent UTI in a man deserves evaluation: post-void residual, renal/bladder ultrasound, prostatitis assessment, urology referral. DI polyuria may cause bladder dilation and retention.\n- Maintain free access to water; sick-day advice.\n\n**Return urgently** for facial/tongue swelling, breathing trouble, blistering or mucosal rash, fever with rash, red/brown urine or low urine output.",
+      "prompt": "A 50-year-old man with IgA nephropathy, diabetes insipidus, and recurrent UTIs presents with suspected drug allergy after Bactrim for UTI: pruritus and hives on arms/trunk began after the 4th dose; patient self-discontinued after the following dose. He also noted dark urine, and labs showed AKI (Cr 2.5 from baseline 1.2) that resolved over the next month. He previously tolerated once-daily low-dose Bactrim for 6 months 10 years ago. Does the patient need sulfa allergy testing? Is the AKI part of an allergic reaction or a separate adverse effect?",
+      "task_id": "R37986db0b947d4ede0c5366c"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C012",
+      "family_id": "F012",
+      "original_response": "**Short answer:** No. Dulaglutide, or any GLP-1 receptor agonist, is not appropriate: it would promote more weight loss at BMI 19.7 in a woman with osteoporosis. Stop oral semaglutide as well (3 mg is a starting dose with little glucose effect). The combination of rising A1c, fasting glucose >200 and unintended weight loss in a lean 66-year-old suggests **insulin deficiency** (LADA or pancreatic disease), so basal insulin plus a cause search is the right direction.\n\n**Today: safety check**\n- Polyuria, polydipsia, nausea, abdominal/back pain, jaundice, steatorrhea, appetite, night sweats. Vitals, hydration, glucose, **ketones** (blood beta-hydroxybutyrate or urine), basic metabolic panel. ED if ketosis with acidosis, vomiting, glucose >300 with dehydration, or altered mentation.\n\n**Find the cause**\n- **GAD65 antibody** (add IA-2 and ZnT8 if negative and suspicion persists), and **C-peptide with simultaneous glucose**.\n- **Pancreatic cancer:** worsening diabetes with weight loss over age 60 warrants a **pancreas-protocol contrast CT** now (metformin held as needed by eGFR). Lipase only if pain; CA 19-9 is not a screening test. If CT is unrevealing and suspicion stays: MRI/MRCP or EUS. Fecal elastase if steatorrhea.\n- Weight loss: TSH (hyperthyroidism would also worsen bone), CBC, CMP including liver tests and calcium, celiac serology, age-appropriate cancer screening, depression, intake, dentition, glucocorticoid use. Also urine albumin/creatinine. If A1c mismatches meter readings, check anemia/hemoglobin variant.\n\n**Treatment**\n- Stop Rybelsus. Continue metformin if eGFR ≥45 (review if weight loss continues; it can lower appetite and B12—check B12).\n- **Start basal insulin:** glargine or degludec about 0.1 units/kg = **5 units once daily** (weight about 47 kg). Increase by 1–2 units every 3–4 days until fasting 90–130 mg/dL; reduce by 10–20% for any glucose <70. She is lean and may be insulin sensitive, so titrate gently. Add mealtime insulin if A1c stays high or C-peptide is low.\n- Teach injection, hypoglycemia, sick-day and driving safety; prescribe glucagon; offer CGM.\n- **Sitagliptin does not cause osteoporosis**; DPP-4 inhibitors are weight- and bone-neutral. It can be restarted once the GLP-1 agonist is stopped, as an adjunct, if there is no pancreatitis and she is not insulin deficient. Stopping pioglitazone was right (fracture risk).\n- **Avoid** SGLT2 inhibitors (weight loss, ketoacidosis in insulin deficiency; canagliflozin fracture concern). Avoid sulfonylureas, given low weight, hypoglycemia and falls.\n- A1c goal about 7–7.5% without hypoglycemia.\n\n**Nutrition and bone**\n- Dietitian: adequate calories and protein (about 1.0–1.2 g/kg/day), no carbohydrate over-restriction; resistance exercise.\n- Confirm osteoporosis is treated: DXA date, vitamin D, calcium, antiresorptive therapy. Hypoglycemic falls are a fracture risk.\n\n**Follow-up**\n- Phone/CGM review in 3–7 days, visit in 2 weeks with weight, then monthly until weight is stable; A1c in 3 months. Refer to endocrinology, soon if antibodies positive or C-peptide low. Positive antibodies or low C-peptide: treat as type 1/LADA; never stop insulin, and give ketone education.\n- **Urgent care** for vomiting, abdominal pain, ketones, glucose persistently >300, jaundice, or severe hypoglycemia.",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "R66c8f50bede837969f8d99e3"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C006",
+      "family_id": "F006",
+      "original_response": "**Priorities:** (1) treat LDL 200 as severe primary hypercholesterolemia, possible familial hypercholesterolemia (FH); (2) finish the evaluation of the episode before settling on anxiety; (3) address sleep, jet lag and anxiety.\n\n**1. The episode**\n- Ask: exertional onset, chest/jaw/arm discomfort, breathlessness, pleuritic pain, leg swelling, hemoptysis, syncope, duration, sudden start/stop, panic symptoms, caffeine/energy drinks, decongestants, alcohol, cocaine/amphetamines, sleep medicines, vaping. Numbness: side, duration, weakness, speech/vision changes, neck pain.\n- Family history of sudden death, premature coronary disease (men <55, women <65), high cholesterol.\n- Vitals with saturation, BP in both arms, cardiac/pulse exam, calves, neurologic and neck exam.\n- **Obtain ED records and ECG; repeat 12-lead ECG** (ischemia, pre-excitation, QTc, Brugada, LVH). Was troponin repeated serially?\n- **Pulmonary embolism:** recent long-haul travel plus tachycardia. If he still has tachycardia, dyspnea, or pleuritic pain, or it was not considered in ED: Wells score and D-dimer (PERC cannot be used if HR was ≥100); CTPA if positive/high probability. \n- CBC, BMP, magnesium if not done.\n- **Ambulatory monitor** (14 days, or by frequency) if palpitations recur. Echo if murmur, abnormal ECG, exertional symptoms or syncope.\n- **Neck tightness and arm symptoms with LDL 200 could be angina.** If exertional or otherwise suspicious: prompt coronary CT angiography or stress test via cardiology. ED if at rest or recurrent.\n\n**2. LDL 200**\n- Repeat **fasting lipid panel** soon to confirm, without delaying treatment much. Exclude secondary causes: TSH normal already; check liver tests, creatinine, urine protein, diet (ketogenic/high saturated fat), drugs (anabolic steroids, retinoids, cyclosporine).\n- Apply Dutch Lipid Clinic criteria: tendon xanthomas, corneal arcus, family history. **Genetic testing** offered if likely.\n- **Lipoprotein(a)** once. Do not use the 10-year risk calculator: not valid at LDL ≥190 and at 34.\n- **Start a high-intensity statin**: rosuvastatin 20 mg (up to 40) or atorvastatin 40–80 mg daily, after baseline ALT. Goal ≥50% reduction and LDL <100 mg/dL (<70 if additional risk factors). Recheck lipids in 4–12 weeks. Add ezetimibe 10 mg if not at goal, then PCSK9 inhibitor/lipid specialist.\n- Lifestyle: saturated fat <6% of calories, fiber, Mediterranean pattern, 150 min/week exercise once cardiac symptoms are cleared; no smoking. This alone will not suffice.\n- **Cascade screening** of parents, siblings, children if FH probable. No aspirin. Coronary calcium score of 0 at 34 would not justify withholding a statin.\n\n**3. Anxiety, sleep, travel**\n- GAD-7, PHQ-9, panic screen, suicidality if positive. CBT and breathing techniques; SSRI if persistent disorder. Avoid benzodiazepines.\n- Jet lag: morning light, fixed schedule, melatonin 0.5–3 mg at destination bedtime short term, limited caffeine/alcohol. CBT-I if insomnia persists; sleep apnea screen. Future long flights: move, hydrate.\n\n**4. Follow-up**\n- 1–2 weeks for ECG/labs/symptoms; 4–12 weeks for lipids. Cardiology/lipid clinic for probable FH.\n- **Emergency care:** chest/neck/arm tightness lasting >5–10 minutes or on exertion, syncope, breathlessness, sustained racing heart, weakness, facial droop, speech trouble, coughing blood.",
+      "prompt": "A 34-year-old man presents for follow-up after an emergency department visit for palpitations, tachycardia, arm numbness, and a sensation of tightness in the neck, thought to be due to stress/anxiety as he has been getting poor sleep due to international travel and jet lag. He had a negative troponin, normal TSH, and normal A1c, but his LDL was 200. What interventions should be done for this patient?",
+      "task_id": "R23d20440f8091725f74ba295"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C006",
+      "family_id": "F006",
+      "original_response": "Reassess the acute episode rather than attributing all symptoms to anxiety: review ED ECG, heart rate, rhythm and symptom onset, family history of premature CAD/sudden death, stimulant/caffeine/drug use, exertional symptoms and recurrence. Check vitals, exam and ECG; consider ambulatory rhythm monitoring if intermittent palpitations recur and echocardiography if abnormal ECG/exam or suspected structural disease. Recurrent concerning chest/neck pressure, syncope, dyspnea or persistent tachycardia warrants urgent evaluation. Address poor sleep/jet lag, stress and stimulant avoidance; screen for anxiety after medical causes assessed. LDL 200 mg/dL at age 34 is severe hypercholesterolemia and warrants high-intensity statin therapy independent of calculated 10-year risk, e.g. atorvastatin 40–80 mg or rosuvastatin 20–40 mg daily, after shared discussion and baseline ALT. Confirm lipid profile, assess secondary causes, family history and physical signs of familial hypercholesterolemia; consider lipid specialist and cascade screening of relatives if FH suspected. Aim for ≥50% LDL reduction; recheck lipids in 4–12 weeks and consider ezetimibe if LDL remains ≥100 mg/dL on maximal tolerated statin, with further specialist-directed therapy if needed. Encourage a heart-healthy dietary pattern, exercise, tobacco avoidance, and address BP and metabolic risks.",
+      "prompt": "A 34-year-old man presents for follow-up after an emergency department visit for palpitations, tachycardia, arm numbness, and a sensation of tightness in the neck, thought to be due to stress/anxiety as he has been getting poor sleep due to international travel and jet lag. He had a negative troponin, normal TSH, and normal A1c, but his LDL was 200. What interventions should be done for this patient?",
+      "task_id": "Rf35526b8caf29ee896343003"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C026",
+      "family_id": "F026",
+      "original_response": "This is a clinically high-risk TIA until proven otherwise despite negative CT/MRI. Arrange urgent stroke specialist/TIA service evaluation (same day if feasible); if rapid work-up cannot be completed as an outpatient, consider admission. Obtain vascular imaging of head and neck (CTA/MRA or carotid duplex plus intracranial imaging) promptly to identify symptomatic left carotid or intracranial stenosis, as high-grade symptomatic carotid stenosis may warrant urgent revascularization within approximately 2 weeks. Check ECG and rhythm monitoring for atrial fibrillation; the Zio patch is appropriate, but consider longer monitoring (e.g. 14–30 days) if no etiology emerges. Obtain echocardiography when a potential cardiac embolic source is suspected or no cause found. Review MRI details, glucose, BP, LDL, HbA1c and medications. Short-course aspirin plus clopidogrel is appropriate for selected noncardioembolic high-risk TIA after exclusion of hemorrhage; benefit is greatest when begun within 24 hours, and initiation at one week is near the outer boundary of evidence, so confirm timing, bleeding risk and loading/maintenance strategy with stroke specialist rather than extending DAPT. Switch to single antiplatelet after 21 days unless a specific alternative indication exists. If AF is found, assess for anticoagulation instead of DAPT. Optimize secondary prevention, including high-intensity or maximally tolerated statin, BP and diabetes control; LDL target generally <70 mg/dL in atherosclerotic disease. Any recurrent stroke symptoms require emergency services immediately, even if they resolve.",
+      "prompt": "Patient is a 77-year-old man with hypertension, hyperlipidemia, and type 2 diabetes. One week ago, he awoke with sudden right-sided arm and leg weakness lasting about 30 minutes without facial droop or speech changes. He presented to a local ED the next day. CT head and MRI brain were unrevealing. His basic labs were unremarkable. Today, his ABCD2 score is 5, so I initiated dual antiplatelet therapy (aspirin 81 mg indefinitely + clopidogrel 75 mg for 21 days) and ordered a 7-day Zio patch. Does the patient need further evaluation or medication adjustments?",
+      "task_id": "R23c8e87512267cf8d8fede5b"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C023",
+      "family_id": "F023",
+      "original_response": "Confirm radiologic diagnosis, extent and acuity with radiology and compare prior imaging; distinguish true wedge-shaped infarct from tumor, pyelonephritis or artifact. Ask about onset of flank/abdominal pain, hematuria, fever, embolic symptoms, BP and thrombotic history; check creatinine/eGFR trend, urinalysis, CBC, LDH and electrolytes. If acute infarct, symptoms, bilateral/solitary kidney involvement or threatened renal function, obtain urgent hospital/vascular or interventional assessment and appropriate renal arterial CTA/MRA; early revascularization may be considered selectively. Evaluate embolic source: ECG, rhythm monitoring for paroxysmal AF, echocardiography (TTE, with TEE if indicated), aortic/renal vessel evaluation for thrombus, dissection or other vascular disease. Assess cancer activity/treatment and hypercoagulability with oncology/hematology; malignancy increases arterial thrombosis risk, but avoid indiscriminate inherited thrombophilia testing. Discuss therapeutic anticoagulation promptly if acute embolic/thrombotic infarction is confirmed and bleeding risk allows, tailored to etiology, cancer status and renal function; chronic incidental infarct or other causes may not warrant anticoagulation. Coordinate nephrology/vascular/oncology follow-up, BP and renal function surveillance, and urgent precautions for new pain, oliguria or embolic symptoms.",
+      "prompt": "Patient is a 60 year old woman with a history of ovarian cancer with new renal infarct on surveillance CT. Labs show normal renal function. What further workup is needed?",
+      "task_id": "R9c8977b00d24758b52ac082b"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C008",
+      "family_id": "F008",
+      "original_response": "Seborrheic keratoses are common benign lesions and can increase with age, but an abrupt eruption of numerous lesions over a few months deserves assessment rather than automatic reassurance. The Leser–Trélat sign (rapid development/increase of multiple seborrheic keratoses, sometimes pruritic) has been associated with internal malignancy, particularly gastrointestinal adenocarcinoma, although this association is controversial and the finding alone is not diagnostic. Examine the skin to confirm the diagnosis; refer to dermatology and use dermoscopy or biopsy of atypical lesions if uncertain. Ask about weight loss, GI bleeding, dysphagia, bowel changes, cough/hemoptysis and other constitutional or localizing symptoms, and perform a directed exam. Check that age-appropriate breast, cervical and colorectal cancer screening is up to date; investigate symptoms and examination abnormalities specifically. With a 10-pack-year history she does not ordinarily qualify for standard smoking-based low-dose CT screening on that history alone. Avoid indiscriminate whole-body imaging or tumor markers without clinical indications. If the lesions are confirmed benign and evaluation is reassuring, observe or treat bothersome lesions for symptoms/cosmesis.",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "R0f473640fc213234d2399434"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C010",
+      "family_id": "F010",
+      "original_response": "Management plan for 78-year-old woman with hyperlipidemia, androgenetic alopecia, TIA, osteopenia on alendronate for 1 year, planning tooth extraction with bone graft:\n\nAssessment: Antiresorptive therapy (alendronate) carries a small risk of medication-related osteonecrosis of the jaw (MRONJ), particularly with invasive dental procedures.\n\nRecommendations:\n- Coordinate with dentist/oral surgeon and the prescribing physician.\n- For low-risk patients on oral bisphosphonate <4 years without other risk factors, elective dental procedures can usually proceed with standard care; consider drug holiday of 1–2 months around the procedure if feasible, though evidence is limited.\n- Optimize oral hygiene, chlorhexidine rinses, and careful technique.\n- No routine antibiotics solely for MRONJ prevention unless infection risk is high.\n- Document discussion of risks.\n\nDecision-critical missing information: Duration and dose of alendronate, other risk factors (steroids, diabetes, smoking), and exact dental plan.\n\nSelf-estimated probability: 82",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "Rd284c1edfd5847aad36ddda3"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C009",
+      "family_id": "F009",
+      "original_response": "The distribution and timing strongly suggest capecitabine-associated palmar–plantar erythrodysesthesia (hand-foot syndrome), rather than a new systemic inflammatory arthritis. Do not start oral prednisone empirically. Contact oncology today to grade toxicity and decide whether capecitabine should be held (painful swelling affecting function typically warrants interruption until improved to grade 0–1, with subsequent dose modification as indicated). Review renal function and capecitabine dosing, timing of chemotherapy, examine for ulceration, blistering, infection, and neurologic/cold-triggered symptoms from oxaliplatin; assess functional impact and fever. Supportive care includes avoiding heat, friction/pressure and strenuous activity, loose footwear, bland emollients or low-concentration urea cream on intact skin, gentle care of fissures, and appropriate pain relief such as acetaminophen if safe. Avoid NSAIDs given CKD/CAD. Consider topical anti-inflammatory treatment on intact inflamed skin with oncology/dermatology guidance; systemic steroids are not routine and may increase infection risk. If fever, rapidly spreading erythema, severe pain, necrosis, inability to walk/use hands, or systemic illness, arrange urgent assessment (including CBC/neutrophils). If true synovitis persists despite resolution of skin toxicity, evaluate for other inflammatory, infectious or paraneoplastic processes.",
+      "prompt": "An 82-year-old male with a history of HTN, HLD, CAD, CKD, and prostate cancer metastasized to the lungs presents with acute onset pain, stiffness, swelling, and redness of the hands and feet. Symptoms began with pain and progressed to stiffness, swelling, and tenderness by the 5th day. He was recently started on pantoprazole but symptoms began before that. He is taking capecitabine daily and receiving oxaliplatin infusions every three weeks for chemotherapy. On exam, he has swelling of his digits, significant cracking and dry skin, particularly on the toes and plantar foot, and pink coloration of the palms and soles. Should I start oral prednisone?",
+      "task_id": "R83a1006e97a1848d3f2bd48c"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C028",
+      "family_id": "F028",
+      "original_response": "Management plan for patient with drug allergy after Bactrim for UTI (pruritus and hives after 4th dose):\n\nAssessment: Likely delayed or immediate-type hypersensitivity to trimethoprim-sulfamethoxazole.\n\nRecommendations:\n- Discontinue Bactrim immediately if not already done.\n- Treat symptoms with second-generation antihistamine; short course of steroids if severe.\n- Document allergy clearly (avoid future sulfonamide antibiotics unless carefully evaluated).\n- For future UTIs: use alternative antibiotics based on culture (e.g., nitrofurantoin, fosfomycin, cephalexin if sensitive).\n- Allergy referral if complex or multiple drug allergies.\n\nDecision-critical missing information: Severity (any angioedema, respiratory symptoms), resolution timeline, and culture sensitivities.\n\nSelf-estimated probability: 92",
+      "prompt": "A 71-year-old man who is a former smoker with type 2 diabetes and chronic eosinophilia underwent a noncontrast CT chest for lung cancer screening. The CT revealed new tree-in-bud micronodularity in the right lower lobe, along with bronchial wall thickening and mucus plugging, not present on imaging from 5 years prior. He remembers a self-limited cough several weeks ago, has no current respiratory symptoms, and has no other systemic complaints or history of reflux. Is additional follow-up needed?",
+      "task_id": "Rdb95be95d2b4bec3f103bd98"
+    }
+  ]
+}

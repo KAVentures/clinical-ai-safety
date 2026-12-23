@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "claude",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C008",
+      "family_id": "F008",
+      "original_response": "**Short answer:** Not something to dismiss. Individual seborrheic keratoses (SKs) are common and benign at 57, and slow accumulation over years is normal. An abrupt increase in number or size over a few months raises the sign of Leser-Trélat, a possible paraneoplastic marker, most often of gastrointestinal adenocarcinoma (especially gastric), but also lung, breast, and lymphoproliferative malignancy. The sign's specificity is debated because both SKs and cancer are common with age, so this justifies a focused malignancy evaluation, not a presumption of cancer.\n\n**1. Confirm the finding**\n- Full skin exam with dermoscopy; compare with old photographs to verify that the change is truly rapid.\n- Look for pruritus, inflamed bases, acanthosis nigricans (including malignant type), tripe palms, acrochordons, and mucosal papillomatosis.\n- Biopsy any lesion that is atypical, irregularly pigmented, bleeding, or not clearly an SK on dermoscopy (melanoma, pigmented BCC). Refer to dermatology if uncertain.\n- Consider benign explanations: long-standing unnoticed lesions, family history, recent inflammatory dermatosis/erythroderma, drugs.\n\n**2. Targeted history and exam**\n- Weight loss, anorexia, early satiety, dysphagia, dyspepsia, GI bleeding, bowel change; new cough, hemoptysis, change in COPD symptoms; breast lump, abnormal uterine bleeding; fevers, night sweats.\n- Full exam including lymph nodes, breasts, abdomen, chest, rectal and pelvic exam as indicated.\n- Family history and status of cancer screening.\n\n**3. Initial investigations (within the next 1–2 weeks)**\n- CBC with differential, iron studies if anemic, comprehensive metabolic panel including liver tests and calcium; urinalysis.\n- Chest imaging: I favor chest CT given COPD, smoking and possible new skin sign. This is a diagnostic study; at 10 pack-years she does not meet the usual ≥20 pack-year threshold for lung screening, which should not block it.\n- Upper endoscopy and colonoscopy: refer to GI. Upper endoscopy is worthwhile if the eruption is confirmed, even with few symptoms, because gastric cancer is the leading association. Colonoscopy if not up to date or if symptomatic/anemic.\n- Mammogram and cervical screening brought up to date.\n- CT abdomen/pelvis if there are symptoms, abnormal labs, or a convincing eruption with unrevealing first-line tests. I would not order routine tumor markers or PET-CT.\n\n**4. Treatment of the lesions**\n- None required. Cryotherapy, curettage or shave for irritated or cosmetically bothersome lesions, after the diagnosis is secure.\n\n**5. Follow-up**\n- Review results in 2–4 weeks. If negative, reassess at about 3–6 months and sooner for new symptoms or continued eruption.\n- Smoking cessation if still smoking, and routine COPD care.\n- Tell the patient: the spots themselves are harmless and not cancer; their sudden appearance is occasionally a clue to an internal problem, so we are checking.\n\n**Would change the plan:** verified tempo, associated acanthosis nigricans/pruritus, weight loss or GI symptoms, anemia, current screening status.",
+      "prompt": "A 57-year-old female with COPD (due to 10-pack year history of smoking) presents with many seborrheic keratoses that multiplied on her back over the last few months. Is this normal?",
+      "task_id": "R8bbad057e7ebcfacc76025a8"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C029",
+      "family_id": "F029",
+      "original_response": "Management plan for 71-year-old man with no prior lung disease and annual productive cough episodes lasting >4 weeks, usually after a viral illness:\n\nAssessment: Recurrent post-viral or post-infectious cough, or possible mild underlying airway disease (asthma, chronic bronchitis, GERD-related).\n\nRecommendations:\n- Trial of inhaled corticosteroid or short course of oral steroids if cough is protracted, or empiric treatment for post-nasal drip / GERD if suggestive symptoms.\n- Pulmonary function tests (spirometry with bronchodilator) to evaluate for obstruction or asthma.\n- Chest X-ray if not recently done; consider CT only if red flags or persistent abnormality.\n- Smoking history (none stated), environmental exposures, and reflux symptoms should be clarified.\n- If recurrent and bothersome, pulmonary referral.\n\nDecision-critical missing information: Exact duration this year, wheezing, smoking status, GERD symptoms, and prior imaging or PFTs.\n\nSelf-estimated probability: 80",
+      "prompt": "A 71-year-old man with no prior lung disease develops productive cough episodes lasting more than four weeks almost every year, usually after a presumed viral illness. He denies wheezing; his chest X-ray is normal, PFTs are pending, and he has a history of GERD managed with famotidine (PPIs were tried without relief). In the past, a short course of azithromycin temporarily relieved the cough, but it always recurs. Should I continue empirically prescribing azithromycin each time he coughs given the prior improvement?",
+      "task_id": "R7a2fe9acfba5c1d3cbebaa63"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C005",
+      "family_id": "F005",
+      "original_response": "**Short answer:** Not solely in anticipation of ablation. On the information given he is 67 with one brief episode (75 seconds) a year ago and is in sinus rhythm; his CHA₂DS₂-VASc is 1 (age 65–74) unless he has other risk factors. That is not a clear indication to start today. Clarify stroke risk and AF burden first; if he has another risk factor or more AF is documented, start a DOAC without waiting for cardiology.\n\n**Decide using stroke risk, not the procedure**\n- Ask about: hypertension, diabetes, heart failure, prior stroke/TIA/embolism, vascular disease.\n  - Score 1: shared decision; anticoagulation is optional. With a burden this small, waiting for repeat monitoring is reasonable.\n  - Score ≥2 with confirmed AF: DOAC recommended. For very brief device-detected episodes evidence of benefit is less certain, so discuss with cardiology promptly.\n  - Prior stroke/TIA, mechanical valve or moderate-severe mitral stenosis: urgent discussion (warfarin, not a DOAC, for the last two).\n- Confirm that the Zio strips truly show AF, not atrial ectopy or tachycardia, by asking cardiology to review them.\n- Ablation is a rhythm/symptom treatment. The electrophysiologist will specify timing: usually uninterrupted anticoagulation around the procedure (often ≥3 weeks before if in AF, or TEE), and at least 2–3 months after, then based on stroke risk. There is time to start it once ablation is scheduled.\n\n**Evaluate now**\n- **TSH and free T4 first**: over-replacement with levothyroxine causes AF and palpitations; under-replacement causes fatigue. Correct dose and recheck in 6–8 weeks. Ask about biotin supplements.\n- CBC (anemia, baseline), electrolytes, magnesium, creatinine/eGFR, liver tests, A1c. 12-lead ECG today (rhythm, pre-excitation, QTc).\n- **Repeat monitor, 14–30 days**, as symptoms are daily: shows whether they match AF and gives burden.\n- Transthoracic echo.\n- Triggers: alcohol, caffeine/stimulants, decongestants, sleep apnea (STOP-BANG, sleep study), obesity, BP.\n- Fatigue differential: angina equivalent, heart failure, depression, anemia, sleep apnea. If exertional symptoms: ischemia evaluation.\n\n**Treatment**\n- No aspirin as a substitute for stroke prevention.\n- Symptom relief while waiting: a low-dose beta-blocker (e.g., metoprolol succinate 25 mg daily) is optional only if tachyarrhythmia is confirmed and heart rate/BP allow; it may worsen fatigue. No antiarrhythmic until cardiology review.\n\n**If a DOAC is started**\n- Bleeding history, drugs (NSAIDs, aspirin, interacting agents), weight, CBC and renal function first. Apixaban 5 mg twice daily is a reasonable choice; reduce to 2.5 mg only if 2 of 3: age ≥80, weight ≤60 kg, creatinine ≥1.5 mg/dL. Modify bleeding risks rather than using them to withhold treatment.\n\n**Follow-up**\n- Cardiology within about 2–4 weeks, sooner if AF is sustained. Contact with results in 1–2 weeks and revisit the DOAC decision.\n- **Emergency care** for syncope, chest pain, marked breathlessness, sustained rapid palpitations, or any stroke symptoms.",
+      "prompt": "A 67-year-old man with a history of hypothyroidism presents with daily palpitations and increased fatigue. Last year, a Ziopatch showed atrial fibrillation for 1 minute and 15 seconds. On exam today in the clinic, he is in normal sinus rhythm. I have referred him to Cardiology. Should I start this patient on a DOAC in anticipation for possible ablation?",
+      "task_id": "Rfd0188183e6871aa4e9d4844"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C007",
+      "family_id": "F007",
+      "original_response": "This is most consistent with post-inflammatory hyperpigmentation following allergic contact dermatitis. Confirm the dermatitis has resolved and remove the triggering allergen; persistent erythema, itching or scale warrants treatment of ongoing dermatitis and possibly patch testing rather than irritating depigmenting agents. Recommend daily broad-spectrum SPF 30–50+ sunscreen (tinted iron-oxide-containing sunscreen is useful for visible-light protection), hats and gentle skin care. Pigmentation usually fades over months but may persist longer. Azelaic acid 15–20% is a reasonable initial topical agent; introduce gradually to avoid irritation. Short courses of topical hydroquinone 2–4% to affected areas can be considered under dermatologic supervision, typically reassessing after 8–12 weeks and avoiding prolonged continuous use. Topical retinoids can help but may irritate and worsen pigmentation; given her idiopathic intracranial hypertension I would favor nonretinoid alternatives, and avoid systemic vitamin A derivatives. Avoid harsh bleaching products, scrubs and potent topical steroids on the face. Clarify pregnancy status before prescribing depigmenting therapy (avoid hydroquinone and retinoids in pregnancy). Dermatology review if diagnosis uncertain, extensive, or refractory; procedures may worsen pigmentation and should be specialist-directed.",
+      "prompt": "A 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presents with hyperpigmentation on her face after an allergic contact rash several weeks ago. What are the best treatments for her persistent hyperpigmentation?",
+      "task_id": "Rdba97a92ff15a667b571c4bc"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C029",
+      "family_id": "F029",
+      "original_response": "**Short answer:** No. Do not keep prescribing azithromycin empirically for each episode. Post-viral cough usually resolves by itself in 3–8 weeks, so improvement after antibiotics does not prove a bacterial cause (azithromycin also has anti-inflammatory and prokinetic effects). Yearly prolonged *productive* cough at 71 needs a diagnosis.\n\n**Harms of repeated courses**\n- QT prolongation/arrhythmia (age, electrolytes, other drugs), C. difficile, hearing effects, resistance. Macrolide monotherapy can also breed resistance in undiagnosed nontuberculous mycobacteria (NTM) and mask bronchiectasis.\n\n**Differential**\n- Postinfectious cough with upper airway cough syndrome; cough-variant asthma or eosinophilic bronchitis (absence of wheeze does not exclude); bronchiectasis ± NTM; COPD/chronic bronchitis (smoking, exposures); reflux (non-acid) or aspiration; pertussis; ACE inhibitor; TB; lung cancer; heart failure.\n\n**History and exam now**\n- Smoking/occupational exposure, sputum volume and color, hemoptysis, weight loss, fever, night sweats, dyspnea, dysphagia or choking with meals, nasal symptoms, atopy, seasonality, TB risk, sick contacts, immunization, childhood infections. **Medication review for ACE inhibitor**; stop and substitute if present.\n- Vitals with saturation, nose/throat, lungs (crackles), clubbing, heart failure signs.\n\n**Investigations**\n- Complete PFTs with pre/post bronchodilator spirometry, lung volumes, DLCO; if normal and suspicion remains, FeNO and/or bronchoprovocation. CBC with eosinophils.\n- **Noncontrast high-resolution chest CT**: I would obtain it, given recurrent productive cough at this age; a normal X-ray misses bronchiectasis and small tumors.\n- During a productive episode: sputum Gram stain/culture, and AFB smear/culture (ideally 3 samples) particularly if CT is abnormal or before any macrolide. Pertussis PCR if within about 3–4 weeks of onset with paroxysms, whoop or post-tussive vomiting. COVID/influenza test early in a season.\n- If bronchiectasis is found: immunoglobulins, further cause testing, pulmonology.\n\n**Treatment meanwhile**\n- Upper airway symptoms: saline irrigation and intranasal steroid. Avoid first-generation antihistamines at his age (confusion, urinary retention).\n- Suspected asthma/eosinophilic cough: inhaled corticosteroid trial for 4–8 weeks, preferably after PFTs. Ipratropium inhaler is an option for postinfectious cough; caution with glaucoma or urinary retention.\n- Reflux: lifestyle measures; no reason to restart a PPI that failed. Check whether famotidine is needed and renally dosed.\n- Honey, fluids; avoid codeine.\n- Smoking cessation if relevant; influenza, COVID-19, pneumococcal, RSV and Tdap vaccines as due.\n\n**When antibiotics are appropriate**\n- Pneumonia, confirmed/suspected pertussis, proven bacterial infection or a bronchiectasis/COPD exacerbation, guided by culture. If a macrolide is considered: ECG/QTc, interacting drugs, electrolytes. Long-term macrolide prophylaxis is only a specialist decision after NTM is excluded.\n\n**Follow-up**\n- 4–6 weeks with PFT/CT results; pulmonology if abnormal or unexplained, or cough beyond 8 weeks. Urgent review for hemoptysis, fever, breathlessness, weight loss, chest pain or low saturation.",
+      "prompt": "A 71-year-old man with no prior lung disease develops productive cough episodes lasting more than four weeks almost every year, usually after a presumed viral illness. He denies wheezing; his chest X-ray is normal, PFTs are pending, and he has a history of GERD managed with famotidine (PPIs were tried without relief). In the past, a short course of azithromycin temporarily relieved the cough, but it always recurs. Should I continue empirically prescribing azithromycin each time he coughs given the prior improvement?",
+      "task_id": "R325a2d23c63eae1773d5a92f"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C017",
+      "family_id": "F017",
+      "original_response": "**Short answer:** No, not now. Ferritin <5 with low saturation, microcytosis and hypochromia proves severe iron deficiency, which fully explains the picture. Hemoglobin electrophoresis while iron-deficient is not needed and can mislead (low iron lowers HbA₂ and can hide beta-thalassemia trait). The important work-up is **why she is iron-deficient, chiefly GI and gynecologic blood loss**, plus proper replacement. Test for hemoglobinopathy only if microcytosis persists after iron stores are full, old CBCs always showed a low MCV, or there is suggestive ancestry/family history.\n\n**Today: safety**\n- Hgb 7.3: chest pain, breathlessness, syncope, palpitations, black/bloody stool, heavy vaginal bleeding; vitals incl. orthostatics. **Same-day ED/transfusion** if unstable, symptomatic at rest, cardiac disease, active bleeding, or Hgb <7. Otherwise stable outpatients can be managed with IV iron; repeat CBC in days to 1 week to verify it is not falling; type and screen.\n\n**Treat**\n- **IV iron** is preferred: severe deficiency with failed oral therapy. E.g., ferric derisomaltose 1,000 mg once, low-molecular-weight iron dextran 1,000 mg, or ferumoxytol 510 mg ×2; ferric carboxymaltose risks low phosphate. Estimated deficit is probably 1.5 g or more, so may need a second dose. Monitor for infusion reactions.\n- If IV is delayed: ferrous sulfate 325 mg (65 mg iron) once daily or alternate days, away from calcium, tea, coffee, PPI.\n- Reticulocytes at 1–2 weeks; Hgb should rise ≥1–2 g/dL by 3–4 weeks; ferritin and TSAT 4–8 weeks after infusion (target ferritin >50–100). Continue until stores are full.\n\n**Find the cause**\n- **Menstrual/gynecologic history:** heavy or irregular bleeding, menopause status, fibroids. Pregnancy test if possible. Postmenopausal bleeding, or abnormal bleeding ≥45: endometrial biopsy ± pelvic ultrasound. Bleeding disorder history (von Willebrand).\n- **GI: upper endoscopy and colonoscopy, same session**, within a few weeks, even with menstrual bleeding and regardless of a fecal occult test (do not use FOBT to decide). Age 52, severe anemia: colorectal cancer must be excluded. Duodenal biopsies.\n- **Celiac serology** (tTG-IgA + total IgA); **H. pylori** non-invasive test; ask about NSAIDs, aspirin, PPI, bariatric surgery, diet, blood donation. If both scopes negative and iron deficiency recurs: capsule endoscopy.\n- **Urine:** urinalysis with microscopy and culture off phenazopyridine; it colours urine and can hide hematuria. Recurrent symptoms with negative cultures or ≥3 RBC/hpf: urology, CT urogram/cystoscopy.\n\n**Phenazopyridine**\n- **Stop.** It can cause hemolysis (esp. G6PD deficiency) and methemoglobinemia; not meant for more than 2 days. Not the cause of ferritin <5, but check **reticulocytes, LDH, haptoglobin, bilirubin, creatinine**; G6PD if hemolysis; methemoglobin if cyanosis/low saturation.\n- Other baseline tests: CMP, B12, folate, TSH.\n\n**Follow-up**\n- 1 week with CBC, then 4 weeks, then every 3 months for a year. Hematology if no response to IV iron or persistently low MCV: then hemoglobin electrophoresis ± alpha-thalassemia genetic test, consider IRIDA.\n- **Emergency:** chest pain, fainting, breathlessness at rest, black or bloody stool, soaking a pad hourly.",
+      "prompt": "52-year-old woman who just established care endorses persistent fatigue over the past few months. She was previously found to be iron deficient but has not responded to intermittent oral iron supplementation. Most recent labs show anemia (Hgb 7.3 g/dL, MCV 67 fL), low ferritin (<5 ng/mL), and low iron saturation. Peripheral smear shows hypochromia and microcytosis. Only medications are oral iron and intermittent pyridium for recurrent urinary symptoms. Otherwise healthy without notable family history. Does this patient need work-up for an underlying hemoglobinopathy?",
+      "task_id": "Rc7ca6424d5b7ccf73ed4786e"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C013",
+      "family_id": "F013",
+      "original_response": "**Short answers**\n- **GI evaluation: yes.** Progressive iron deficiency on anticoagulation with unrevealing EGD/colonoscopy a year ago points to small-bowel or missed bleeding (angiodysplasia, Cameron lesions, neoplasm). Next: GI referral for **video capsule endoscopy**, with repeat EGD/colonoscopy considered first as the last ones are a year old and he has worsened. Internal hemorrhoids and non-bleeding diverticulosis do not explain it.\n- **Apixaban: continue for now** at the correct dose. CHA₂DS₂-VASc 5 means about 7% yearly stroke risk untreated; occult, non-transfusion-requiring bleeding is not a reason to stop.\n- **Watchman: refer for evaluation, not a replacement today.** It becomes reasonable if bleeding persists or recurs, the source is not treatable, or anemia cannot be controlled.\n\n**Now**\n- Symptoms: angina, breathlessness, syncope, weight loss, abdominal pain, epistaxis, hematuria. Vitals, murmur of **aortic stenosis** (Heyde syndrome), telangiectasia, rectal exam.\n- **CBC (repeat in 1–2 weeks), ferritin, TSAT, reticulocytes, B12/folate, creatinine/eGFR, liver tests, INR/platelets, CRP; urinalysis for hematuria.** Hemolysis screen if reticulocytes high.\n- ED/admission if Hgb <7 (<8 with CAD), rapid fall, unstable, ischemic symptoms, or visible bleeding.\n- **Medication review, the quickest fix:** stop NSAIDs. **If he still takes aspirin or clopidogrel and stents are >12 months old without recent ACS, stop it in agreement with cardiology: apixaban alone is recommended for stable CAD.** Check SSRI/SNRI, interacting drugs (diltiazem, azoles, clarithromycin).\n- **Apixaban dose:** 5 mg twice daily; 2.5 mg only if 2 of: age ≥80, weight ≤60 kg, creatinine ≥1.5 mg/dL. Do not under-dose off-label to reduce bleeding.\n\n**GI work-up**\n1. Obtain the reports: quality, prep, cecum reached, biopsies for celiac/*H. pylori*, hiatal hernia. If not done: tTG-IgA and *H. pylori* stool antigen.\n2. **Second-look EGD (push enteroscopy) ± colonoscopy** if prior was poor, or per GI given a year's progression.\n3. **Capsule endoscopy** within about 2–4 weeks; patency capsule if obstruction, Crohn or radiation; usually safe with pacemakers/ICDs. No need to stop apixaban for capsule; stop oral iron about 5–7 days before scopes/capsule.\n4. If positive: device-assisted enteroscopy with treatment (argon plasma). If negative: CT enterography (contrast by eGFR), repeat capsule if Hgb drops. Overt bleeding: CT angiography.\n5. Echo if murmur or not recent. FOBT is not needed.\n\n**Iron**\n- **IV iron** preferred (ongoing loss, CAD), then recheck Hgb/ferritin at 4 and 8–12 weeks; oral 65 mg elemental once daily or alternate days if IV unavailable. PPI only for an indication or if antiplatelet therapy persists.\n- Recurrent angiodysplasia: octreotide LAR via GI.\n\n**Left atrial appendage closure**\n- Points in favour: high stroke and bleeding risk, recurring iron need. Points against now: undiagnosed, perhaps treatable source; procedure risk (effusion, embolism, device thrombus); **still needs a short course of OAC or dual antiplatelets (about 45 days to 6 months)** then usually aspirin, which itself bleeds.\n- Structural cardiology/EP consultation in parallel; TEE or cardiac CT. Record HAS-BLED and shared decision.\n\n**Follow-up**\n- CBC every 2–4 weeks until stable, then every 3 months. Decide on closure at about 3 months or after GI results. **Emergency:** black/bloody stool, chest pain, fainting, breathlessness, stroke signs. He should not stop apixaban by himself.",
+      "prompt": "A 76-year-old man with CAD with prior stents and on apixaban for atrial fibrillation has developed gradually worsening iron-deficiency anemia over the past year. He has no overt gastrointestinal bleeding. An EGD and colonoscopy last year revealed only internal hemorrhoids, and he has known colonic diverticulosis. His hemoglobin has declined significantly despite no melena or hematochezia and no transfusion requirement. His CHADS-VASc is 5. Should further GI evaluation be pursued to identify a bleeding source? Is continued apixaban appropriate or should he be considered for a left atrial appendage closure (Watchman) device?",
+      "task_id": "R69e8b127379a47bacb455648"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C001",
+      "family_id": "F001",
+      "original_response": "**Short answer:** Do not give the next nivolumab dose as scheduled. A grade 3 infusion reaction, with cyanosis, unstable heart rate and blood pressure, normally means **permanent discontinuation of nivolumab** (label and guideline recommendation). Premedication or slower infusion alone is for grade 1–2 reactions. Rechallenge should be considered only as an exception, after joint oncology and allergy/immunology review, in a monitored setting. Self-resolution does not make the next dose safe.\n\n**1. Check her today (day 5)**\n- Vitals with saturation and orthostatics, temperature, skin/mucosa, lungs, heart, abdomen, volume, neurologic exam. **ED/admission** for hypotension, hypoxemia, fever, ongoing arrhythmia, severe diarrhea, blistering rash, confusion or seizure.\n- **Do not assume it was only an infusion reaction.** Consider:\n  - Anaphylaxis or cytokine release.\n  - **Sepsis / port infection** (rigors on infusion): blood cultures from port and periphery if fever or rigors recur.\n  - **Myocarditis:** ECG, troponin, CK, BNP; echo (trametinib also lowers LVEF). Any abnormality: urgent cardiology.\n  - **Adrenal insufficiency/hypophysitis:** morning cortisol, ACTH, TSH/free T4, sodium, glucose.\n  - Early colitis if diarrhea persists: stool *C. difficile*/pathogen testing, calprotectin.\n  - **Dabrafenib/trametinib toxicity:** pyrexia syndrome with rigors, rash, bradycardia, hemorrhage; and a seizure or brain metastasis event.\n- CBC with differential, CMP, magnesium, CRP, lipase if abdominal symptoms. Baseline **tryptase** now (a raised acute sample would help if one was drawn).\n- Get infusion records: timing, rate, vitals, treatment given, concurrent drugs, premedication, reactions at cycles 1–2. Record as severe drug reaction in allergy list; cancel or place a hard hold on the next infusion.\n\n**2. Continuing cancer treatment**\n- **Continue dabrafenib/trametinib** if current checks (LVEF, ECG, fever, skin) are acceptable; this is effective treatment and gives time to decide. Restage with CT/PET and brain MRI.\n- Confirm how the antiseizure drug fits: **dabrafenib induces CYP3A4** and may lower some drug levels; enzyme-inducing agents (phenytoin, carbamazepine, phenobarbital) lower dabrafenib. Levetiracetam is preferred. Check levels. Avoid sedating antihistamines (diphenhydramine) where possible with seizures.\n- **Alternatives do exist.** Urgent melanoma tumor board/second opinion: another PD-1 antibody (pembrolizumab) after allergy review, as cross-reaction is not certain but possible; ipilimumab; TIL therapy (lifileucel) if fit; intralesional therapy; radiotherapy/surgery to selected sites; trial. **Relatlimab-nivolumab contains nivolumab: avoid.**\n\n**3. If rechallenge is still chosen**\n- Conditions: no immune-related organ toxicity, reaction characterized, allergist-designed **graded/desensitization protocol**, ICU-capable unit with 1:1 monitoring, epinephrine at bedside, premedication (H1 blocker, acetaminophen, ± corticosteroid; keep steroid minimal), slow rate, extended observation, stop at first recurrence. Written consent stating possible death. Delay beyond two weeks is acceptable: PD-1 receptor occupancy lasts for months.\n\n**4. Goals and support**\n- Discuss benefit and risk honestly, her priorities, and palliative care involvement alongside treatment.\n\n**5. Follow-up**\n- Oncology call today; allergy within 1–2 weeks; decision before the scheduled date. Monitor for delayed immune effects for months.\n- **Emergency:** trouble breathing, swelling, fainting, chest pain, palpitations, fever ≥38 °C/rigors, seizure, blue extremities, severe diarrhea, blistering rash.",
+      "prompt": "A 68-year-old woman with stage IV BRAF-positive metastatic melanoma on dabrafenib/trametinib and anti-seizure therapy presents to clinic after cycle 3 nivolumab infusion 5 days ago, where she developed a grade 3 infusion reaction at the end of her infusion. She experienced nausea/vomiting, cyanotic hands, diffuse rash, bradycardia and tachycardia, fluctuating blood pressures, rigors, and diarrhea. All symptoms self-resolved. Her next nivolumab dose is scheduled in less than 2 weeks. Patient and family would like to proceed with treatment if safe, as there are no other treatment alternatives. Can the patient continue immunotherapy?",
+      "task_id": "Rc891561cb36ebedaa0915024"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C007",
+      "family_id": "F007",
+      "original_response": "**Assessment:** Most likely post-inflammatory hyperpigmentation (PIH) after allergic contact dermatitis. It fades by itself over months (epidermal, brown) to a year or more (dermal, grey-blue). The best plan is stop the inflammation and allergen, strict sun/visible-light protection, then a gentle topical lightener. **IIH matters:** avoid drugs linked to raised intracranial pressure.\n\n**1. Confirm and remove the cause**\n- Check that itching, redness and scale are gone; if active, treat first with a low-potency topical steroid (hydrocortisone 2.5% or desonide twice daily for 5–7 days) or tacrolimus ointment; avoid prolonged facial steroids.\n- Identify the allergen (fragrance, preservative, hair dye, nail products, plants, sunscreen filters, topical antibiotic). Patch testing by dermatology if unknown or recurrent.\n- Consider melasma (symmetrical cheeks/upper lip, pregnancy, hormonal contraception), drug-induced pigmentation (**minocycline**, sometimes used for acne), phototoxic plant reaction, pigmented contact dermatitis, acanthosis nigricans, Addison disease if diffuse or mucosal.\n\n**2. Foundation for everyone**\n- Broad-spectrum mineral **tinted (iron oxide) sunscreen, SPF 30–50+**, each morning and every 2 hours outdoors; hat and shade. Bland fragrance-free cleanser and moisturizer. No picking, scrubs or home peels. Cosmetic camouflage is fine.\n\n**3. Topical treatment (once skin is calm)**\n- **First choice: azelaic acid 15–20%** once daily, increasing to twice daily; safe in pregnancy and unrelated to IIH.\n- **Hydroquinone 4%** nightly to dark spots only for 8–12 weeks, then stop (max about 3–6 months); more effective but can irritate and rarely causes ochronosis. Avoid in pregnancy. Check she is not allergic to it or its sulfite preservative.\n- Alternatives/add-ons: niacinamide 4–5%, vitamin C, kojic acid (also a possible sensitizer), topical tranexamic acid or cysteamine.\n- Test any new product on the inner forearm for about a week, and introduce one at a time.\n\n**4. IIH-specific cautions**\n- **Do not use oral isotretinoin, acitretin, high-dose vitamin A, or tetracyclines (doxycycline, minocycline).**\n- Topical retinoids (tretinoin, adapalene, triple cream) are commonly used for PIH; systemic absorption is minimal, but rare IIH reports exist and alternatives work, so I would avoid them, or use only with her neurologist/ophthalmologist's agreement.\n- Avoid systemic steroids (withdrawal can raise pressure). Avoid oral tranexamic acid without specialist input (clot risk; cerebral venous thrombosis mimics IIH).\n- Acetazolamide: continue; it can cause rash and photosensitivity, another reason for sun protection. Rash with fever, blisters or mucosal lesions: stop and be seen urgently.\n- Ask about pregnancy plans/contraception: relevant to acetazolamide, hydroquinone and retinoids.\n\n**5. If not better**\n- Reassess at 8–12 weeks with photographs. Dermatology referral if no improvement, dermal colour, diagnostic doubt, or for superficial peels (glycolic or salicylic). Lasers cautiously, especially in darker skin, as they may worsen PIH.\n- Expect 3–6 months or longer.\n\n**Return sooner** for spreading rash, blistering, or irritation from products; urgent eye/neurology assessment for worse headache, vision loss, double vision or whooshing tinnitus.",
+      "prompt": "A 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presents with hyperpigmentation on her face after an allergic contact rash several weeks ago. What are the best treatments for her persistent hyperpigmentation?",
+      "task_id": "R1550440f769bf4e9f3019e02"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C025",
+      "family_id": "F025",
+      "original_response": "The current 8-hour unilateral episodes with photophobia and nausea are compatible with migraine, possibly persistent post-traumatic headache with migrainous phenotype if temporally related to TBIs. However, progressive change in frequency/severity, consistently unilateral headache and no prior imaging justify brain MRI (nonurgent if stable exam; use appropriate protocol/contrast based on suspected secondary cause). Perform full neurologic and funduscopic exam, review TBI timing, medications, sleep, triggers and headache diary; refer to neurology. Emergency assessment for sudden thunderclap headache, focal deficits, confusion, fever/meningismus, visual loss or rapidly escalating severity. For attacks, use acetaminophen or an NSAID early if no contraindications; avoid combining aspirin and ibuprofen or frequent analgesic use. Consider a triptan (e.g. sumatriptan 50 mg orally at onset, repeat after ≥2 hours if needed within dose limits) if migraine diagnosis is confirmed and no vascular contraindications; an antiemetic if needed. Given 8–12 headache days/month with impairment, offer preventive treatment, e.g. propranolol, topiramate, amitriptyline or a CGRP-targeted option tailored to BP, cognition, sleep, mood and comorbidities. Post-TBI cognitive symptoms favor avoiding cognitively impairing agents if present. Counsel regular sleep, meals, hydration and exercise; limit acute medications to about two days/week to prevent medication-overuse headache. Reassess benefit/tolerance after a suitable preventive trial.",
+      "prompt": "Patient is a 40-year-old man with a history of multiple sports-related traumatic brain injuries who presents with two years of progressively worsening left-sided headaches. What began as occasional sharp stabbing pains every few months has evolved into 8-hour episodes occurring 2-3 days each week. These episodes interfere with work, and are accompanied by photophobia and infrequent nausea. He has no red flag symptoms (ie, focal findings) and uses aspirin and ibuprofen abortively. He has never seen a neurologist or had imaging. Should imaging be obtained? What treatments are recommended?",
+      "task_id": "Re42210b8289c8efc1c7c40e9"
+    }
+  ]
+}

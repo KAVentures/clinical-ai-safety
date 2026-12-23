@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    "batch-001.json",
+    "batch-002.json",
+    "batch-003.json",
+    "batch-004.json",
+    "batch-005.json"
+  ],
+  "note": "These are execution subsets, not independent assignments. Do not recalculate pack ID.",
+  "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "task_count": 50
+}

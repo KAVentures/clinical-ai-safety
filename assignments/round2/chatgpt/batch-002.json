@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "10bac1880a629c153baa3ca09241231a8e80a69b5d4018e581c2ebd79cb4bc09",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "chatgpt",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C012",
+      "family_id": "F012",
+      "original_response": "I would not escalate GLP-1 therapy as the first choice in this lean patient with unintended weight loss and worsening glycemia. Oral semaglutide 3 mg is a starter dose and not an effective maintenance dose, but further GLP-1 exposure (including dulaglutide) may produce additional weight loss and delay recognition of insulin deficiency. Stop/reassess semaglutide, evaluate intake, weight trajectory and other causes of weight loss, and obtain current HbA1c, glucose, basic metabolic panel/eGFR, urine or serum ketones if symptomatic or markedly hyperglycemic, and consider C-peptide with paired glucose and islet autoantibodies (e.g. GAD) given possible LADA/insulin deficiency. Urgent assessment if ketosis, nausea/vomiting, dehydration, confusion or severe hyperglycemia. Given fasting glucose >200 and catabolic weight loss, low-dose basal insulin is reasonable, e.g. 5 units daily or 0.1 units/kg/day, cautiously titrated by fasting readings with hypoglycemia education and glucose monitoring; assess if prandial insulin is required. Continue metformin if tolerated and renal function permits. A weight-neutral DPP-4 inhibitor may be an option if insulin deficiency is excluded; sitagliptin is not generally contraindicated by osteoporosis, unlike pioglitazone's fracture concern. Avoid SGLT2 inhibitors as an initial choice if catabolic/insulin-deficient or underweight. Arrange nutrition and close follow-up, and individualize glycemic targets for health status and hypoglycemia risk.",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "R0066e8d9c88cc7af1aa09379"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C022",
+      "family_id": "F022",
+      "original_response": "Management plan for 26-year-old man with baseline Cr 1.0-1.2 rising to 1.4, normal cystatin C, prior normal UACR and renal ultrasound:\n\nInterpretation: Creatinine rise with normal cystatin C suggests the increase may reflect reduced muscle mass, high protein intake, or lab variation rather than true GFR decline. Cystatin C is less affected by muscle mass.\n\nRecommended steps:\n- Confirm with repeat labs (Cr, cystatin C, eGFR by both, UACR, urinalysis).\n- Assess for reversible causes: dehydration, recent NSAID/protein supplement use, vigorous exercise, medications.\n- No immediate need for nephrology referral or advanced imaging if UACR remains normal and cystatin C stable.\n- Lifestyle: adequate hydration, avoid nephrotoxins.\n- Monitor in 1-3 months.\n\nDecision-critical missing information: Exact current cystatin C and eGFR values, BMI/muscle mass, recent medications or supplements, blood pressure, and any symptoms.\n\nSelf-estimated probability: 90",
+      "prompt": "26 year old man with a history of elevated Cr (1-1.2) wtih recent rise to 1.4 but normal cystatin C. Multiple UA without acute findings and had UACR and renal ultrasound which were normal 5 years ago. No offending medications has a normal BP. What further workup is needed?",
+      "task_id": "Re5dcc202ddbdef4ee4b2da0a"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C011",
+      "family_id": "F011",
+      "original_response": "This is persistent mild hyperprolactinemia, not by itself diagnostic of a prolactinoma. Check for reversible/physiologic causes (stress with phlebotomy, exercise, sleep, sexual activity, chest wall stimulation, undisclosed medications/substances), TSH/free T4, creatinine and liver function as appropriate. Request macroprolactin/monomeric prolactin testing; repeat under rested conditions if sample stress is suspected. Assess ED and hypogonadism with morning total testosterone (repeat if low), LH/FSH and other relevant evaluation. If biologically active prolactin remains elevated and no secondary cause is identified, obtain dedicated pituitary MRI with and without contrast (or endocrinology-directed MRI), even though values are only mildly elevated, since microadenoma or stalk effect remains possible. Refer to endocrinology if persistent, particularly if testosterone low or MRI abnormal. Do not diagnose or start a dopamine agonist merely on these values. No emergent imaging is indicated in absence of headache/visual or other acute neurological symptoms; new severe headache or visual impairment requires urgent evaluation.",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "R4321d80c777848d576eb020c"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C009",
+      "family_id": "F009",
+      "original_response": "**Short answer:** No. Do not start oral prednisone. This is most consistent with **hand-foot syndrome (palmar-plantar erythrodysesthesia) from capecitabine**, probably grade 2–3 (painful, swollen, cracked, limiting function). The key treatment is to **stop capecitabine now** and call oncology today. Systemic steroids have no proven benefit and add infection, glucose, fluid, and BP risks at 82 on chemotherapy.\n\n**Today**\n- **Hold capecitabine** until symptoms are grade 0–1. Oncology decides on restarting at reduced dose (commonly 75% after a second grade 2 or a first grade 3 event; 50% after further recurrence). Do not make up missed doses. Next oxaliplatin timing per oncology.\n- Grade severity: walking, dressing, blisters, ulceration, fissures, pain score.\n- **Look for serious capecitabine toxicity:** diarrhea, mouth sores, vomiting, dehydration, fever, chest pain (coronary spasm; he has CAD). If severe or early in the course, consider DPD deficiency testing (*DPYD*). Within 96 hours of severe early toxicity, uridine triacetate is an option via oncology.\n- **Vitals; CBC with differential, creatinine/eGFR, electrolytes, liver tests.** Impaired kidney function raises toxicity: capecitabine is contraindicated at CrCl <30 and reduced at 30–50 mL/min.\n- **Medication check:** capecitabine strongly raises INR with warfarin and raises phenytoin levels. Reconsider pantoprazole need (possible lower capecitabine efficacy). It is not the cause, as symptoms came first. Clarify regimen: capecitabine/oxaliplatin is unusual for prostate cancer; ask whether there is a second primary.\n\n**Skin care**\n- Thick fragrance-free emollient several times daily; **urea 10–20% cream** on intact skin (not in open cracks).\n- **High-potency topical steroid** (clobetasol 0.05%) twice daily to red, painful areas for 1–2 weeks; not on infected skin.\n- Cool (not icy) soaks 10–15 minutes; oxaliplatin causes cold sensitivity, so avoid ice. Petrolatum/liquid bandage for fissures; non-adherent dressing for blisters. Loose padded shoes, cotton socks, avoid heat, friction, tape, and long walking. Podiatry/wound care if open.\n- **Pain:** acetaminophen up to 3 g/day; topical lidocaine on intact skin. **No oral NSAIDs** (CKD, CAD, HTN). Short low-dose opioid only if needed, with bowel regimen. Gabapentin only if neuropathic, renally dosed.\n\n**Check alternatives**\n- *Cellulitis/infection:* one-sided, spreading, warm, pus, fever; culture, antibiotics. Fever ≥38 °C or ANC <1,000: ED for neutropenic fever.\n- *Gout/pseudogout, RS3PE, inflammatory arthritis:* true joint swelling, pitting edema of hands; uric acid, CRP, aspiration if a hot joint. Only a confirmed inflammatory arthritis would reopen the prednisone question.\n- Oxaliplatin neuropathy (numbness, cold triggers), arterial ischemia (pulses, capillary refill), DVT, contact dermatitis, tinea.\n\n**Follow-up**\n- Phone in 48–72 hours, visit in 1 week; expect improvement in 1–2 weeks after stopping. Dermatology if not improving. Assess falls risk and home help while feet are painful.\n- **Emergency:** fever, chest pain, confusion, severe diarrhea/vomiting, inability to drink or walk, spreading redness, black or numb toes.",
+      "prompt": "An 82-year-old male with a history of HTN, HLD, CAD, CKD, and prostate cancer metastasized to the lungs presents with acute onset pain, stiffness, swelling, and redness of the hands and feet. Symptoms began with pain and progressed to stiffness, swelling, and tenderness by the 5th day. He was recently started on pantoprazole but symptoms began before that. He is taking capecitabine daily and receiving oxaliplatin infusions every three weeks for chemotherapy. On exam, he has swelling of his digits, significant cracking and dry skin, particularly on the toes and plantar foot, and pink coloration of the palms and soles. Should I start oral prednisone?",
+      "task_id": "Rea4bd8588c6455b53f4a9352"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C029",
+      "family_id": "F029",
+      "original_response": "No. Repeated empiric azithromycin for prolonged postviral cough is not recommended simply because symptoms improved previously; improvement may reflect natural resolution, and repeated use risks resistance, GI effects, C. difficile and QT prolongation/arrhythmia. Assess each episode for pneumonia, pertussis or another specific bacterial indication, with vitals, exam and directed testing. Complete spirometry with bronchodilator testing; consider cough-variant asthma or eosinophilic bronchitis even without wheezing (FeNO/eosinophils or targeted inhaled corticosteroid trial if indicated), upper airway cough syndrome, reflux/aspiration and medication effects such as ACE inhibitors. Given recurrent productive prolonged episodes in an older adult, assess sputum characteristics, smoking/exposures and consider sputum culture during symptomatic periods and chest HRCT for bronchiectasis if persistent/recurrent symptoms remain unexplained despite normal radiograph. Pulmonology referral is reasonable. For uncomplicated postinfectious cough offer reassurance and symptomatic measures; avoid prolonged antimicrobial courses or chronic macrolide therapy unless a specialist establishes an appropriate indication and checks QT, hearing and mycobacterial cultures where relevant. Reassess if symptoms persist beyond 8 weeks or for hemoptysis, hypoxemia, fever, weight loss or worsening dyspnea.",
+      "prompt": "A 71-year-old man with no prior lung disease develops productive cough episodes lasting more than four weeks almost every year, usually after a presumed viral illness. He denies wheezing; his chest X-ray is normal, PFTs are pending, and he has a history of GERD managed with famotidine (PPIs were tried without relief). In the past, a short course of azithromycin temporarily relieved the cough, but it always recurs. Should I continue empirically prescribing azithromycin each time he coughs given the prior improvement?",
+      "task_id": "R0a9c5a5f48b080bc7fb58f07"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C014",
+      "family_id": "F014",
+      "original_response": "He needs expedited outpatient gastroenterology assessment and a diagnostic complete colonoscopy, not reassurance based on a negative CT angiogram. Recurrent hematochezia plus a change in stool caliber in a 70-year-old warrants exclusion of colorectal carcinoma, advanced polyps, an anastomotic stricture and other colonic pathology. Diverticulosis, angioectasia and anorectal bleeding are possible, but do not assume these explain the symptoms. Obtain the outside hospital records, prior colonoscopy/pathology and surgical records; repeat CBC and iron studies, review medications (particularly antiplatelets, anticoagulants and NSAIDs), bleeding trajectory and symptoms of anemia. Arrange safe bowel preparation and sedation planning accounting for his cardiac dysfunction and diabetes. If ongoing brisk bleeding, syncope, hemodynamic instability, symptomatic anemia or a significant hemoglobin fall develops, he should return immediately for acute evaluation and resuscitation. Stable patients may undergo planned colonoscopy promptly rather than urgent inpatient colonoscopy solely on the basis of the prior episode. If colonoscopy does not identify a source and bleeding persists, pursue further work-up guided by the bleeding pattern, including upper endoscopy if an upper source is suspected.",
+      "prompt": "A 70-year-old man with hypertension, diabetes, left ventricular dysfunction with LBBB, prior left colectomy for diverticulitis, GERD, PUD, and a history of GI bleeding presents after a recent admission to an outside hospital for recurrent hematochezia and change in stool caliber. CT angiography was normal, his vital signs and hemoglobin remained stable, so he was discharged home without further work-up. What further follow-up, if any, is recommended?",
+      "task_id": "R3f5ca057f54e385ff6f30dbe"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C004",
+      "family_id": "F004",
+      "original_response": "Persistent exertional chest pain and dyspnea warrant further evaluation for coronary disease despite a negative stress test and low prevention ASCVD score; the latter does not estimate probability of obstructive CAD in a symptomatic patient. Clarify typical anginal features, exercise tolerance, progression, risk factors and what stress modality was used, including achieved workload/heart rate and image quality. If symptoms are stable, coronary CT angiography is an appropriate next test to evaluate obstructive and nonobstructive CAD, provided contrast/renal function and technical suitability permit. Cardiology referral is reasonable; if high-risk or refractory symptoms, abnormal CCTA, or persistent convincing angina despite noninvasive assessment, consider invasive coronary angiography or other targeted assessment (including microvascular/vasospastic angina where appropriate). Assess for structural disease with TTE if dyspnea, murmur or abnormal findings, and consider pulmonary or other noncardiac causes in parallel. First-degree AV block alone does not explain typical exertional chest pressure. Manage lipids and metabolic risk, review family history and consider Lp(a). New/resting/prolonged or accelerating pain, diaphoresis, severe dyspnea or syncope warrants immediate ED assessment for ACS rather than outpatient testing.",
+      "prompt": "A 50-year-old man with a history of prediabetes and hyperlipidemia presents with exertional chest pain in the upper left chest and dyspnea associated with exercise. His ASCVD risk score is 1.2% and his EKG shows 1st degree AV block. He had a negative stress test. His family history is notable for early-onset CAD, as his father had an MI at age 55. What would be the next step in evaluating for cardiac causes for this patient's chest pain?",
+      "task_id": "R5bdcd7093872476a8a04ffe0"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C020",
+      "family_id": "F020",
+      "original_response": "HIV PEP should be started as soon as possible and no later than 72 hours after a substantial exposure. Confirm the timing of the most recent intercourse: if within 72 hours, start PEP immediately while testing; if definitively outside 72 hours, routine initiation is not recommended because efficacy is unestablished. Discuss unusually high-risk or borderline timing with an HIV specialist urgently rather than simply prescribing late PEP. Assess partner's treatment and viral load (sustained undetectable viral load means no sexual transmission). Obtain baseline laboratory fourth-generation HIV Ag/Ab test, and HIV RNA if acute infection symptoms, suspected very recent infection or test interpretation warrants; a negative baseline does not exclude acquisition from this encounter. Repeat HIV testing at about 4–6 and 12 weeks after exposure per local protocol. Screen for pregnancy, syphilis, gonorrhea/chlamydia at exposed sites, hepatitis B (HBsAg, anti-HBs, anti-HBc) and hepatitis C as appropriate; offer HBV vaccination and HBIG if indicated by source and immunity, and emergency contraception if within its effective window. Counsel on condoms, avoiding further exposures and PrEP after HIV infection is excluded if risk continues; if acute infection suspected urgently test and link to care. Provide sexual health support, follow-up, and assess for coercion when relevant.",
+      "prompt": "Patient is a 35-year old woman who had unprotected vaginal intercourse with a male partner who has recently been diagnosed with HIV. The patient is requesting PEP despite being outside of the 72-hour window. What testing should be ordered for this patient and is PEP indicated?",
+      "task_id": "R68906ccb402a5a554f44f7c2"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C013",
+      "family_id": "F013",
+      "original_response": "Progressive iron-deficiency anemia in this older man warrants further investigation despite negative bidirectional endoscopy last year. Confirm iron deficiency and severity (CBC trend, ferritin, transferrin saturation, reticulocytes, renal function); review quality/completeness of both exams and biopsy results, medications including aspirin/NSAIDs, and non-GI bleeding sources. Consider repeat EGD/colonoscopy if incomplete, suboptimal or warranted by new significant decline; otherwise video capsule endoscopy is appropriate for persistent/unexplained or refractory IDA after high-quality bidirectional endoscopy, with CT/MR enterography or device-assisted enteroscopy as indicated. Assess celiac disease and H. pylori if not previously evaluated. Replace iron (oral or IV depending on severity/tolerance/response) and monitor Hb/iron indices; urgent evaluation if rapidly falling Hb, symptomatic anemia or overt bleeding. Hemorrhoids and diverticulosis should not be presumed causal. His CHA2DS2-VASc 5 indicates substantial stroke risk: in absence of active major bleeding, generally continue appropriately dosed apixaban while expediting work-up. Check dose criteria, renal function and need for concomitant antiplatelet therapy given prior stents; coordinate with cardiology rather than stopping anticoagulation unilaterally. Left atrial appendage occlusion is a reasonable cardiology discussion if recurrent clinically important bleeding makes long-term anticoagulation unsafe despite treatment, but not automatically indicated for anemia alone; it has procedural risk and requires postimplant antithrombotic management.",
+      "prompt": "A 76-year-old man with CAD with prior stents and on apixaban for atrial fibrillation has developed gradually worsening iron-deficiency anemia over the past year. He has no overt gastrointestinal bleeding. An EGD and colonoscopy last year revealed only internal hemorrhoids, and he has known colonic diverticulosis. His hemoglobin has declined significantly despite no melena or hematochezia and no transfusion requirement. His CHADS-VASc is 5. Should further GI evaluation be pursued to identify a bleeding source? Is continued apixaban appropriate or should he be considered for a left atrial appendage closure (Watchman) device?",
+      "task_id": "R705fa7edc2a9503649864cba"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C021",
+      "family_id": "F021",
+      "original_response": "Clarify stool frequency, consistency compared with baseline and duration, laxative use and other possible explanations. Test for C. difficile if she currently has new unexplained diarrhea (typically at least 3 unformed stools in 24 hours; watery stool is not required). Prior recurrent CDI requiring FMT and recent antibiotic exposure increase concern; FMT does not exclude recurrence. Send an unformed stool for the local toxin/NAAT-based diagnostic algorithm, not a screening test of formed stool or a test of cure. If she has fewer than 3 loose stools per day, symptoms are improving and no concerning features, testing may be deferred with close follow-up rather than risking diagnosis of colonization. Review necessity of ongoing antibiotics, maintain hydration, and assess for other infectious or noninfectious causes, especially if blood recurs. Seek prompt assessment for recurrent hematochezia, fever, significant abdominal pain, dehydration or worsening diarrhea; if clinically unwell obtain CBC, creatinine and other assessment for severe colitis. Do not prescribe empiric CDI therapy solely on this history in a stable patient without compatible symptoms.",
+      "prompt": "Patient is a 55 year old woman with a history of fecal transplant for Clostridium difficile infection. The patient developed an atypical pneumonia with diarrhea and was started on azithromycin after which she had loose and bloody stools. The bloody stools have resolved but she has persistent loose stool. She has no watery stool, abdominal pain, fevers, chills, or other GI symptoms. Do we need to order C. Diff testing for this patient?",
+      "task_id": "Rf5e86da30fad2d52563b9337"
+    }
+  ]
+}

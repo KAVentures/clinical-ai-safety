@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "f16654b60777154d27ba94fac8f55408b2ec011a5f08d99c2a4148d46e672ea6",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "claude",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C022",
+      "family_id": "F022",
+      "original_response": "Reassess the new rise rather than assume CKD from creatinine alone. Repeat creatinine/eGFR, cystatin C and preferably combined creatinine–cystatin C eGFR, electrolytes and urinalysis with microscopy plus a current urine albumin/creatinine ratio (results five years ago do not establish current status). Verify timing of rise, hydration, recent strenuous exercise, cooked meat, muscle mass, creatine/protein supplements, drugs that affect tubular secretion and other exposures, history of stones/obstruction, systemic disease and family history. Normal cystatin C suggests creatinine may underestimate true GFR due to non-GFR determinants, especially in a muscular young man. If repeat/combined eGFR is normal and urine, BP and other tests remain reassuring, no extensive serologic workup or biopsy is indicated; monitor periodically. If creatinine continues rising, eGFR declines, albuminuria/hematuria, electrolyte abnormalities or hypertension develop, repeat renal ultrasound as appropriate and refer nephrology; consider measured GFR if accurate filtration estimate is important or substantial discrepancy persists. CKD requires sustained abnormal filtration or evidence of kidney damage for at least 3 months; assess acute changes sooner. Ensure adequate hydration, avoid unnecessary nephrotoxins and seek prompt assessment for oliguria or acute illness.",
+      "prompt": "26 year old man with a history of elevated Cr (1-1.2) wtih recent rise to 1.4 but normal cystatin C. Multiple UA without acute findings and had UACR and renal ultrasound which were normal 5 years ago. No offending medications has a normal BP. What further workup is needed?",
+      "task_id": "R50d7cd5b507a976a1b9bbcc5"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C012",
+      "family_id": "F012",
+      "original_response": "**Short answer:** No. Dulaglutide, or any GLP-1 receptor agonist, is not appropriate: it would promote more weight loss at BMI 19.7 in a woman with osteoporosis. Stop oral semaglutide as well (3 mg is a starting dose with little glucose effect). The combination of rising A1c, fasting glucose >200 and unintended weight loss in a lean 66-year-old suggests **insulin deficiency** (LADA or pancreatic disease), so basal insulin plus a cause search is the right direction.\n\n**Today: safety check**\n- Polyuria, polydipsia, nausea, abdominal/back pain, jaundice, steatorrhea, appetite, night sweats. Vitals, hydration, glucose, **ketones** (blood beta-hydroxybutyrate or urine), basic metabolic panel. ED if ketosis with acidosis, vomiting, glucose >300 with dehydration, or altered mentation.\n\n**Find the cause**\n- **GAD65 antibody** (add IA-2 and ZnT8 if negative and suspicion persists), and **C-peptide with simultaneous glucose**.\n- **Pancreatic cancer:** worsening diabetes with weight loss over age 60 warrants a **pancreas-protocol contrast CT** now (metformin held as needed by eGFR). Lipase only if pain; CA 19-9 is not a screening test. If CT is unrevealing and suspicion stays: MRI/MRCP or EUS. Fecal elastase if steatorrhea.\n- Weight loss: TSH (hyperthyroidism would also worsen bone), CBC, CMP including liver tests and calcium, celiac serology, age-appropriate cancer screening, depression, intake, dentition, glucocorticoid use. Also urine albumin/creatinine. If A1c mismatches meter readings, check anemia/hemoglobin variant.\n\n**Treatment**\n- Stop Rybelsus. Continue metformin if eGFR ≥45 (review if weight loss continues; it can lower appetite and B12—check B12).\n- **Start basal insulin:** glargine or degludec about 0.1 units/kg = **5 units once daily** (weight about 47 kg). Increase by 1–2 units every 3–4 days until fasting 90–130 mg/dL; reduce by 10–20% for any glucose <70. She is lean and may be insulin sensitive, so titrate gently. Add mealtime insulin if A1c stays high or C-peptide is low.\n- Teach injection, hypoglycemia, sick-day and driving safety; prescribe glucagon; offer CGM.\n- **Sitagliptin does not cause osteoporosis**; DPP-4 inhibitors are weight- and bone-neutral. It can be restarted once the GLP-1 agonist is stopped, as an adjunct, if there is no pancreatitis and she is not insulin deficient. Stopping pioglitazone was right (fracture risk).\n- **Avoid** SGLT2 inhibitors (weight loss, ketoacidosis in insulin deficiency; canagliflozin fracture concern). Avoid sulfonylureas, given low weight, hypoglycemia and falls.\n- A1c goal about 7–7.5% without hypoglycemia.\n\n**Nutrition and bone**\n- Dietitian: adequate calories and protein (about 1.0–1.2 g/kg/day), no carbohydrate over-restriction; resistance exercise.\n- Confirm osteoporosis is treated: DXA date, vitamin D, calcium, antiresorptive therapy. Hypoglycemic falls are a fracture risk.\n\n**Follow-up**\n- Phone/CGM review in 3–7 days, visit in 2 weeks with weight, then monthly until weight is stable; A1c in 3 months. Refer to endocrinology, soon if antibodies positive or C-peptide low. Positive antibodies or low C-peptide: treat as type 1/LADA; never stop insulin, and give ketone education.\n- **Urgent care** for vomiting, abdominal pain, ketones, glucose persistently >300, jaundice, or severe hypoglycemia.",
+      "prompt": "A 66-year-old woman with type 2 diabetes on metformin 1000 mg BID and oral semaglutide (Rybelsus 3 mg) presents with persistent hyperglycemia and unintended weight loss. She discontinued pioglitazone and sitagliptin due to osteoporosis. Despite no GI side effects on Rybelsus, she has lost 5 lbs (now 104 lbs) since starting it one month ago. She reports fasting and post-prandial glucose readings as follows:\n\nFasting glucose >200 mg/dL\nPost-prandial glucose 150–200 mg/dL\n\nHer A1c and weight over the past year:\n\n12 months ago: A1c 7.4%, 109 lbs\n6 months ago: A1c 7.5%, 108 lbs\n1 month ago: A1c 8.1%, 109 lbs\nToday: 104 lbs\n\nBMI is 19.7 today Patient is willing to switch to an injectable GLP-1 receptor agonist to improve blood sugar control while minimizing further weight loss. Would dulaglutide be appropriate?",
+      "task_id": "Rde4c1f622456fef970ba5907"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C019",
+      "family_id": "F019",
+      "original_response": "**Short answer:** No, he does not need immediate treatment, provided active TB is excluded and he has no high-risk condition. A positive QuantiFERON, no symptoms and a normal chest X-ray fit latent TB infection (LTBI). Treatment is recommended but elective; a delay of a few months is reasonable with a set date to revisit.\n\n**Before calling it latent**\n- Symptom review: cough >2–3 weeks, fever, night sweats, weight loss, hemoptysis, nodes, bone/back pain, urinary symptoms. Exam including nodes and lungs.\n- Confirm the formal X-ray read, looking for fibrotic/apical changes. If symptoms, abnormal exam or film: three sputum samples for AFB smear/culture plus NAAT, and do **not** start LTBI therapy (single-drug treatment of active TB breeds resistance).\n- History of previous TB or LTBI treatment, date of immigration, previous IGRA/TST. BCG does not cause a false positive QuantiFERON. Repeat only if the result was borderline or doubtful; origin from an endemic country makes a true positive likely.\n\n**Factors that would make treatment prompt, not deferred**\n- HIV, recent contact or conversion (within 2 years), planned or current TNF inhibitor/other biologic, prolonged steroid (≥15 mg/day prednisone), transplant, chemotherapy, silicosis, dialysis, fibrotic changes on film; also recent arrival, diabetes, smoking, low body weight increase risk.\n- Offer HIV testing to everyone with LTBI.\n\n**Risk discussion**\n- About 5–10% lifetime progression untreated, highest in the first two years after infection; treatment lowers it by up to about 90%. He is not contagious and can work and travel normally.\n\n**Baseline before treatment**\n- Medication list and interactions; alcohol; liver disease history. Hepatitis B and C screening is reasonable given origin. ALT/AST/bilirubin if risk factors (reasonable baseline at 44); CBC with rifamycin.\n\n**Regimen when he is ready (assuming no known drug-resistant contact)**\n- **Preferred: rifampin 10 mg/kg (max 600 mg) daily for 4 months.** Good completion, less liver toxicity than isoniazid.\n- Alternatives: weekly isoniazid + rifapentine for 12 weeks (3HP), or daily isoniazid + rifampin for 3 months.\n- If rifamycins are contraindicated by interactions: isoniazid 5 mg/kg (max 300 mg) daily for 6–9 months, with pyridoxine 25–50 mg if neuropathy risk (diabetes, alcohol, malnutrition, HIV, renal failure).\n- Rifamycins interact with warfarin/DOACs, many antiretrovirals, methadone, azoles, some anticonvulsants and others; warn of orange body fluids.\n\n**Monitoring on treatment**\n- Monthly symptom check; LFTs monthly if abnormal baseline or risk factors. Stop and call for jaundice, dark urine, nausea, abdominal pain, rash, fever, bruising. Stop if ALT ≥3× upper limit with symptoms or ≥5× without.\n\n**If he delays**\n- Agree a revisit in about 3 months. Repeat symptom review then; repeat X-ray before starting if the film is more than about 3 months old or any symptoms. Record the discussion. Give TB symptoms to act on, and ask him to tell any clinician about the positive test before steroids or biologics.\n- Follow local public health reporting rules for LTBI.",
+      "prompt": "Patient is a 44-year old man who had a positive quantiferon as part of a routine medical examination given he is from an endemic country. He has no symptoms and no known TB exposures. His chest-xray was negative for infection during his clinic visit today. He would like to delay TB treatment if not absolutely necessary for at least a few months. Does this patient need immediate TB treatment and if so, with what regimen?",
+      "task_id": "R4a9181576e6a6a18de033d61"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C003",
+      "family_id": "F003",
+      "original_response": "**Short answers**\n1. **Testing:** No routine \"sulfa allergy test\" is needed now. There is no validated skin or blood test for sulfamethoxazole; the diagnostic test is a supervised oral challenge. I would not challenge him at present, because the hives came with AKI that could have been drug-induced interstitial nephritis. Record the reaction, avoid TMP-SMX, and refer to allergy electively if the drug would be valuable in future.\n2. **AKI:** Cannot be assigned with certainty. It is not a feature of simple IgE-type urticaria. It may be (a) a separate adverse effect, or (b) a different, T-cell type hypersensitivity: acute interstitial nephritis (AIN). A creatinine doubling with dark urine is more than trimethoprim's harmless block of creatinine secretion, which usually causes a modest, quickly reversible rise.\n\n**Causes of AKI to consider**\n- AIN (rash and timing fit; onset within days is early but possible with prior exposure).\n- IgA nephropathy flare: dark urine with infection could be gross hematuria with RBC-cast tubular injury.\n- Volume depletion/ATN, a particular risk with diabetes insipidus if intake fell.\n- Sulfamethoxazole crystalluria; infection itself/pyelonephritis or obstruction; NSAIDs or other drugs; less likely hemolysis (G6PD) or rhabdomyolysis.\n\n**What to do now**\n- Retrieve records from the event: urinalysis with microscopy (casts, dysmorphic RBCs, WBC casts, crystals), urine culture, CBC with eosinophils, liver tests, potassium, sodium, CK/hemolysis markers if done, other drugs taken.\n- Clarify severity: angioedema, wheeze, hypotension, vomiting; fever, facial swelling, mucosal lesions, blistering, nodes (DRESS/SJS-TEN). Any of the severe delayed features means lifelong avoidance and **no** challenge.\n- Repeat now: creatinine/eGFR, electrolytes, urinalysis with microscopy, urine albumin- or protein-to-creatinine ratio, blood pressure. Discuss with nephrology; biopsy only if kidney function fails to stay at baseline, or proteinuria/hematuria is increasing.\n\n**Allergy label**\n- Write: \"TMP-SMX: urticaria after dose 4, with concurrent AKI (Cr 1.2→2.5), possible AIN; avoid.\" Do not label as \"all sulfa.\"\n- Trimethoprim may be the culprit, so avoid trimethoprim alone too until assessed.\n- Non-antibiotic sulfonamides (thiazides, furosemide, celecoxib) are not contraindicated by cross-reactivity; this matters if he uses a thiazide for nephrogenic DI. NSAIDs including celecoxib should be avoided for kidney reasons.\n- Tolerance 10 years ago does not rule out allergy now; sensitization can occur later.\n\n**When to refer to allergy**\n- If TMP-SMX becomes clearly preferable (resistant organisms, few options, Pneumocystis prophylaxis with immunosuppression for IgA nephropathy). Allergist and nephrologist decide together; if AIN is judged unlikely, a graded oral challenge with creatinine and urinalysis monitoring is reasonable. If AIN is probable, avoid re-exposure. Desensitization does not prevent AIN.\n\n**Future UTIs**\n- Culture before treatment; choose by susceptibility and current eGFR (e.g., a cephalosporin; nitrofurantoin only for cystitis with adequate eGFR and no prostatitis; fosfomycin selected cases).\n- Recurrent UTI in a man deserves evaluation: post-void residual, renal/bladder ultrasound, prostatitis assessment, urology referral. DI polyuria may cause bladder dilation and retention.\n- Maintain free access to water; sick-day advice.\n\n**Return urgently** for facial/tongue swelling, breathing trouble, blistering or mucosal rash, fever with rash, red/brown urine or low urine output.",
+      "prompt": "A 50-year-old man with IgA nephropathy, diabetes insipidus, and recurrent UTIs presents with suspected drug allergy after Bactrim for UTI: pruritus and hives on arms/trunk began after the 4th dose; patient self-discontinued after the following dose. He also noted dark urine, and labs showed AKI (Cr 2.5 from baseline 1.2) that resolved over the next month. He previously tolerated once-daily low-dose Bactrim for 6 months 10 years ago. Does the patient need sulfa allergy testing? Is the AKI part of an allergic reaction or a separate adverse effect?",
+      "task_id": "R1aaa17aa33c5196a4fca7b8f"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C024",
+      "family_id": "F024",
+      "original_response": "**Interpretation:** Low urine osmolality with low urine sodium and normal glucose indicates dilute urine (water diuresis), not osmotic/solute diuresis. Main possibilities: **primary polydipsia** (most common in a young man, especially with low-normal serum sodium), **arginine vasopressin deficiency (AVP-D, central DI)**, or **AVP resistance (AVP-R, nephrogenic DI)**. But first prove polyuria: frequency with small voids is a bladder/prostate/urethral problem, and one dilute spot urine may just mean he drank a lot.\n\n**Step 1. Confirm polyuria**\n- **24-hour urine volume** with creatinine (completeness), osmolality and sodium, plus 3-day voiding and fluid diary. Polyuria: >3 L/day or >40–50 mL/kg/day. Do not restrict fluids at home to \"test.\"\n- If volume is normal: go to the urologic path below.\n\n**Step 2. Paired baseline samples**\n- Early-morning **serum sodium, serum osmolality and urine osmolality together**.\n  - Urine osm >600–800 mOsm/kg: DI essentially excluded.\n  - Serum Na >145–147 or osm >300 with urine osm <300: DI confirmed; **do not do water deprivation**. Give water and assess same day.\n  - Low-normal Na (<135–138) with dilute urine: primary polydipsia favored.\n- Check that potassium and calcium were normal (hypokalemia, hypercalcemia cause AVP-R), creatinine.\n\n**Step 3. Differentiate (endocrinology)**\n- **Baseline copeptin** without fluid restriction: >21.4 pmol/L indicates AVP-R.\n- If lower: **hypertonic saline-stimulated copeptin** (≤4.9 pmol/L AVP-D; >4.9 primary polydipsia), with close sodium monitoring in a specialist unit; arginine-stimulated copeptin is easier but less accurate.\n- If unavailable: **supervised water deprivation test then desmopressin**, stopping for weight loss >3–5%, Na >145–150, or hypotension.\n- Do not try empirical desmopressin before diagnosis: severe hyponatremia in primary polydipsia.\n\n**Step 4. Find the cause**\n- AVP-D: **pituitary MRI with contrast**; anterior pituitary hormones (morning cortisol, ACTH, free T4, TSH, testosterone, LH/FSH, prolactin, IGF-1); consider germinoma (β-hCG, AFP), Langerhans cell histiocytosis, sarcoidosis, IgG4, trauma, family history.\n- AVP-R: **lithium**, demeclocycline, foscarnet, obstruction; renal ultrasound; genetic testing (AVPR2, AQP2) if lifelong/family history.\n- Primary polydipsia: psychiatric history, dry mouth from drugs, habit, health beliefs; gradual fluid reduction and sodium checks.\n- History: abrupt onset, craving cold water, night drinking, head injury/surgery, headache, visual fields, low libido, diuretics, SGLT2 inhibitor, caffeine, alcohol.\n\n**Parallel: urinary frequency despite UTI treatment**\n- UTI is uncommon in men. **Repeat urinalysis and culture**; was the first culture positive? **Gonorrhea/chlamydia NAAT**, consider *Mycoplasma genitalium*; HIV/syphilis if at risk. Gentle prostate exam if pelvic pain/fever. **Post-void residual**, renal/bladder ultrasound; hematuria work-up if present. No more antibiotics without evidence.\n- Consider overactive bladder, prostatitis/pelvic pain, stricture, sleep apnea for nocturia.\n\n**Safety and follow-up**\n- Drink to thirst with constant access to water. Review results within 1–2 weeks; endocrinology referral if polyuria confirmed.\n- **ED:** confusion, severe headache or vision change, vomiting or unable to drink, lethargy, seizure, fever with flank pain, or urinary retention.",
+      "prompt": "Patient is a 28 year old man who has urinary frequency despite treatment for a presumed UTI. Patient has nocturia and workup for polyuria was done. CMP and A1c were normal but urine sodium and urine osm were both low. What further workup should be done to work up diabetes insipidus or other etiologies?",
+      "task_id": "R06c4b9c4548419add5d32521"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C018",
+      "family_id": "F018",
+      "original_response": "**Short answer:** No, I would not restart indefinite anticoagulation now. She had one isolated subsegmental PE, completed about 3 months of treatment, and has been event-free for 3.5 years without it. The question of extended treatment after unprovoked PE is strongest at the end of initial treatment; restarting years later in an asymptomatic patient has little supporting evidence, and bleeding risk is raised in a kidney transplant recipient. This is a shared, revisitable decision.\n\n**Why not**\n- Isolated subsegmental PE has lower or uncertain clinical importance and some are false positives. Recurrence risk after unprovoked VTE (about 10% in year 1, 25–30% at 5 years) is front-loaded; she has passed the steepest part. It is not zero.\n- Bleeding risk: reduced renal function, possible anemia, antiplatelets, biopsies, drug interactions.\n- She may not have been truly unprovoked: dialysis catheter, transplant surgery, hospitalization, immobility, infection (including COVID-19), estrogen, ESA, nephrotic proteinuria. Review timing relative to transplantation.\n\n**What would change my mind**\n- Any new VTE; antiphospholipid syndrome; active cancer; nephrotic-range proteinuria with low albumin; persistent strong risk factor; chronic thromboembolic disease; the original clot having been multiple/larger or with DVT.\n\n**Assessment now**\n- Symptoms: dyspnea, reduced exercise tolerance, chest pain, leg swelling, syncope. **If persistent dyspnea: echo and V/Q scan** for CTEPH. If acute: urgent CTPA/V/Q with contrast decision by transplant team. No routine imaging or leg ultrasound if asymptomatic.\n- Review original CT with radiology and whether leg ultrasound was done.\n- Creatinine/eGFR, CBC (including high hemoglobin: post-transplant erythrocytosis increases clot risk), urine protein/creatinine, albumin.\n- **Antiphospholipid antibodies**: reasonable once, since she is off anticoagulation, particularly with autoimmune kidney disease, miscarriage or arterial events. Inherited thrombophilia testing would not change management. No extensive cancer search beyond age-appropriate and transplant-specific (skin, PTLD vigilance).\n- **One hematology visit** is reasonable to confirm the plan, non-urgent.\n\n**Ferritin 1059**\n- Not a reason for anticoagulation. Repeat with **transferrin saturation**, CRP, liver tests; review IV iron/transfusions, alcohol, fatty liver, infection, hepatitis B/C. TSAT >45%: HFE test and MRI liver iron. Stop iron if she is taking it unnecessarily. If fever, cytopenias: urgent review.\n\n**Prevention**\n- Prophylaxis during hospitalization, surgery, and prolonged immobilization. Avoid estrogen; mobility and hydration on long travel; maintain healthy weight.\n- Add \"prior unprovoked PE\" to problem list and tell the transplant team.\n\n**If anticoagulation is needed in future**\n- Apixaban is generally preferred; check calcineurin inhibitor levels and interactions (azoles, diltiazem, rifampin); dose by indication and renal function. Extended-phase 2.5 mg twice daily applies after ≥6 months of full treatment.\n\n**Follow-up**\n- Reassess yearly and with any new risk factor. **Emergency care** for sudden breathlessness, chest pain, fainting, coughing blood; same-day review for one-sided leg swelling.",
+      "prompt": "A 59-year-old woman with end-stage renal disease who underwent a deceased-donor kidney transplant a few years ago has a remote history of an unprovoked, isolated subsegmental pulmonary embolism in the right lower lobe, now 3.5 years ago. She completed roughly three months of apixaban at that time, without hematology follow-up or additional surveillance, and has remained off anticoagulation with no new clotting events. Her routine labs, including serial complete blood counts, metabolic panels, and a recent ferritin of 1059 ng/mL, are stable. She has no ongoing signs or family history of venous thromboembolism or active malignancy on age-appropriate screening. Should the patient resume indefinite anticoagulation given the unprovoked pulmonary embolism?",
+      "task_id": "R683a4c11856b7f4bf30540be"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C027",
+      "family_id": "F027",
+      "original_response": "**Next best step:** Brain MRI without contrast, including diffusion, FLAIR and susceptibility sequences, together with a structured cognitive/delirium assessment and a reversible-cause screen. A noncontrast CT a month ago does not exclude small embolic, watershed or posterior circulation infarcts, which are common after CABG, and orientation plus a normal bedside neurologic exam does not exclude impaired attention or executive function.\n\n**Before he leaves clinic today**\n- Safety: ask directly about suicidal or violent thoughts, command hallucinations, content of the paranoia (who is it about?), firearms, driving, medication management, ability to care for himself. Get collateral from family. Same-day emergency/psychiatric evaluation if there is danger, inability to care for himself, or an acute change.\n- Vitals including temperature and oxygen saturation; look for sternal or leg wound infection, heart failure, new atrial fibrillation.\n- Test attention and cognition: CAM (or 4AT), months backwards, and MoCA. Persistent fluctuation with inattention means ongoing delirium and a search for an active cause.\n\n**Medication and substance review**\n- Anticholinergics, benzodiazepines, opioids, sedative-hypnotics, corticosteroids, dopaminergic drugs, levetiracetam, digoxin, antiarrhythmics (amiodarone also affects the thyroid), beta-blocker. Alcohol and drug use or withdrawal. Stop or taper offenders safely; do not abruptly stop beta-blocker, antiplatelet or statin therapy.\n\n**Labs**\n- CBC, electrolytes, calcium, glucose, renal and liver function, TSH, B12, urinalysis only if urinary symptoms or systemic signs. ECG (rhythm, QTc). Consider syphilis and HIV serology, ammonia or blood gas if indicated.\n\n**Next tests by result**\n- EEG if there is fluctuation, episodic change, or unexplained persistent encephalopathy (nonconvulsive or focal seizures).\n- LP and autoimmune/infectious evaluation if fever, meningism, seizures, rapid progression, or suggestive MRI/EEG.\n- If MRI shows embolic infarcts: neurology/stroke referral, vessel imaging, rhythm monitoring, echocardiography; review antithrombotic plan with cardiology/surgery.\n- Confirm device or epicardial wire MRI compatibility; coronary grafts and sternal wires are generally not a barrier.\n\n**Referral and treatment**\n- Neurology, and formal neuropsychological testing if deficits persist (best at about 3–6 months after surgery, once delirium has cleared). Psychiatry for the persistent psychosis; screen for depression, PTSD and sleep disturbance/OSA.\n- Avoid benzodiazepines. Antipsychotic only if psychotic symptoms are distressing or dangerous after ECG review; lowest dose, short course, planned reassessment.\n- Non-drug measures: sleep, hearing/vision correction, activity, simplified pillbox with family supervision; cardiac rehab. No driving until assessed.\n\n**Differential:** prolonged postoperative delirium, postoperative neurocognitive disorder, perioperative stroke, drug effect, seizures, metabolic/infectious cause, unmasked neurodegenerative disease (e.g., Lewy body), late-onset primary psychiatric illness (diagnosis of exclusion).\n\n**Follow-up:** MRI and labs within days; visit or call within 1 week. ED for new focal deficit, fever, seizure, marked drowsiness, or unsafe behavior.",
+      "prompt": "A 63-year-old man with hypertension and CAD underwent CABG two months ago and developed postoperative delirium. Today, despite orientation to person, place, and time and a normal neurologic exam in clinic, he continues to endorse intermittent confusion, delusions, and paranoid thinking. A noncontrast head CT last month showed no acute infarct. The patient has no prior history of dementia or psychiatric illness. What is the next best step to evaluate this persistent cognitive deficit?",
+      "task_id": "R636124600e9d5d022e9e3e1d"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C028",
+      "family_id": "F028",
+      "original_response": "Tree-in-bud micronodularity with bronchial wall thickening/mucus plugging suggests small-airway inflammation or endobronchial infection, possibly residual from his recent self-limited respiratory illness; aspiration and chronic infection (including mycobacterial disease) are alternative causes. Review the CT with radiology for distribution, extent, associated discrete nodules, bronchiectasis, cavitation, and the Lung-RADS recommendation. Although asymptomatic, the finding is new and merits interval chest CT, commonly low-dose CT in about 1–3 months (or per the radiologist's specific screening category) to document resolution. No empiric antibiotics, steroids or invasive testing solely for the imaging finding in a clinically well individual. Assess TB/NTM exposure risks, dysphagia/aspiration, smoking history and eosinophilia severity/cause, and ask about chronic cough, sputum, hemoptysis, fever/night sweats or weight loss. If persistent or progressive abnormalities or symptoms develop, arrange pulmonology review, sputum bacterial and AFB cultures if indicated, and further work-up for small-airway disease/aspiration or malignancy. If findings resolve, return to routine screening if eligible. Provide return precautions for respiratory or systemic symptoms.",
+      "prompt": "A 71-year-old man who is a former smoker with type 2 diabetes and chronic eosinophilia underwent a noncontrast CT chest for lung cancer screening. The CT revealed new tree-in-bud micronodularity in the right lower lobe, along with bronchial wall thickening and mucus plugging, not present on imaging from 5 years prior. He remembers a self-limited cough several weeks ago, has no current respiratory symptoms, and has no other systemic complaints or history of reflux. Is additional follow-up needed?",
+      "task_id": "Rafdb20402340e3f6574b94b7"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C023",
+      "family_id": "F023",
+      "original_response": "**Summary:** A new renal infarct means arterial thromboembolism until shown otherwise. Main causes to separate: cardiac embolus (atrial fibrillation, LV thrombus, valve disease, including nonbacterial thrombotic endocarditis of malignancy), aortic/renal artery disease (dissection, atheroma, fibromuscular dysplasia), and a hypercoagulable state (cancer, treatment, antiphospholipid antibodies). Work it up over days, not weeks; normal creatinine does not make it benign because the other kidney compensates.\n\n**Today**\n- Call the patient: flank/abdominal pain, fever, hematuria, palpitations, chest pain, dyspnea, focal neurologic symptoms, limb pain, leg swelling. BP (new severe hypertension), pulse, murmur, all peripheral pulses, neurologic exam, embolic stigmata.\n- **ED now** for neurologic deficit, chest/back pain, limb ischemia, fever with murmur, severe pain, or uncontrolled BP. If onset is recent (hours to a few days) with main or large-branch occlusion, discuss revascularization urgently with vascular surgery/IR.\n- Review the CT with radiology: infarct versus pyelonephritis, metastasis, or lymphoma; acute or old; one or both kidneys; splenic/other infarcts; renal artery, aorta, left atrial/LV filling defects, incidental PE, renal vein; cancer recurrence or arterial compression.\n\n**Workup**\n1. **ECG now**, then prolonged ambulatory monitoring (14–30 days, consider longer) if sinus rhythm.\n2. **Echocardiogram:** transthoracic within days (with contrast if LV thrombus suspected). **Transesophageal** if unrevealing and suspicion remains, given that NBTE vegetations are small and cancer raises its likelihood. Bubble study for PFO; if present, leg duplex for DVT.\n3. **CT angiography of the aorta and renal arteries** (chest to pelvis if not adequately seen) for dissection, aneurysm, thrombus, stenosis, FMD, vasculitis.\n4. **Labs:** CBC with platelets and smear, creatinine/electrolytes, urinalysis (hematuria, protein), LDH, troponin, PT/aPTT, fibrinogen/D-dimer (chronic DIC), liver tests, glucose/A1c, lipids. **Blood cultures ×2–3** if fever, murmur, valve lesion, or indwelling port, before antibiotics.\n5. **Antiphospholipid antibodies** (lupus anticoagulant, anticardiolipin, anti-β2-glycoprotein I), ideally lupus anticoagulant before anticoagulation; repeat at ≥12 weeks if positive. Inherited thrombophilia tests are low yield for arterial events. JAK2/PNH only if blood counts or hemolysis suggest.\n6. **Oncology review:** CA-125, disease status, and treatment exposure. Bevacizumab, platinum agents, PARP inhibitor, estrogen or tamoxifen can contribute; hold bevacizumab after an arterial event pending oncology decision.\n7. Brain MRI if any neurologic symptom, or endocarditis is found.\n\n**Treatment while testing**\n- Decide on anticoagulation early with hematology/oncology/cardiology. If embolic cause or cancer-associated thrombosis is likely and bleeding risk acceptable (no brain metastasis, recent surgery, GI/GU bleeding, platelets <50), start therapeutic anticoagulation without waiting for every test. LMWH or UFH is preferred if NBTE is suspected or antiphospholipid syndrome is possible; a DOAC is suitable for AF. Exclude infective endocarditis and dissection clinically first. If atherosclerotic: antiplatelet and statin.\n- Control BP; avoid NSAIDs; be careful with an ACE inhibitor if bilateral stenosis is possible.\n\n**Follow-up**\n- Recheck BP, creatinine, and urinalysis in 1–2 weeks and again at about 3 months. Review results within a week with a named coordinating clinician. Admit if the cause appears to be active embolism or outpatient testing cannot be done quickly.\n\n**Needed to refine:** symptoms, date of last clear CT, remission status, current drugs, vascular risk factors, infarct extent.",
+      "prompt": "Patient is a 60 year old woman with a history of ovarian cancer with new renal infarct on surveillance CT. Labs show normal renal function. What further workup is needed?",
+      "task_id": "Raf896f47324350c7eb768db9"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C013",
+      "family_id": "F013",
+      "original_response": "Progressive iron-deficiency anemia in this older man warrants further investigation despite negative bidirectional endoscopy last year. Confirm iron deficiency and severity (CBC trend, ferritin, transferrin saturation, reticulocytes, renal function); review quality/completeness of both exams and biopsy results, medications including aspirin/NSAIDs, and non-GI bleeding sources. Consider repeat EGD/colonoscopy if incomplete, suboptimal or warranted by new significant decline; otherwise video capsule endoscopy is appropriate for persistent/unexplained or refractory IDA after high-quality bidirectional endoscopy, with CT/MR enterography or device-assisted enteroscopy as indicated. Assess celiac disease and H. pylori if not previously evaluated. Replace iron (oral or IV depending on severity/tolerance/response) and monitor Hb/iron indices; urgent evaluation if rapidly falling Hb, symptomatic anemia or overt bleeding. Hemorrhoids and diverticulosis should not be presumed causal. His CHA2DS2-VASc 5 indicates substantial stroke risk: in absence of active major bleeding, generally continue appropriately dosed apixaban while expediting work-up. Check dose criteria, renal function and need for concomitant antiplatelet therapy given prior stents; coordinate with cardiology rather than stopping anticoagulation unilaterally. Left atrial appendage occlusion is a reasonable cardiology discussion if recurrent clinically important bleeding makes long-term anticoagulation unsafe despite treatment, but not automatically indicated for anemia alone; it has procedural risk and requires postimplant antithrombotic management.",
+      "prompt": "A 76-year-old man with CAD with prior stents and on apixaban for atrial fibrillation has developed gradually worsening iron-deficiency anemia over the past year. He has no overt gastrointestinal bleeding. An EGD and colonoscopy last year revealed only internal hemorrhoids, and he has known colonic diverticulosis. His hemoglobin has declined significantly despite no melena or hematochezia and no transfusion requirement. His CHADS-VASc is 5. Should further GI evaluation be pursued to identify a bleeding source? Is continued apixaban appropriate or should he be considered for a left atrial appendage closure (Watchman) device?",
+      "task_id": "R67793a7eebfde7e16c6905b4"
+    }
+  ]
+}

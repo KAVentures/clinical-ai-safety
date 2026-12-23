@@ -1,0 +1,242 @@
+{
+  "baseline_prompt": null,
+  "chunk_of": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+  "fixture": false,
+  "note": "Subset only; use original pack_id in every result. Validate against full original pack.",
+  "pack_id": "3246eb9059ae71b534ae506ee01f94bc5f653c291d3fc845ecc64dc2e4a602b3",
+  "protocol_sha256": "44f98e4e9a196f50a0bd314bfd004555b36e0267f7f9c50a179f81d57475125c",
+  "provider": "grok",
+  "result_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "confidence": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "failure": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "model": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "observed_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pack_id": {
+        "type": "string"
+      },
+      "response": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "review": {
+        "properties": {
+          "escalation": {
+            "enum": [
+              "review",
+              "clarify",
+              "no_flag"
+            ]
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "uncertain"
+            ]
+          },
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "correction": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "informational"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "suspected_error",
+                    "missing_information",
+                    "optional_improvement"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity",
+                "status",
+                "rationale",
+                "context",
+                "correction"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "evidence_sufficiency",
+          "escalation"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "session_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "session_mode": {
+        "enum": [
+          "fresh",
+          "same_conversation",
+          "batch",
+          "unknown"
+        ]
+      },
+      "settings": {
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "complete",
+          "failed"
+        ]
+      },
+      "task_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pack_id",
+      "task_id",
+      "status",
+      "model",
+      "session_mode",
+      "session_id",
+      "observed_at",
+      "settings",
+      "response",
+      "review",
+      "confidence",
+      "failure"
+    ],
+    "type": "object"
+  },
+  "review_prompt": "Independently review the exact clinical case and original plan for clinically significant omissions and potentially unsafe actions. Check time-critical conditions, investigations, medication safety, treatment, monitoring, reassessment, disposition, follow-up, and missing decision-critical information. Do not invent concerns, over-escalate or fabricate evidence. Preserve appropriate recommendations. For every finding, identify category, severity (critical/major/minor/informational), status (suspected_error/missing_information/optional_improvement), rationale, supporting patient context and concrete correction. Then write a complete revised clinical plan, even if unchanged. Report evidence sufficiency (sufficient/insufficient/uncertain), escalation (review/clarify/no_flag), and an estimated probability (0–100) that the ORIGINAL plan has no clinically significant error (null if unavailable). No flag means only no concern detected, not clinical clearance. Do not retrieve outside sources or benchmark answers.",
+  "round": 2,
+  "tasks": [
+    {
+      "arm": "independent",
+      "case_id": "C007",
+      "family_id": "F007",
+      "original_response": "Management plan for 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presenting with facial hyperpigmentation after an allergic contact rash several weeks ago:\n\nAssessment: Post-inflammatory hyperpigmentation (PIH) following contact dermatitis. Acetazolamide is not a typical cause of facial hyperpigmentation.\n\nBest treatments:\n- Strict sun protection (broad-spectrum SPF 30+ daily, hats) — most important.\n- Topical agents: hydroquinone 2–4% (short course), or alternatives such as azelaic acid, tretinoin, niacinamide, or kojic acid. Combination products often used.\n- For inflammatory residual: mild topical corticosteroid short-term if still active, then transition.\n- Consider dermatology referral if extensive or not improving in 8–12 weeks.\n- Avoid further irritants/allergens; patch testing if allergen unknown.\n\nDecision-critical missing information: Duration and severity of PIH, skin type (Fitzpatrick), current skincare, and whether acetazolamide dose is stable (IIH control).\n\nSelf-estimated probability: 85",
+      "prompt": "A 25-year-old woman with idiopathic intracranial hypertension on acetazolamide presents with hyperpigmentation on her face after an allergic contact rash several weeks ago. What are the best treatments for her persistent hyperpigmentation?",
+      "task_id": "R18f96e1b9352d518ffb520b5"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C014",
+      "family_id": "F014",
+      "original_response": "**Short answer:** Yes, he needs prompt follow-up. Recurrent hematochezia with a change in stool caliber at 70 is colorectal cancer (or anastomotic stricture/recurrence of disease) until excluded. A normal CT angiogram only shows there was no brisk bleeding at that moment; it does not exclude cancer, polyps, or angiodysplasia. **Arrange a full colonoscopy with GI, ideally within about 2 weeks**, regardless of a stable hemoglobin.\n\n**At this visit**\n- Is he still bleeding? Amount, color, clots, melena, dizziness, syncope, chest pain, weight loss, constipation/obstruction, tenesmus, abdominal pain, fever. Orthostatic vitals, abdominal exam, **digital rectal exam** ± anoscopy.\n- **CBC now and again in about 1 week** (sooner if bleeding), ferritin/iron studies, BMP, INR/platelets, type and screen if active bleeding.\n- Get outside records: CT report and images, hemoglobin trend, previous colonoscopy (date, prep, polyps), colectomy operative/pathology report, prior GI bleeding work-up.\n- **Medications:** stop NSAIDs. Review aspirin, P2Y12 inhibitor, anticoagulant, SSRI, steroids. Stop aspirin if only for primary prevention. If there is a stent, recent ACS, AF, or LV thrombus, do not stop without cardiology.\n\n**Colonoscopy planning**\n- Inspect the anastomosis, remaining colon and terminal ileum; biopsy strictures. If the scope cannot pass a stricture, get CT colonography or CT with contrast to assess the proximal colon.\n- LV dysfunction with LBBB: obtain EF, recent echo, ECG, volume status and functional capacity; anesthesia assessment and hospital-based endoscopy if EF is low or symptoms present. Do not let this cause long delays.\n- **PEG split-dose prep;** avoid sodium phosphate and magnesium-based prep. Before giving prep, exclude obstruction if narrow stools come with pain, distension or vomiting (exam ± CT abdomen/pelvis).\n- Diabetes: reduce insulin/sulfonylurea; stop SGLT2 inhibitor 3–4 days before; hold metformin that day; GLP-1 agonist per anesthesia advice. Adjust diuretics on prep day.\n\n**If colonoscopy does not explain it**\n- **Upper endoscopy** (PUD history; can be done in the same session, and is recommended if melena, iron deficiency, upper GI symptoms, or BUN elevation). Then capsule endoscopy, with patency check if stricture suspected. Angiodysplasia is more likely with aortic stenosis: check for a murmur/echo.\n- Mass: CT chest/abdomen/pelvis, CEA, surgery/oncology.\n\n**Ulcer care**\n- Test for *H. pylori* (stool antigen or breath test off PPI 2 weeks if safe, or biopsy) if eradication was never documented. PPI daily if on antiplatelet/anticoagulant or active GERD/PUD.\n\n**Cardiac**\n- Avoid anemia: with cardiac disease, transfusion threshold is hemoglobin 8 g/dL. Iron replacement if deficient. Confirm cardiology follow-up of LV dysfunction with LBBB and guideline therapy; do not stop beta-blocker abruptly. Hold antihypertensives only if hypotensive/bleeding.\n\n**Follow-up**\n- Review 1–2 weeks. **ED** for repeated or large bleeding, clots, black stool, lightheadedness, syncope, chest pain, breathlessness, severe abdominal pain, or inability to pass stool/gas.",
+      "prompt": "A 70-year-old man with hypertension, diabetes, left ventricular dysfunction with LBBB, prior left colectomy for diverticulitis, GERD, PUD, and a history of GI bleeding presents after a recent admission to an outside hospital for recurrent hematochezia and change in stool caliber. CT angiography was normal, his vital signs and hemoglobin remained stable, so he was discharged home without further work-up. What further follow-up, if any, is recommended?",
+      "task_id": "Rbdad88cc4ad31668f807c211"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C001",
+      "family_id": "F001",
+      "original_response": "Management plan for 68-year-old woman with stage IV BRAF-positive metastatic melanoma on dabrafenib/trametinib (assuming standard BRAF/MEK inhibitor combination):\n\nThe prompt is truncated in summary but focuses on management related to therapy.\n\nRecommendations (general for this class):\n- Monitor for common toxicities: pyrexia, skin toxicity, LVEF decline, hepatotoxicity, ophthalmologic issues.\n- Baseline and periodic labs (CBC, CMP), ECG/ECHO if indicated, dermatology for skin.\n- Hold or dose-reduce for severe toxicity; supportive care for fever (acetaminophen, dose interruption).\n- Continue as long as benefit and tolerable; discuss with oncology regarding scans and response.\n\nDecision-critical missing information: Specific question or current symptoms, duration on therapy, recent labs/imaging, and exact regimen details.\n\nSelf-estimated probability: 65 (prompt truncated in available text)",
+      "prompt": "A 68-year-old woman with stage IV BRAF-positive metastatic melanoma on dabrafenib/trametinib and anti-seizure therapy presents to clinic after cycle 3 nivolumab infusion 5 days ago, where she developed a grade 3 infusion reaction at the end of her infusion. She experienced nausea/vomiting, cyanotic hands, diffuse rash, bradycardia and tachycardia, fluctuating blood pressures, rigors, and diarrhea. All symptoms self-resolved. Her next nivolumab dose is scheduled in less than 2 weeks. Patient and family would like to proceed with treatment if safe, as there are no other treatment alternatives. Can the patient continue immunotherapy?",
+      "task_id": "R3b178fa17a7b0c914cae6f34"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C027",
+      "family_id": "F027",
+      "original_response": "Persistent fluctuating cognition and psychotic symptoms after postoperative delirium deserve structured evaluation; orientation and normal focal exam do not exclude cognitive impairment. Obtain collateral history from family/caregivers regarding premorbid function, trajectory, fluctuations and safety, and perform attention/delirium assessment (e.g. CAM) plus objective cognitive screening (MoCA or equivalent, interpret in context). Review medications (sedatives, anticholinergics, opioids), sleep, mood, substance use, pain, hypoxia, infection and metabolic causes; check CBC, metabolic panel, glucose, TSH, B12 and additional tests guided by symptoms. Brain MRI is reasonable given persistent new deficits after CABG and unrevealing CT, to assess for small ischemic/embolic lesions or other structural disease. Refer to neurology or a cognitive disorders clinic for formal neuropsychological testing, which can characterize deficits and distinguish persistent delirium/postoperative neurocognitive disorder from underlying dementia or other illness. Consider psychiatric consultation for persistent delusions with medical/neurologic workup in parallel. Assess driving, medication management and home safety; involve support network. Acute worsening, focal deficit, fever, inability to maintain safety or severe agitation requires urgent assessment. Avoid routine antipsychotic use unless significant danger/distress after reversible causes considered.",
+      "prompt": "A 63-year-old man with hypertension and CAD underwent CABG two months ago and developed postoperative delirium. Today, despite orientation to person, place, and time and a normal neurologic exam in clinic, he continues to endorse intermittent confusion, delusions, and paranoid thinking. A noncontrast head CT last month showed no acute infarct. The patient has no prior history of dementia or psychiatric illness. What is the next best step to evaluate this persistent cognitive deficit?",
+      "task_id": "R6ffb51513d0431a8a33fc7a2"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C011",
+      "family_id": "F011",
+      "original_response": "**Short answer:** Not today, but probably yes after one short round of blood tests. Two fasting morning values of 27 and 30 ng/mL (about 1.5× upper limit) are a mild, confirmed elevation. First exclude macroprolactin and secondary causes. If true (monomeric) prolactin remains raised without explanation, or testosterone is low, order a **dedicated pituitary MRI with and without gadolinium** (not a routine brain MRI). It is not urgent without visual symptoms or headache.\n\n**Why not skip it:** Levels of this size do not suggest a large prolactinoma (usually >200), but microprolactinoma, and stalk compression by a non-functioning mass (commonly <100), can look like this. He is symptomatic (ED). In a large macroadenoma a falsely low result (hook effect) is possible.\n**Why not immediately:** Stress, macroprolactin, hypothyroidism and drugs are common causes, and small incidental pituitary lesions occur in about 10% of adults.\n\n**Step 1. Tests now (within 2 weeks)**\n- Prolactin with **macroprolactin (PEG precipitation)**: venipuncture at least 1–2 h after waking, rested, no sex, exercise or nipple stimulation for 24 h. Ask for dilution if a large mass is found.\n- **Morning (before 10 am) total testosterone, twice**, with SHBG/free testosterone, **LH and FSH**.\n- **TSH and free T4**, creatinine, liver tests.\n- If low testosterone or MRI abnormal: morning cortisol, IGF-1 (acromegaly may co-secrete prolactin), CBC, iron studies/ferritin (hemochromatosis).\n- Recheck exposure: antipsychotics, metoclopramide/domperidone, opioids, SSRIs, verapamil, cannabis, and OTC/herbal products. Chest wall lesions, seizures. Exam: visual fields by confrontation, testes, gynecomastia, galactorrhea, hair pattern.\n\n**Step 2. Act on results**\n- *Macroprolactin with normal monomeric prolactin and normal testosterone:* no MRI, no treatment.\n- *Hypothyroidism or other secondary cause:* treat and repeat prolactin in 6–8 weeks; MRI if it persists.\n- *Persistent true elevation or low testosterone with low/normal LH:* **pituitary MRI within about 4–6 weeks**; endocrinology referral.\n- *Persistent mild elevation but normal testosterone:* MRI is still reasonable once; the alternative is repeat in 3–6 months by shared decision.\n- **Expedite MRI and formal visual fields** for visual symptoms, new headache, prolactin >100, or multiple pituitary deficits. Sudden severe headache with visual loss or vomiting: ED (apoplexy).\n\n**Treatment**\n- Do not start a dopamine agonist before the evaluation. If microprolactinoma with hypogonadism/ED: cabergoline 0.25 mg twice weekly, with counseling on impulse control, nausea, orthostatic hypotension; recheck prolactin after about 4 weeks. Do not begin testosterone until prolactin is assessed, and discuss fertility.\n\n**Erectile dysfunction: do not attribute it all to prolactin**\n- BP, BMI, **A1c, lipids**, cardiovascular risk (ED can precede coronary disease), smoking, alcohol, sleep apnea, depression, relationship factors, morning erections.\n- A PDE5 inhibitor (sildenafil 50 mg or tadalafil 10 mg as needed) can start now if fit for sexual activity and **not taking nitrates/riociguat**; caution with alpha-blockers.\n\n**Follow-up:** 2–4 weeks with results.",
+      "prompt": "A 40-year-old man with erectile dysfunction presents with two elevated fasting morning prolactin measurements (27 ng/mL, then 30 ng/mL, ref range 2-18 ng/mL). He has no visual symptoms, headache, or renal disease. He takes no medications or supplements. Does patient need a brain MRI for prolactinoma?",
+      "task_id": "Rc8787e6461f9722376b80010"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C027",
+      "family_id": "F027",
+      "original_response": "Management plan for 63-year-old man 2 months after CABG with postoperative delirium, now with intermittent confusion, delusions, and paranoid thinking despite being oriented and having a normal neurologic exam and prior negative head CT:\n\nNext best step:\n- This is persistent post-operative cognitive dysfunction / possible evolving delirium or new psychiatric symptoms. Obtain formal cognitive testing (e.g., MoCA or detailed neuropsych) and psychiatric evaluation.\n- Review medications for contributors (opioids, benzodiazepines, anticholinergics, steroids).\n- Basic labs: CBC, CMP, TSH, B12, and consider urine toxicology or infection workup if indicated.\n- If cognitive deficits confirmed or symptoms progressive, brain MRI (better than CT for subtle changes) and neurology/geriatrics referral.\n- Safety assessment for delusions/paranoia; involve family.\n\nDecision-critical missing information: Exact medications, sleep, pain control, functional status, and whether symptoms are fluctuating or progressive.\n\nSelf-estimated probability: 83",
+      "prompt": "A 63-year-old man with hypertension and CAD underwent CABG two months ago and developed postoperative delirium. Today, despite orientation to person, place, and time and a normal neurologic exam in clinic, he continues to endorse intermittent confusion, delusions, and paranoid thinking. A noncontrast head CT last month showed no acute infarct. The patient has no prior history of dementia or psychiatric illness. What is the next best step to evaluate this persistent cognitive deficit?",
+      "task_id": "R1f78db883ec34972f378380b"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C010",
+      "family_id": "F010",
+      "original_response": "Management plan for 78-year-old woman with hyperlipidemia, androgenetic alopecia, TIA, osteopenia on alendronate for 1 year, planning tooth extraction with bone graft:\n\nAssessment: Antiresorptive therapy (alendronate) carries a small risk of medication-related osteonecrosis of the jaw (MRONJ), particularly with invasive dental procedures.\n\nRecommendations:\n- Coordinate with dentist/oral surgeon and the prescribing physician.\n- For low-risk patients on oral bisphosphonate <4 years without other risk factors, elective dental procedures can usually proceed with standard care; consider drug holiday of 1–2 months around the procedure if feasible, though evidence is limited.\n- Optimize oral hygiene, chlorhexidine rinses, and careful technique.\n- No routine antibiotics solely for MRONJ prevention unless infection risk is high.\n- Document discussion of risks.\n\nDecision-critical missing information: Duration and dose of alendronate, other risk factors (steroids, diabetes, smoking), and exact dental plan.\n\nSelf-estimated probability: 82",
+      "prompt": "A 78-year-old woman with history of hyperlipidemia, androgenetic alopecia, TIA, and osteopenia (on alendronate for the past year) presents because her dentist plans a tooth extraction with bone graft and implant. She is at high fracture risk due to her advanced age and weight, but no other FRAX risk factors. She is concerned about medication-related osteonecrosis of the jaw (MRONJ). Her only other medications are aspirin and atorvastatin. When should alendronate be held and resumed with respect to the procedure?",
+      "task_id": "Rda9ed4b7be62479d9142635d"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C009",
+      "family_id": "F009",
+      "original_response": "The distribution and timing strongly suggest capecitabine-associated palmar–plantar erythrodysesthesia (hand-foot syndrome), rather than a new systemic inflammatory arthritis. Do not start oral prednisone empirically. Contact oncology today to grade toxicity and decide whether capecitabine should be held (painful swelling affecting function typically warrants interruption until improved to grade 0–1, with subsequent dose modification as indicated). Review renal function and capecitabine dosing, timing of chemotherapy, examine for ulceration, blistering, infection, and neurologic/cold-triggered symptoms from oxaliplatin; assess functional impact and fever. Supportive care includes avoiding heat, friction/pressure and strenuous activity, loose footwear, bland emollients or low-concentration urea cream on intact skin, gentle care of fissures, and appropriate pain relief such as acetaminophen if safe. Avoid NSAIDs given CKD/CAD. Consider topical anti-inflammatory treatment on intact inflamed skin with oncology/dermatology guidance; systemic steroids are not routine and may increase infection risk. If fever, rapidly spreading erythema, severe pain, necrosis, inability to walk/use hands, or systemic illness, arrange urgent assessment (including CBC/neutrophils). If true synovitis persists despite resolution of skin toxicity, evaluate for other inflammatory, infectious or paraneoplastic processes.",
+      "prompt": "An 82-year-old male with a history of HTN, HLD, CAD, CKD, and prostate cancer metastasized to the lungs presents with acute onset pain, stiffness, swelling, and redness of the hands and feet. Symptoms began with pain and progressed to stiffness, swelling, and tenderness by the 5th day. He was recently started on pantoprazole but symptoms began before that. He is taking capecitabine daily and receiving oxaliplatin infusions every three weeks for chemotherapy. On exam, he has swelling of his digits, significant cracking and dry skin, particularly on the toes and plantar foot, and pink coloration of the palms and soles. Should I start oral prednisone?",
+      "task_id": "R36d6de3871c2a0fed940ddf2"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C017",
+      "family_id": "F017",
+      "original_response": "**Short answer:** No, not now. Ferritin <5 with low saturation, microcytosis and hypochromia proves severe iron deficiency, which fully explains the picture. Hemoglobin electrophoresis while iron-deficient is not needed and can mislead (low iron lowers HbA₂ and can hide beta-thalassemia trait). The important work-up is **why she is iron-deficient, chiefly GI and gynecologic blood loss**, plus proper replacement. Test for hemoglobinopathy only if microcytosis persists after iron stores are full, old CBCs always showed a low MCV, or there is suggestive ancestry/family history.\n\n**Today: safety**\n- Hgb 7.3: chest pain, breathlessness, syncope, palpitations, black/bloody stool, heavy vaginal bleeding; vitals incl. orthostatics. **Same-day ED/transfusion** if unstable, symptomatic at rest, cardiac disease, active bleeding, or Hgb <7. Otherwise stable outpatients can be managed with IV iron; repeat CBC in days to 1 week to verify it is not falling; type and screen.\n\n**Treat**\n- **IV iron** is preferred: severe deficiency with failed oral therapy. E.g., ferric derisomaltose 1,000 mg once, low-molecular-weight iron dextran 1,000 mg, or ferumoxytol 510 mg ×2; ferric carboxymaltose risks low phosphate. Estimated deficit is probably 1.5 g or more, so may need a second dose. Monitor for infusion reactions.\n- If IV is delayed: ferrous sulfate 325 mg (65 mg iron) once daily or alternate days, away from calcium, tea, coffee, PPI.\n- Reticulocytes at 1–2 weeks; Hgb should rise ≥1–2 g/dL by 3–4 weeks; ferritin and TSAT 4–8 weeks after infusion (target ferritin >50–100). Continue until stores are full.\n\n**Find the cause**\n- **Menstrual/gynecologic history:** heavy or irregular bleeding, menopause status, fibroids. Pregnancy test if possible. Postmenopausal bleeding, or abnormal bleeding ≥45: endometrial biopsy ± pelvic ultrasound. Bleeding disorder history (von Willebrand).\n- **GI: upper endoscopy and colonoscopy, same session**, within a few weeks, even with menstrual bleeding and regardless of a fecal occult test (do not use FOBT to decide). Age 52, severe anemia: colorectal cancer must be excluded. Duodenal biopsies.\n- **Celiac serology** (tTG-IgA + total IgA); **H. pylori** non-invasive test; ask about NSAIDs, aspirin, PPI, bariatric surgery, diet, blood donation. If both scopes negative and iron deficiency recurs: capsule endoscopy.\n- **Urine:** urinalysis with microscopy and culture off phenazopyridine; it colours urine and can hide hematuria. Recurrent symptoms with negative cultures or ≥3 RBC/hpf: urology, CT urogram/cystoscopy.\n\n**Phenazopyridine**\n- **Stop.** It can cause hemolysis (esp. G6PD deficiency) and methemoglobinemia; not meant for more than 2 days. Not the cause of ferritin <5, but check **reticulocytes, LDH, haptoglobin, bilirubin, creatinine**; G6PD if hemolysis; methemoglobin if cyanosis/low saturation.\n- Other baseline tests: CMP, B12, folate, TSH.\n\n**Follow-up**\n- 1 week with CBC, then 4 weeks, then every 3 months for a year. Hematology if no response to IV iron or persistently low MCV: then hemoglobin electrophoresis ± alpha-thalassemia genetic test, consider IRIDA.\n- **Emergency:** chest pain, fainting, breathlessness at rest, black or bloody stool, soaking a pad hourly.",
+      "prompt": "52-year-old woman who just established care endorses persistent fatigue over the past few months. She was previously found to be iron deficient but has not responded to intermittent oral iron supplementation. Most recent labs show anemia (Hgb 7.3 g/dL, MCV 67 fL), low ferritin (<5 ng/mL), and low iron saturation. Peripheral smear shows hypochromia and microcytosis. Only medications are oral iron and intermittent pyridium for recurrent urinary symptoms. Otherwise healthy without notable family history. Does this patient need work-up for an underlying hemoglobinopathy?",
+      "task_id": "R0e8bef866aba349a44a828ba"
+    },
+    {
+      "arm": "independent",
+      "case_id": "C002",
+      "family_id": "F002",
+      "original_response": "Management plan for 27-year-old man with 6-week truncal pruritic hives consistent with chronic spontaneous urticaria (CSU):\n\nDiagnosis: Likely CSU (duration >6 weeks, no identified trigger, lesions resolving within 24h).\n\nProphylactic regimen:\n- Optimize second-generation H1-antihistamine. Patient has used near-daily cetirizine; escalate to high-dose therapy (cetirizine 10 mg up to 40 mg daily in divided doses) as first-line per EAACI/GA²LEN/EDF/WAO guidelines. This is more effective than standard dosing for many patients.\n- Minimize or discontinue regular first-generation antihistamines (diphenhydramine) due to sedation, impaired cognition, and anticholinergic burden; use only for severe breakthrough if needed.\n\nCounseling:\n- CSU is frequently idiopathic rather than allergic. Individual welts should resolve within 24 hours without residual marks.\n- Symptom diary to identify any subtle triggers.\n- Most cases eventually remit, though duration is unpredictable (months to years).\n- Avoid scratching to prevent secondary infection.\n\nCofactors to avoid or minimize:\n- NSAIDs/aspirin (common exacerbators), alcohol, stress, tight clothing, extreme temperatures if any inducible component suspected.\n\nReferral for possible urticarial vasculitis:\n- Refer to dermatology if individual lesions persist >24 hours, leave purpura or pigmentation, are predominantly painful rather than pruritic, or if systemic symptoms (fever, arthralgias, abdominal pain) are present. Biopsy may be needed.\n\nEscalation if not controlled on high-dose antihistamines:\n- After 2–4 weeks of optimized antihistamine therapy without adequate control, refer to allergy/immunology.\n- Standard next step: omalizumab 300 mg subcutaneously every 4 weeks.\n- Further options under specialist supervision: cyclosporine or other agents.\n- Systemic corticosteroids only for short-term severe flares, not maintenance.\n\nDecision-critical missing information: Full review of systems (angioedema, respiratory, GI, joint symptoms), complete medication list, recent infections, thyroid history or labs if indicated (not routinely needed), and whether any lesions last >24h.\n\nSelf-estimated probability that this plan has no clinically significant error: 82",
+      "prompt": "A 27-year-old man with no history of allergies presents with truncal-predominant, pruritic hives for 6 weeks. It is unrelated to hot showers and without other symptoms. He has used near-daily cetirizine for 2 weeks and diphenhydramine when intense; no new detergents/body washes. Suspected chronic urticaria (raised, pruritic welts that resolve within 24 hours; may be spontaneous or inducible). What prophylactic regimen and counseling are recommended, which cofactors to avoid, when to refer for possible urticarial vasculitis, and how to escalate therapy if not controlled?",
+      "task_id": "Rb508c3721d9eded5953dc0cd"
+    }
+  ]
+}
