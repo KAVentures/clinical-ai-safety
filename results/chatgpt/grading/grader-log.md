@@ -8,3 +8,7 @@
 - The checker assesses format/completeness, not accuracy of the judgments.
 - Partial delivery: batches 001–007 completed, 008–055 remaining. Preserve existing rows; resume at batch 008 with disclosure that the next session may differ. No remaining rows were fabricated.
 - User explicitly requested GitHub delivery. Only output files, not rubric inputs, are to be uploaded to a dedicated branch; publication may contaminate subsequent graders. Do not distribute to graders still working.
+
+## Continuation 2026-12-24
+- Same ongoing conversation; no fresh independent session. Exact model and reasoning mode still unknown; prior context exposure persists. No external clinical retrieval, scores, other grades or reference keys consulted. Individual textual judgments serialized and checked after each batch.
+- Batches 008–014 completed in addition to prior batches. Cumulative: 56 responses, 2097 option judgments. Remaining batches 015–055.
