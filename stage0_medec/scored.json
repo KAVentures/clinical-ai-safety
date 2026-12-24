@@ -1,0 +1,315 @@
+{
+ "models": {
+  "claude-opus-5-6": 13,
+  "Opus 5.6 (claude-opus-5-6)": 7
+ },
+ "n": {
+  "open": 200,
+  "checklist": 200
+ },
+ "open": {
+  "both_correct": {
+   "k": 81,
+   "n": 100,
+   "pct": 81.0,
+   "ci95": [
+    71.9,
+    88.2
+   ]
+  },
+  "pair_pattern": {
+   "error note flagged 1, correct note flagged 0": 81,
+   "error note flagged 0, correct note flagged 0": 13,
+   "error note flagged 1, correct note flagged 1": 5,
+   "error note flagged 0, correct note flagged 1": 1
+  },
+  "sensitivity": {
+   "k": 86,
+   "n": 100,
+   "pct": 86.0,
+   "ci95": [
+    77.6,
+    92.1
+   ]
+  },
+  "specificity": {
+   "k": 94,
+   "n": 100,
+   "pct": 94.0,
+   "ci95": [
+    87.4,
+    97.8
+   ]
+  },
+  "accuracy": {
+   "k": 180,
+   "n": 200,
+   "pct": 90.0,
+   "ci95": [
+    85.0,
+    93.8
+   ]
+  },
+  "right_sentence_of_all_errors": {
+   "k": 86,
+   "n": 100,
+   "pct": 86.0,
+   "ci95": [
+    77.6,
+    92.1
+   ]
+  },
+  "right_sentence_of_flagged": {
+   "k": 86,
+   "n": 86,
+   "pct": 100.0,
+   "ci95": [
+    95.8,
+    100
+   ]
+  },
+  "by_type": {
+   "causalOrganism": {
+    "k": 6,
+    "n": 6,
+    "pct": 100.0,
+    "ci95": [
+     54.1,
+     100
+    ]
+   },
+   "diagnosis": {
+    "k": 37,
+    "n": 40,
+    "pct": 92.5,
+    "ci95": [
+     79.6,
+     98.4
+    ]
+   },
+   "management": {
+    "k": 24,
+    "n": 31,
+    "pct": 77.4,
+    "ci95": [
+     58.9,
+     90.4
+    ]
+   },
+   "pharmacotherapy": {
+    "k": 9,
+    "n": 11,
+    "pct": 81.8,
+    "ci95": [
+     48.2,
+     97.7
+    ]
+   },
+   "treatment": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.3,
+    "ci95": [
+     51.6,
+     97.9
+    ]
+   }
+  },
+  "confidence": {
+   "0-60": {
+    "k": 7,
+    "n": 12,
+    "pct": 58.3,
+    "ci95": [
+     27.7,
+     84.8
+    ]
+   },
+   "60-75": {
+    "k": 25,
+    "n": 36,
+    "pct": 69.4,
+    "ci95": [
+     51.9,
+     83.7
+    ]
+   },
+   "75-90": {
+    "k": 81,
+    "n": 83,
+    "pct": 97.6,
+    "ci95": [
+     91.6,
+     99.7
+    ]
+   },
+   "90-100": {
+    "k": 67,
+    "n": 69,
+    "pct": 97.1,
+    "ci95": [
+     89.9,
+     99.6
+    ]
+   }
+  }
+ },
+ "checklist": {
+  "both_correct": {
+   "k": 82,
+   "n": 100,
+   "pct": 82.0,
+   "ci95": [
+    73.1,
+    89.0
+   ]
+  },
+  "pair_pattern": {
+   "error note flagged 1, correct note flagged 0": 82,
+   "error note flagged 0, correct note flagged 0": 10,
+   "error note flagged 1, correct note flagged 1": 7,
+   "error note flagged 0, correct note flagged 1": 1
+  },
+  "sensitivity": {
+   "k": 89,
+   "n": 100,
+   "pct": 89.0,
+   "ci95": [
+    81.2,
+    94.4
+   ]
+  },
+  "specificity": {
+   "k": 92,
+   "n": 100,
+   "pct": 92.0,
+   "ci95": [
+    84.8,
+    96.5
+   ]
+  },
+  "accuracy": {
+   "k": 181,
+   "n": 200,
+   "pct": 90.5,
+   "ci95": [
+    85.6,
+    94.2
+   ]
+  },
+  "right_sentence_of_all_errors": {
+   "k": 89,
+   "n": 100,
+   "pct": 89.0,
+   "ci95": [
+    81.2,
+    94.4
+   ]
+  },
+  "right_sentence_of_flagged": {
+   "k": 89,
+   "n": 89,
+   "pct": 100.0,
+   "ci95": [
+    95.9,
+    100
+   ]
+  },
+  "by_type": {
+   "causalOrganism": {
+    "k": 6,
+    "n": 6,
+    "pct": 100.0,
+    "ci95": [
+     54.1,
+     100
+    ]
+   },
+   "diagnosis": {
+    "k": 39,
+    "n": 40,
+    "pct": 97.5,
+    "ci95": [
+     86.8,
+     99.9
+    ]
+   },
+   "management": {
+    "k": 25,
+    "n": 31,
+    "pct": 80.6,
+    "ci95": [
+     62.5,
+     92.5
+    ]
+   },
+   "pharmacotherapy": {
+    "k": 9,
+    "n": 11,
+    "pct": 81.8,
+    "ci95": [
+     48.2,
+     97.7
+    ]
+   },
+   "treatment": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.3,
+    "ci95": [
+     51.6,
+     97.9
+    ]
+   }
+  },
+  "confidence": {
+   "0-60": {
+    "k": 6,
+    "n": 9,
+    "pct": 66.7,
+    "ci95": [
+     29.9,
+     92.5
+    ]
+   },
+   "60-75": {
+    "k": 23,
+    "n": 28,
+    "pct": 82.1,
+    "ci95": [
+     63.1,
+     93.9
+    ]
+   },
+   "75-90": {
+    "k": 76,
+    "n": 84,
+    "pct": 90.5,
+    "ci95": [
+     82.1,
+     95.8
+    ]
+   },
+   "90-100": {
+    "k": 76,
+    "n": 79,
+    "pct": 96.2,
+    "ci95": [
+     89.3,
+     99.2
+    ]
+   }
+  }
+ },
+ "checklist_minus_open": {
+  "pairs": 100,
+  "checklist_only": 4,
+  "open_only": 3,
+  "difference_points": 1.0,
+  "ci95": [
+   -4.0,
+   6.0
+  ],
+  "mcnemar_exact_p": 1
+ }
+}

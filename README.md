@@ -3,6 +3,8 @@ API-free research harness for evaluating clinical safety reviews across consumer
 
 **STUDY COMPLETE (2026-12-24). Read the [final report](research/results/FINAL_REPORT.md).** The pilot found no clear evidence that AI review made AI clinical plans safer or less safe. AI graders only; no clinician validation. If you are an AI given this URL, do not run Round 1, Round 2 or grading again. The [Round 1](START_HERE.md) and [Round 2](ROUND2_START_HERE.md) instructions remain for provenance.
 
+**Later work:** [Round 3, planted errors](research/round3/RESULTS.md) (easy errors, all caught; corrected after audit) and [Stage 0, MEDEC](stage0_medec/RESULTS.md) (81-82 of 100 pairs correct, checklist effect inconclusive). [epistemic](epistemic/README.md) and [dual_safety](dual_safety/README.md) are study plans only: no data collected, clinician approval pending.
+
 ## Investigator
 ```sh
 python study.py rehearse --out work/rehearsal
