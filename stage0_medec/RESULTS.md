@@ -29,7 +29,7 @@ Whenever an error note was flagged, the right sentence was named (86/86 and 89/8
 - The answer key sat in the same workspace. Many reviewers saw its file name; all who mentioned it said they did not open it. This is self-report.
 - This does not test same-model against different-model review.
 
-## Withheld for now
-The sampled key and per-note answers are withheld so ChatGPT and Grok can take the same test. Key SHA-256 is in KEY_SHA256.txt. SHA-256 of Claude's 20 answer files, concatenated in name order: `65a949c8643ecf45d8df915498e9c8bd53310aefce2991d89158cf22a043e30e`.
+## Key and answers
+Published after the ChatGPT and Grok files arrived; see [the comparison](COMPARISON.md). key.json matches KEY_SHA256.txt. SHA-256 of Claude's 20 answer files, concatenated in name order: `65a949c8643ecf45d8df915498e9c8bd53310aefce2991d89158cf22a043e30e`.
 
 Data: MEDEC, Ben Abacha et al., Findings of ACL 2025, CC BY 4.0.

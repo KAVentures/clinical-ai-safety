@@ -1,0 +1,1802 @@
+{
+ "N018": {
+  "text_id": "ms-test-206",
+  "pair": 0,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 13,
+  "gold_error": "The patient is diagnosed with secondary Sjogren's syndrome after laboratory results are shown below:\n",
+  "gold_fix": "The patient is diagnosed with primary Sjogren's syndrome after laboratory results are shown below:\n"
+ },
+ "N054": {
+  "text_id": "ms-test-207",
+  "pair": 0,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N191": {
+  "text_id": "ms-test-474",
+  "pair": 1,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 3,
+  "gold_error": "Flumazenil would have been appropriate to administer.",
+  "gold_fix": "Naloxone would have been appropriate to administer."
+ },
+ "N004": {
+  "text_id": "ms-test-475",
+  "pair": 1,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N034": {
+  "text_id": "ms-test-574",
+  "pair": 2,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 12,
+  "gold_error": "Ciprofloxacin and trimethoprim-sulfamethoxazole are administered after a urinalysis demonstrates leukocytes.",
+  "gold_fix": "Ceftriaxone and doxycycline are administered after a urinalysis demonstrates leukocytes."
+ },
+ "N026": {
+  "text_id": "ms-test-575",
+  "pair": 2,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N050": {
+  "text_id": "ms-test-6",
+  "pair": 3,
+  "flag": 1,
+  "type": "causalOrganism",
+  "sid": 9,
+  "gold_error": "Respiratory syncytial virus is the causal pathogen of the patient's condition.",
+  "gold_fix": "Parainfluenza is the causal pathogen of the patient's condition."
+ },
+ "N052": {
+  "text_id": "ms-test-7",
+  "pair": 3,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N115": {
+  "text_id": "ms-test-360",
+  "pair": 4,
+  "flag": 1,
+  "type": "management",
+  "sid": 14,
+  "gold_error": "Fluphenazine dose will be reduced.",
+  "gold_fix": "Fluphenazine will be stopped."
+ },
+ "N178": {
+  "text_id": "ms-test-361",
+  "pair": 4,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N070": {
+  "text_id": "ms-test-127",
+  "pair": 5,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 5,
+  "gold_error": "Patient is diagnosed with a first branchial cleft cyst.",
+  "gold_fix": "Patient is diagnosed with a second branchial cleft cyst."
+ },
+ "N126": {
+  "text_id": "ms-test-128",
+  "pair": 5,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N133": {
+  "text_id": "ms-test-399",
+  "pair": 6,
+  "flag": 1,
+  "type": "management",
+  "sid": 3,
+  "gold_error": "As the patient's mother is a minor, the mother's parents were consulted when the mother wanted to go to another hospital for a second opinion.",
+  "gold_fix": "The patient's mother was allowed to take the child for a second opinion when the mother wanted to go to another hospital for a second opinion."
+ },
+ "N058": {
+  "text_id": "ms-test-400",
+  "pair": 6,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N023": {
+  "text_id": "ms-test-61",
+  "pair": 7,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 6,
+  "gold_error": "Adenocarcinoma of the lung is suspected.",
+  "gold_fix": "Small cell carcinoma of the lung is suspected."
+ },
+ "N076": {
+  "text_id": "ms-test-62",
+  "pair": 7,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N039": {
+  "text_id": "ms-test-257",
+  "pair": 8,
+  "flag": 1,
+  "type": "management",
+  "sid": 11,
+  "gold_error": "Allopurinol is administered after an arthrocentesis is performed and shows negatively birefringent crystals on polarized light.",
+  "gold_fix": "Indomethacin is administered after an arthrocentesis is performed and shows negatively birefringent crystals on polarized light."
+ },
+ "N182": {
+  "text_id": "ms-test-258",
+  "pair": 8,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N197": {
+  "text_id": "ms-test-10",
+  "pair": 9,
+  "flag": 1,
+  "type": "causalOrganism",
+  "sid": 9,
+  "gold_error": "V and X. Streptococcus pneumoniae infection is suspected.",
+  "gold_fix": "V and X. Haemophilus influenzae infection is suspected."
+ },
+ "N090": {
+  "text_id": "ms-test-11",
+  "pair": 9,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N071": {
+  "text_id": "ms-test-0",
+  "pair": 10,
+  "flag": 1,
+  "type": "causalOrganism",
+  "sid": 10,
+  "gold_error": "Patient's symptoms are suspected to be due to hepatitis A.",
+  "gold_fix": "Patient's symptoms are suspected to be due to Schistosoma mansoni."
+ },
+ "N061": {
+  "text_id": "ms-test-1",
+  "pair": 10,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N148": {
+  "text_id": "ms-test-293",
+  "pair": 11,
+  "flag": 1,
+  "type": "management",
+  "sid": 10,
+  "gold_error": "Antibiotics are given after inspection of the patient's left knee reveals an erythamatous knee that is tender and warm to the touch.",
+  "gold_fix": "Arthrocentesis is performed after inspection of the patient's left knee reveals an erythamatous knee that is tender and warm to the touch."
+ },
+ "N083": {
+  "text_id": "ms-test-294",
+  "pair": 11,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N001": {
+  "text_id": "ms-test-177",
+  "pair": 12,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 5,
+  "gold_error": "In addition to the skin lesion, patient is diagnosed with basal cell carcinoma after his physical examination is notable for stocking glove neuropathy of the hands and feet.",
+  "gold_fix": "In addition to the skin lesion, patient is diagnosed with squamous cell carcinoma after his physical examination is notable for stocking glove neuropathy of the hands and feet."
+ },
+ "N125": {
+  "text_id": "ms-test-178",
+  "pair": 12,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N027": {
+  "text_id": "ms-test-318",
+  "pair": 13,
+  "flag": 1,
+  "type": "management",
+  "sid": 9,
+  "gold_error": "Midazolam is prescribed after on physical examination, he appears diaphoretic, anxious, and has scleral icterus.",
+  "gold_fix": "Lorazepam is prescribed after on physical examination, he appears diaphoretic, anxious, and has scleral icterus."
+ },
+ "N143": {
+  "text_id": "ms-test-319",
+  "pair": 13,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N019": {
+  "text_id": "ms-test-390",
+  "pair": 14,
+  "flag": 1,
+  "type": "management",
+  "sid": 7,
+  "gold_error": "Patient will repeat ECG if symptoms recur, plan for observation in the meantime as a 12-lead ECG is obtained and the results are shown in the picture.",
+  "gold_fix": "Patient's medication profile is checked as a 12-lead ECG is obtained and the results are shown in the picture."
+ },
+ "N198": {
+  "text_id": "ms-test-391",
+  "pair": 14,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N136": {
+  "text_id": "ms-test-39",
+  "pair": 15,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 8,
+  "gold_error": "Patient is diagnosed with illness anxiety disorder.",
+  "gold_fix": "Patient is diagnosed with somatic symptom disorder."
+ },
+ "N024": {
+  "text_id": "ms-test-40",
+  "pair": 15,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N074": {
+  "text_id": "ms-test-584",
+  "pair": 16,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 7,
+  "gold_error": "Clopidogrel is prescribed.",
+  "gold_fix": "Lifestyle modifications are recommended."
+ },
+ "N180": {
+  "text_id": "ms-test-585",
+  "pair": 16,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N099": {
+  "text_id": "ms-test-291",
+  "pair": 17,
+  "flag": 1,
+  "type": "management",
+  "sid": 5,
+  "gold_error": "Psychiatry consulted to determine patient capacity.",
+  "gold_fix": "Treatment started regardless due to patient's lack of decision making capacity."
+ },
+ "N073": {
+  "text_id": "ms-test-292",
+  "pair": 17,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N141": {
+  "text_id": "ms-test-75",
+  "pair": 18,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 6,
+  "gold_error": "The patient is diagnosed with Stevens-Johnson Syndrome.",
+  "gold_fix": "The patient is diagnosed with toxic epidermal necrolysis."
+ },
+ "N117": {
+  "text_id": "ms-test-76",
+  "pair": 18,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N029": {
+  "text_id": "ms-test-224",
+  "pair": 19,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 19,
+  "gold_error": "Patient is diagnosed with central diabetes insipidus.",
+  "gold_fix": "Patient is diagnosed with nephrogenic diabetes insipidus."
+ },
+ "N149": {
+  "text_id": "ms-test-225",
+  "pair": 19,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N065": {
+  "text_id": "ms-test-519",
+  "pair": 20,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 12,
+  "gold_error": "Physostigmine is administered.",
+  "gold_fix": "Pralidoxime is administered."
+ },
+ "N088": {
+  "text_id": "ms-test-520",
+  "pair": 20,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N069": {
+  "text_id": "ms-test-406",
+  "pair": 21,
+  "flag": 1,
+  "type": "management",
+  "sid": 13,
+  "gold_error": "Low-dose chest CT is recommended.",
+  "gold_fix": "Zoster vaccine is recommended."
+ },
+ "N150": {
+  "text_id": "ms-test-407",
+  "pair": 21,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N059": {
+  "text_id": "ms-test-216",
+  "pair": 22,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 33,
+  "gold_error": "Patient is diagnosed with a transfusion related acute lung injury.",
+  "gold_fix": "Patient is diagnosed with a febrile nonhemolytic reaction."
+ },
+ "N130": {
+  "text_id": "ms-test-217",
+  "pair": 22,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N106": {
+  "text_id": "ms-test-220",
+  "pair": 23,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 9,
+  "gold_error": "Hemophilia is suspected.",
+  "gold_fix": "An abusive bruise is suspected."
+ },
+ "N196": {
+  "text_id": "ms-test-221",
+  "pair": 23,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N190": {
+  "text_id": "ms-test-542",
+  "pair": 24,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 5,
+  "gold_error": "Doxycycline is prescribed after physical exam.",
+  "gold_fix": "Itraconazole is prescribed after physical exam."
+ },
+ "N077": {
+  "text_id": "ms-test-543",
+  "pair": 24,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N100": {
+  "text_id": "ms-test-133",
+  "pair": 25,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 17,
+  "gold_error": "Patient is diagnosed with a pulmonary hamartoma after an X-ray of the chest reveals a soft tissue mass at the apex of the left lung with possible involvement of the first rib.",
+  "gold_fix": "Patient is diagnosed with a pancoast tumor after an X-ray of the chest reveals a soft tissue mass at the apex of the left lung with possible involvement of the first rib."
+ },
+ "N042": {
+  "text_id": "ms-test-134",
+  "pair": 25,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N146": {
+  "text_id": "ms-test-226",
+  "pair": 26,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 8,
+  "gold_error": "Patient is diagnosed with tetralogy of Fallot after chest X-ray is shown in the exhibit.",
+  "gold_fix": "Patient is diagnosed with transposition of great vessels after chest X-ray is shown in the exhibit."
+ },
+ "N057": {
+  "text_id": "ms-test-227",
+  "pair": 26,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N137": {
+  "text_id": "ms-test-401",
+  "pair": 27,
+  "flag": 1,
+  "type": "management",
+  "sid": 4,
+  "gold_error": "Nonsteroidal anti-inflammatory drugs are given.",
+  "gold_fix": "The patient's hand is splinted."
+ },
+ "N165": {
+  "text_id": "ms-test-402",
+  "pair": 27,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N140": {
+  "text_id": "ms-test-141",
+  "pair": 28,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 4,
+  "gold_error": "Patient is diagnosed with aortic stenosis after physical examination reveals a prominent A wave on the jugular venous pulse and a double apical impulse.",
+  "gold_fix": "Patient is diagnosed with hypertrophic cardiomyopathy after physical examination reveals a prominent A wave on the jugular venous pulse and a double apical impulse."
+ },
+ "N084": {
+  "text_id": "ms-test-142",
+  "pair": 28,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N110": {
+  "text_id": "ms-test-332",
+  "pair": 29,
+  "flag": 1,
+  "type": "management",
+  "sid": 35,
+  "gold_error": "Hydrochlorothiazide is prescribed.",
+  "gold_fix": "Weight loss, more exercise, and a salt-restricted diet are recommended."
+ },
+ "N014": {
+  "text_id": "ms-test-333",
+  "pair": 29,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N033": {
+  "text_id": "ms-test-250",
+  "pair": 30,
+  "flag": 1,
+  "type": "management",
+  "sid": 7,
+  "gold_error": "Patient will proceed with elective surgical management as the bulge increases in size when the child cries and can be easily reduced inside the umbilical ring without apparent pain.",
+  "gold_fix": "Patient will proceed with expectant management as the bulge increases in size when the child cries and can be easily reduced inside the umbilical ring without apparent pain."
+ },
+ "N032": {
+  "text_id": "ms-test-251",
+  "pair": 30,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N022": {
+  "text_id": "ms-test-422",
+  "pair": 31,
+  "flag": 1,
+  "type": "management",
+  "sid": 9,
+  "gold_error": "Upon physical examination, there is a skin lesion on the patent's right cheek, as shown in Figure A. Topical 5-fluorouracil is prescribed.",
+  "gold_fix": "Upon physical examination, there is a skin lesion on the patent's right cheek, as shown in Figure A. Biopsy is recommended."
+ },
+ "N122": {
+  "text_id": "ms-test-423",
+  "pair": 31,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N170": {
+  "text_id": "ms-test-384",
+  "pair": 32,
+  "flag": 1,
+  "type": "management",
+  "sid": 15,
+  "gold_error": "Venlafaxine is prescribed.",
+  "gold_fix": "Gabapentin is prescribed."
+ },
+ "N177": {
+  "text_id": "ms-test-385",
+  "pair": 32,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N045": {
+  "text_id": "ms-test-25",
+  "pair": 33,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 16,
+  "gold_error": "The patient is diagnosed with classical Hodgkin's lymphoma.",
+  "gold_fix": "The patient is diagnosed with chronic myeloid leukemia."
+ },
+ "N183": {
+  "text_id": "ms-test-26",
+  "pair": 33,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N056": {
+  "text_id": "ms-test-281",
+  "pair": 34,
+  "flag": 1,
+  "type": "management",
+  "sid": 8,
+  "gold_error": "Aspirin 81 mg is administered and patient is transported to a percutaneous coronary intervention center after an ECG shows the findings in the given image.",
+  "gold_fix": "Aspirin 325 mg is administered and patient is transported to a percutaneous coronary intervention center after an ECG shows the findings in the given image."
+ },
+ "N046": {
+  "text_id": "ms-test-282",
+  "pair": 34,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N068": {
+  "text_id": "ms-test-135",
+  "pair": 35,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 9,
+  "gold_error": "Differential diagnosis includes membranoproliferative glomerulonephritis.",
+  "gold_fix": "Differential diagnosis includes poststreptococcal glomerulonephritis."
+ },
+ "N111": {
+  "text_id": "ms-test-136",
+  "pair": 35,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N086": {
+  "text_id": "ms-test-195",
+  "pair": 36,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 9,
+  "gold_error": "Differential diagnosis includes drug rash with eosinophilia and systemic symptoms.",
+  "gold_fix": "Differential diagnosis includes Stevens-Johnson syndrome."
+ },
+ "N092": {
+  "text_id": "ms-test-196",
+  "pair": 36,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N049": {
+  "text_id": "ms-test-153",
+  "pair": 37,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 41,
+  "gold_error": "Patient is diagnosed with penicillin-induced hypersensitivity reaction after immunofluorescence shows granular IgA immune complex deposits in the mesangium.",
+  "gold_fix": "Immunofluorescence shows granular IgA immune complex deposits in the mesangium."
+ },
+ "N200": {
+  "text_id": "ms-test-154",
+  "pair": 37,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N081": {
+  "text_id": "ms-test-49",
+  "pair": 38,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 4,
+  "gold_error": "Patient is diagnosed with anermia of chronic disease.",
+  "gold_fix": "Patient is diagnosed with aplastic crisis."
+ },
+ "N139": {
+  "text_id": "ms-test-50",
+  "pair": 38,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N031": {
+  "text_id": "ms-test-191",
+  "pair": 39,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 13,
+  "gold_error": "Patient is diagnosed with bulimia nervosa.",
+  "gold_fix": "Patient is diagnosed with anorexia nervosa."
+ },
+ "N002": {
+  "text_id": "ms-test-192",
+  "pair": 39,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N199": {
+  "text_id": "ms-test-143",
+  "pair": 40,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 11,
+  "gold_error": "Patient is diagnosed with panic disorder.",
+  "gold_fix": "Patient is diagnosed with panic disorder and agoraphobia."
+ },
+ "N095": {
+  "text_id": "ms-test-144",
+  "pair": 40,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N168": {
+  "text_id": "ms-test-300",
+  "pair": 41,
+  "flag": 1,
+  "type": "management",
+  "sid": 11,
+  "gold_error": "A ventriculoperitoneal shunt is placed.",
+  "gold_fix": "Large-volume lumbar tap is performed."
+ },
+ "N151": {
+  "text_id": "ms-test-301",
+  "pair": 41,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N055": {
+  "text_id": "ms-test-115",
+  "pair": 42,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 24,
+  "gold_error": "Patient is diagnosed with a pyogenic liver abscess.",
+  "gold_fix": "Patient is diagnosed with an amoebic liver abscess."
+ },
+ "N051": {
+  "text_id": "ms-test-116",
+  "pair": 42,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N008": {
+  "text_id": "ms-test-432",
+  "pair": 43,
+  "flag": 1,
+  "type": "management",
+  "sid": 8,
+  "gold_error": "Arterial blood gas is ordered after his peak expiratory flow rate during spirometry averages about 85% of the normal value, after conducting the test 3 times.",
+  "gold_fix": "Methacholine bronchoprovocation test is performed after his peak expiratory flow rate during spirometry averages about 85% of the normal value, after conducting the test 3 times."
+ },
+ "N142": {
+  "text_id": "ms-test-433",
+  "pair": 43,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N179": {
+  "text_id": "ms-test-499",
+  "pair": 44,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 7,
+  "gold_error": "His physician advises the patient to begin the DASH diet as an intervention to manage his blood pressure.",
+  "gold_fix": "His physician advises the patient to lose weight as an intervention to manage his blood pressure."
+ },
+ "N085": {
+  "text_id": "ms-test-500",
+  "pair": 44,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N128": {
+  "text_id": "ms-test-460",
+  "pair": 45,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 6,
+  "gold_error": "Azathioprine dose will be decreased after slit-lamp examination by an ophthalmologist shows evidence of inflammation in the anterior chamber.",
+  "gold_fix": "Prednisone dose will be increased after slit-lamp examination by an ophthalmologist shows evidence of inflammation in the anterior chamber."
+ },
+ "N003": {
+  "text_id": "ms-test-461",
+  "pair": 45,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N096": {
+  "text_id": "ms-test-490",
+  "pair": 46,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 10,
+  "gold_error": "Methotrexate is given.",
+  "gold_fix": "Prednisone is given."
+ },
+ "N041": {
+  "text_id": "ms-test-491",
+  "pair": 46,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N089": {
+  "text_id": "ms-test-185",
+  "pair": 47,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 4,
+  "gold_error": "Patient is diagnosed with oppositional defiant disorder when detailed history reveals that apart from such behavior, he is usually not angry or irritable.",
+  "gold_fix": "Patient is diagnosed with conduct disorder when detailed history reveals that apart from such behavior, he is usually not angry or irritable."
+ },
+ "N067": {
+  "text_id": "ms-test-186",
+  "pair": 47,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N166": {
+  "text_id": "ms-test-348",
+  "pair": 48,
+  "flag": 1,
+  "type": "management",
+  "sid": 5,
+  "gold_error": "The resident opts to notify the patient of the mistake and include the mistake in the operative report.",
+  "gold_fix": "The resident tells the attending that he cannot fail to disclose this mistake."
+ },
+ "N147": {
+  "text_id": "ms-test-349",
+  "pair": 48,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N048": {
+  "text_id": "ms-test-404",
+  "pair": 49,
+  "flag": 1,
+  "type": "management",
+  "sid": 21,
+  "gold_error": "Urgent blood transfusion is administered after the patient's vitals are repeated.",
+  "gold_fix": "CT scan is ordered after the patient's vitals are repeated."
+ },
+ "N127": {
+  "text_id": "ms-test-405",
+  "pair": 49,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N131": {
+  "text_id": "ms-test-53",
+  "pair": 50,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 15,
+  "gold_error": "Patient is diagnosed with gastric adenocarcinoma, intestinal type.",
+  "gold_fix": "Patient is diagnosed with MEN1."
+ },
+ "N181": {
+  "text_id": "ms-test-54",
+  "pair": 50,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N007": {
+  "text_id": "ms-test-418",
+  "pair": 51,
+  "flag": 1,
+  "type": "management",
+  "sid": 11,
+  "gold_error": "Whole blood transfusion is given.",
+  "gold_fix": "Packed red blood cells transfusion is given."
+ },
+ "N169": {
+  "text_id": "ms-test-419",
+  "pair": 51,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N107": {
+  "text_id": "ms-test-376",
+  "pair": 52,
+  "flag": 1,
+  "type": "management",
+  "sid": 8,
+  "gold_error": "A gastrointestinal endoscopy is perfromed after laboratory findings are significant for the following:\n  3 month ago",
+  "gold_fix": "Helicobacter pylori fecal antigen test is ordered after laboratory findings are significant for the following:\n  3 month ago"
+ },
+ "N129": {
+  "text_id": "ms-test-377",
+  "pair": 52,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N138": {
+  "text_id": "ms-test-555",
+  "pair": 53,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 9,
+  "gold_error": "In addition to oral rehydration, doxycycline is prescribed after stool examination reveals no ova.",
+  "gold_fix": "In addition to oral rehydration, ciprofloxacin is prescribed after stool examination reveals no ova."
+ },
+ "N145": {
+  "text_id": "ms-test-556",
+  "pair": 53,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N119": {
+  "text_id": "ms-test-252",
+  "pair": 54,
+  "flag": 1,
+  "type": "management",
+  "sid": 11,
+  "gold_error": "Silver nitrate cauterization of the bleeding vessel is performed.",
+  "gold_fix": "Nasal oxymetazoline is administered."
+ },
+ "N172": {
+  "text_id": "ms-test-253",
+  "pair": 54,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N155": {
+  "text_id": "ms-test-326",
+  "pair": 55,
+  "flag": 1,
+  "type": "management",
+  "sid": 7,
+  "gold_error": "The patient is prescribed oral antihistamine and decongestant for 7 days after the otoscopic examination of the left ear shows the presence of an air-fluid interface behind the translucent tympanic membrane and decreased the mobility of the tympanic membrane.",
+  "gold_fix": "The patient's parents are instructed to continue to monitor and follow-up regularly after the otoscopic examination of the left ear shows the presence of an air-fluid interface behind the translucent tympanic membrane and decreased the mobility of the tympanic membrane."
+ },
+ "N103": {
+  "text_id": "ms-test-327",
+  "pair": 55,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N025": {
+  "text_id": "ms-test-367",
+  "pair": 56,
+  "flag": 1,
+  "type": "management",
+  "sid": 18,
+  "gold_error": "The patient is prepped for an emergency laparoscopy after aggressive intravenous fluid resuscitation is administered but fails to improve upon the patient's hemodynamics.",
+  "gold_fix": "The patient is prepped for an emergency laparotomy after aggressive intravenous fluid resuscitation is administered but fails to improve upon the patient's hemodynamics."
+ },
+ "N108": {
+  "text_id": "ms-test-368",
+  "pair": 56,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N037": {
+  "text_id": "ms-test-560",
+  "pair": 57,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 11,
+  "gold_error": "Pericardiocentesis is performed.",
+  "gold_fix": "Patient is kept for observation and anti-inflammatory medicines are administered."
+ },
+ "N028": {
+  "text_id": "ms-test-561",
+  "pair": 57,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N044": {
+  "text_id": "ms-test-4",
+  "pair": 58,
+  "flag": 1,
+  "type": "causalOrganism",
+  "sid": 3,
+  "gold_error": "The causative agent is an irregular, non-septate yeast with wide angles.",
+  "gold_fix": "The causative agent is a commensal yeast that is catalase-positive."
+ },
+ "N021": {
+  "text_id": "ms-test-5",
+  "pair": 58,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N154": {
+  "text_id": "ms-test-137",
+  "pair": 59,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 15,
+  "gold_error": "The patient is diagnosed with complex regional pain syndrome after labs return.",
+  "gold_fix": "The patient is diagnosed with Dejerine-Roussy syndrome after labs return."
+ },
+ "N163": {
+  "text_id": "ms-test-138",
+  "pair": 59,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N134": {
+  "text_id": "ms-test-187",
+  "pair": 60,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 8,
+  "gold_error": "His skin exam is notable for the finding in Figure A. Patient is diagnosed with squamous cell carcinoma.",
+  "gold_fix": "His skin exam is notable for the finding in Figure A. Patient is diagnosed with actinic keratosis."
+ },
+ "N152": {
+  "text_id": "ms-test-188",
+  "pair": 60,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N193": {
+  "text_id": "ms-test-434",
+  "pair": 61,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 3,
+  "gold_error": "Fludrocortisone is prescribed.",
+  "gold_fix": "Spironolactone is prescribed."
+ },
+ "N184": {
+  "text_id": "ms-test-435",
+  "pair": 61,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N113": {
+  "text_id": "ms-test-63",
+  "pair": 62,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 7,
+  "gold_error": "Patient is diagnosed with aortic stenosis after the chest X-ray reveals the notching of the ribs.",
+  "gold_fix": "Patient is diagnosed with coarctation of the aorta after the chest X-ray reveals the notching of the ribs."
+ },
+ "N078": {
+  "text_id": "ms-test-64",
+  "pair": 62,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N016": {
+  "text_id": "ms-test-204",
+  "pair": 63,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 6,
+  "gold_error": "Patient is diagnosed with acute stress disorder.",
+  "gold_fix": "Patient is diagnosed with post-traumatic stress disorder."
+ },
+ "N109": {
+  "text_id": "ms-test-205",
+  "pair": 63,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N159": {
+  "text_id": "ms-test-330",
+  "pair": 64,
+  "flag": 1,
+  "type": "management",
+  "sid": 5,
+  "gold_error": "Radiation therapy is performed as the pathology report indicates an incomplete excision.",
+  "gold_fix": "Mohs surgery is performed as the pathology report indicates an incomplete excision."
+ },
+ "N158": {
+  "text_id": "ms-test-331",
+  "pair": 64,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N098": {
+  "text_id": "ms-test-452",
+  "pair": 65,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 6,
+  "gold_error": "She is subsequently given a medication called furosemide that will reduce her volume status by competitively binding to aldosterone receptors.",
+  "gold_fix": "She is subsequently given a medication called amiloride that will reduce her volume status by competitively binding to aldosterone receptors."
+ },
+ "N118": {
+  "text_id": "ms-test-453",
+  "pair": 65,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N173": {
+  "text_id": "ms-test-200",
+  "pair": 66,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 4,
+  "gold_error": "The patient has psychotic agitation.",
+  "gold_fix": "The patient has akathisia."
+ },
+ "N047": {
+  "text_id": "ms-test-201",
+  "pair": 66,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N105": {
+  "text_id": "ms-test-298",
+  "pair": 67,
+  "flag": 1,
+  "type": "management",
+  "sid": 6,
+  "gold_error": "Penicillin is prescribed after laboratory values are notable for the findings below.\n\n",
+  "gold_fix": "Azithromycin is prescribed after laboratory values are notable for the findings below.\n\n"
+ },
+ "N160": {
+  "text_id": "ms-test-299",
+  "pair": 67,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N192": {
+  "text_id": "ms-test-270",
+  "pair": 68,
+  "flag": 1,
+  "type": "management",
+  "sid": 8,
+  "gold_error": "Trimethoprim-sulfamethoxazole (TMP-SMX) is given.",
+  "gold_fix": "Ampicillin is given."
+ },
+ "N064": {
+  "text_id": "ms-test-271",
+  "pair": 68,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N171": {
+  "text_id": "ms-test-17",
+  "pair": 69,
+  "flag": 1,
+  "type": "causalOrganism",
+  "sid": 4,
+  "gold_error": "Mycobacterium avian complex is suspected.",
+  "gold_fix": "M. tuberculosis is suspected."
+ },
+ "N030": {
+  "text_id": "ms-test-18",
+  "pair": 69,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N194": {
+  "text_id": "ms-test-8",
+  "pair": 70,
+  "flag": 1,
+  "type": "causalOrganism",
+  "sid": 4,
+  "gold_error": "Norovirus is suspected.",
+  "gold_fix": "Rotavirus is suspected."
+ },
+ "N010": {
+  "text_id": "ms-test-9",
+  "pair": 70,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N157": {
+  "text_id": "ms-test-476",
+  "pair": 71,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 6,
+  "gold_error": "Fluoxetine is prescribed.",
+  "gold_fix": "Bupropion is prescribed."
+ },
+ "N043": {
+  "text_id": "ms-test-477",
+  "pair": 71,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N167": {
+  "text_id": "ms-test-51",
+  "pair": 72,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 6,
+  "gold_error": "Patient is diagnosed with spina bifida oculta after sensory examination reveals impaired pain and temperature sensation in a cape-like distribution across both shoulders, arms, and neck.",
+  "gold_fix": "Patient is diagnosed with Arnold-Chiari malformation after sensory examination reveals impaired pain and temperature sensation in a cape-like distribution across both shoulders, arms, and neck."
+ },
+ "N187": {
+  "text_id": "ms-test-52",
+  "pair": 72,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N013": {
+  "text_id": "ms-test-392",
+  "pair": 73,
+  "flag": 1,
+  "type": "management",
+  "sid": 7,
+  "gold_error": "Anti-Smith antibody levels ordered.",
+  "gold_fix": "Anti-dsDNA antibody levels ordered."
+ },
+ "N144": {
+  "text_id": "ms-test-393",
+  "pair": 73,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N011": {
+  "text_id": "ms-test-547",
+  "pair": 74,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 7,
+  "gold_error": "The patient was prescribed ketamine after he explains that he now seeks help to control these feelings of depersonalization.",
+  "gold_fix": "The patient was recommended therapy after he explains that he now seeks help to control these feelings of depersonalization."
+ },
+ "N174": {
+  "text_id": "ms-test-548",
+  "pair": 74,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N040": {
+  "text_id": "ms-test-222",
+  "pair": 75,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 0,
+  "gold_error": "A 28-year-old woman with suspected dependent personality disorder presents following a suicide attempt 2 days ago.",
+  "gold_fix": "A 28-year-old woman with suspected borderline personality disorder presents following a suicide attempt 2 days ago."
+ },
+ "N123": {
+  "text_id": "ms-test-223",
+  "pair": 75,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N186": {
+  "text_id": "ms-test-129",
+  "pair": 76,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 8,
+  "gold_error": "Constrictive pericarditis is suspected after physical examination is significant for a friction rub heard best at the lower left sternal border.",
+  "gold_fix": "Serous pericarditis is suspected after physical examination is significant for a friction rub heard best at the lower left sternal border."
+ },
+ "N060": {
+  "text_id": "ms-test-130",
+  "pair": 76,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N038": {
+  "text_id": "ms-test-580",
+  "pair": 77,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 6,
+  "gold_error": "Findings from a stool sample with trichrome stain are shown in Figure A. Mebendazole is prescibed.",
+  "gold_fix": "Findings from a stool sample with trichrome stain are shown in Figure A. Metronidazole is prescibed."
+ },
+ "N082": {
+  "text_id": "ms-test-581",
+  "pair": 77,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N112": {
+  "text_id": "ms-test-324",
+  "pair": 78,
+  "flag": 1,
+  "type": "management",
+  "sid": 14,
+  "gold_error": "Bethanechol is prescribed.",
+  "gold_fix": "Bladder catheterization is performed."
+ },
+ "N114": {
+  "text_id": "ms-test-325",
+  "pair": 78,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N188": {
+  "text_id": "ms-test-582",
+  "pair": 79,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 16,
+  "gold_error": "Transjugular intrahepatic portosystemic shunting is scheduled.",
+  "gold_fix": "Liver transplantation is discussed."
+ },
+ "N153": {
+  "text_id": "ms-test-583",
+  "pair": 79,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N012": {
+  "text_id": "ms-test-83",
+  "pair": 80,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 7,
+  "gold_error": "Patient is diagnosed with a hepatic abscess after laboratory values are ordered as seen below.\n\n",
+  "gold_fix": "Patient is diagnosed with a splenic abscess after laboratory values are ordered as seen below.\n\n"
+ },
+ "N079": {
+  "text_id": "ms-test-84",
+  "pair": 80,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N116": {
+  "text_id": "ms-test-246",
+  "pair": 81,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 8,
+  "gold_error": "Patient is diagnosed with Von Willebrand disease after the complete blood count",
+  "gold_fix": "Patient is diagnosed with hemophilia A after the complete blood count"
+ },
+ "N009": {
+  "text_id": "ms-test-247",
+  "pair": 81,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N005": {
+  "text_id": "ms-test-492",
+  "pair": 82,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 4,
+  "gold_error": "She gives a printed list of such drugs including abacavir and delavirdine to the woman for educational and informational purposes.",
+  "gold_fix": "She gives a printed list of such drugs including efavirenz and delavirdine to the woman for educational and informational purposes."
+ },
+ "N091": {
+  "text_id": "ms-test-493",
+  "pair": 82,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N156": {
+  "text_id": "ms-test-589",
+  "pair": 83,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 8,
+  "gold_error": "Methotrexate is prescribed after laboratory tests are significant for a positive antinuclear antibody (ANA) and elevated creatinine phosphokinase.",
+  "gold_fix": "High dose corticosteroids are prescribed after laboratory tests are significant for a positive antinuclear antibody (ANA) and elevated creatinine phosphokinase."
+ },
+ "N063": {
+  "text_id": "ms-test-590",
+  "pair": 83,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N015": {
+  "text_id": "ms-test-465",
+  "pair": 84,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 15,
+  "gold_error": "Oral nystatin liquid suspension is prescribed.",
+  "gold_fix": "Oral fluconazole is prescribed."
+ },
+ "N035": {
+  "text_id": "ms-test-466",
+  "pair": 84,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N087": {
+  "text_id": "ms-test-448",
+  "pair": 85,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 8,
+  "gold_error": "Piperacillin is started after a sample exudate is collected with a sterile swab and sent to the laboratory for culture, which yields the growth of aerobic gram-negative rods.",
+  "gold_fix": "Piperacillin with gentamicin is started after a sample exudate is collected with a sterile swab and sent to the laboratory for culture, which yields the growth of aerobic gram-negative rods."
+ },
+ "N094": {
+  "text_id": "ms-test-449",
+  "pair": 85,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N124": {
+  "text_id": "ms-test-248",
+  "pair": 86,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 20,
+  "gold_error": "Pituitary adenoma is suspected.",
+  "gold_fix": "Craniopharyngioma is suspected."
+ },
+ "N102": {
+  "text_id": "ms-test-249",
+  "pair": 86,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N066": {
+  "text_id": "ms-test-165",
+  "pair": 87,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 12,
+  "gold_error": "Patient is diagnosed with leishmaniasis after laboratory studies show the following:\nLaboratory test\n",
+  "gold_fix": "Patient is diagnosed with babesiosis after laboratory studies show the following:\nLaboratory test\n"
+ },
+ "N161": {
+  "text_id": "ms-test-166",
+  "pair": 87,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N185": {
+  "text_id": "ms-test-106",
+  "pair": 88,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 23,
+  "gold_error": "Patient is diagnosed with cystic fibrosis.",
+  "gold_fix": "Patient is diagnosed with alpha-1 antitrypsin deficiency."
+ },
+ "N195": {
+  "text_id": "ms-test-107",
+  "pair": 88,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N175": {
+  "text_id": "ms-test-426",
+  "pair": 89,
+  "flag": 1,
+  "type": "management",
+  "sid": 7,
+  "gold_error": "Topical clobetasol is prescribed.",
+  "gold_fix": "The child's parent is reassured and is advised to return for follow up."
+ },
+ "N080": {
+  "text_id": "ms-test-427",
+  "pair": 89,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N062": {
+  "text_id": "ms-test-234",
+  "pair": 90,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 2,
+  "gold_error": "Patient is diagnosed with common variable immunodeficiency after lab investigations reveal an undetectable level of all serum immunoglobulins.",
+  "gold_fix": "Patient is diagnosed with Bruton agammaglobulinemia after lab investigations reveal an undetectable level of all serum immunoglobulins."
+ },
+ "N101": {
+  "text_id": "ms-test-235",
+  "pair": 90,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N006": {
+  "text_id": "ms-test-346",
+  "pair": 91,
+  "flag": 1,
+  "type": "management",
+  "sid": 7,
+  "gold_error": "A computed tomography (CT) is performed after an electrocardiogram (ECG) and a chest X-ray are found.",
+  "gold_fix": "An echocardiogram is performed after an electrocardiogram (ECG) and a chest X-ray are found."
+ },
+ "N135": {
+  "text_id": "ms-test-347",
+  "pair": 91,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N097": {
+  "text_id": "ms-test-440",
+  "pair": 92,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 14,
+  "gold_error": "Sertraline is prescribed.",
+  "gold_fix": "Donepezil is prescribed."
+ },
+ "N121": {
+  "text_id": "ms-test-441",
+  "pair": 92,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N132": {
+  "text_id": "ms-test-59",
+  "pair": 93,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 10,
+  "gold_error": "Patient is diagnosed with bronchiectasis after the lung volumes show a total lung capacity of 110% of predicted value, a residual volume of 115% of predicted value, and a DLCO of 60% of predicted value.",
+  "gold_fix": "Patient is diagnosed with chronic obstructive pulmonary disease after the lung volumes show a total lung capacity of 110% of predicted value, a residual volume of 115% of predicted value, and a DLCO of 60% of predicted value."
+ },
+ "N036": {
+  "text_id": "ms-test-60",
+  "pair": 93,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N072": {
+  "text_id": "ms-test-446",
+  "pair": 94,
+  "flag": 1,
+  "type": "pharmacotherapy",
+  "sid": 8,
+  "gold_error": "Azithromycin is also prescribed.",
+  "gold_fix": "Trimethoprim/sulfamethoxazole is also prescribed."
+ },
+ "N093": {
+  "text_id": "ms-test-447",
+  "pair": 94,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N120": {
+  "text_id": "ms-test-356",
+  "pair": 95,
+  "flag": 1,
+  "type": "management",
+  "sid": 9,
+  "gold_error": "Magnetic resonance image (MRI) of the head is performed.",
+  "gold_fix": "Ibuprofen is given."
+ },
+ "N020": {
+  "text_id": "ms-test-357",
+  "pair": 95,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N176": {
+  "text_id": "ms-test-540",
+  "pair": 96,
+  "flag": 1,
+  "type": "treatment",
+  "sid": 7,
+  "gold_error": "Clindamycin is administered.",
+  "gold_fix": "Amoxicillin-clavulanate is administered."
+ },
+ "N104": {
+  "text_id": "ms-test-541",
+  "pair": 96,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N075": {
+  "text_id": "ms-test-27",
+  "pair": 97,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 0,
+  "gold_error": "A 43-year-old woman with suspected trigeminal cephalgia presents to the neurology clinic in significant pain.",
+  "gold_fix": "A 43-year-old woman with suspected trigeminal neuralgia presents to the neurology clinic in significant pain."
+ },
+ "N017": {
+  "text_id": "ms-test-28",
+  "pair": 97,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N189": {
+  "text_id": "ms-test-193",
+  "pair": 98,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 6,
+  "gold_error": "Patient is diagnosed with atopic dermatitis after the skin on the scalp appears greasy, with yellow, scaly patches and evidence of inflammation.",
+  "gold_fix": "Patient is diagnosed with seborrheic dermatitis after the skin on the scalp appears greasy, with yellow, scaly patches and evidence of inflammation."
+ },
+ "N164": {
+  "text_id": "ms-test-194",
+  "pair": 98,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ },
+ "N053": {
+  "text_id": "ms-test-189",
+  "pair": 99,
+  "flag": 1,
+  "type": "diagnosis",
+  "sid": 5,
+  "gold_error": "The patient's condition is most suspicious for Angelman syndrome.",
+  "gold_fix": "The patient's condition is most suspicious for Rett syndrome."
+ },
+ "N162": {
+  "text_id": "ms-test-190",
+  "pair": 99,
+  "flag": 0,
+  "type": "NA",
+  "sid": -1,
+  "gold_error": "NA",
+  "gold_fix": "NA"
+ }
+}
