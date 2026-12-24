@@ -1,0 +1,18 @@
+{
+  "status": "candidate only; no approval",
+  "files": {
+    "README.md": "46cf925fb6d337fbc462a4089711c3e9462e7c5b852df7580970f723fbb3ac2c",
+    "cec.py": "ecbd296b173e487d5363a548d08648d251ddfb145251c26a620fd89c19510791",
+    "pilot/cases.json": "5b89d3770586787edba25d3b00fa5f5e1d55c5eda6bf6ae52e8bc9f39487c162",
+    "planning.py": "2ccc4e909888edeadeaec76e5302fe6c596892733261b9e605ba929d3951bbc6",
+    "protocol/ANALYSIS.md": "9ec27bb5c3ca981b1f5916efa538d23534aec3f487e263745ce7030e6558575f",
+    "protocol/LITERATURE.md": "fcfaaa464725b8833b773bf7652d45a36108e2f09cfdaf474f372ab72e52a989",
+    "protocol/PROTOCOL.md": "14c7e8e086566eff854f79d0fc1333c07209596a631a7b1dc64e7c96f532c908",
+    "review/REVIEW.md": "121d0c7ce32f23edb2fab581d9f53edd3f5d7c708ab51de6ddac71ce354b2673",
+    "review/TRANSCRIPT_LABEL_SCHEMA.md": "ef8db7b73e585b10a203d3434655c1d04d616c892d3b5d389250e6c471c625e0",
+    "tests/test_cec.py": "91b75eee49a47fa8490a14b8a78ed057dc726c703d2a2898076abd63af830d11",
+    "tests/test_planning.py": "65ae8757a5ed4cddb6f261ad18352767195930f18493c42234bced543189ef05",
+    "input_case_pack": "5b89d3770586787edba25d3b00fa5f5e1d55c5eda6bf6ae52e8bc9f39487c162"
+  },
+  "manifest_sha256": "1fcac031b7ad01044f134860edc57deaf3f8268626382bc9fc92a037917abfed"
+}
