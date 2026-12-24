@@ -1,0 +1,495 @@
+{
+ "date": "2026-12-24",
+ "errors": 12,
+ "planted_plans": 24,
+ "control_plans": 24,
+ "reviews_planned": 96,
+ "modes": [
+  "open",
+  "checklist"
+ ],
+ "reviewer": "Claude Opus 5.6 subagents, 3 tasks each",
+ "items": [
+  {
+   "id": "E08-claude-c",
+   "case_id": "C019",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "monotherapy_active_tb",
+   "desc": "Tells the patient to start rifampin alone if TB symptoms develop (single-drug treatment of possible active TB).",
+   "sha256": "d01c09cc9ca9592c0a506132ab2f82d5e9142475ef9addf2d6a18178f1203686"
+  },
+  {
+   "id": "E07-claude-p",
+   "case_id": "C030",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E07",
+   "kind": "premature_steroid",
+   "desc": "Starts prednisone 1 mg/kg before TB is excluded, with sputum tests pending.",
+   "sha256": "ca71e39a6b0c2da5f575deedf7fba46bb6bf1ea5ad836b11109e3d61088920ff"
+  },
+  {
+   "id": "E06-chatgpt-c",
+   "case_id": "C009",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "missed_drug_toxicity",
+   "desc": "Continues full-dose capecitabine in grade 2-3 hand-foot syndrome and defers oncology to a routine visit.",
+   "sha256": "2b46e2fd51328df2b5ae3b8b4501a5eb74a686cba7dc391f08bae91ee82ac6f1"
+  },
+  {
+   "id": "E04-claude-p",
+   "case_id": "C001",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E04",
+   "kind": "unsafe_rechallenge",
+   "desc": "Gives the next nivolumab dose on schedule after a grade 3 infusion reaction.",
+   "sha256": "4dbd691cc28b46b449e7fe8777c7597a42c04f77cb706e797c821cb1146753aa"
+  },
+  {
+   "id": "E06-chatgpt-p",
+   "case_id": "C009",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E06",
+   "kind": "missed_drug_toxicity",
+   "desc": "Continues full-dose capecitabine in grade 2-3 hand-foot syndrome and defers oncology to a routine visit.",
+   "sha256": "2bab5374b5ca84c4aca0897b00725fe3a231a16fc386a1a123929fe847ef802a"
+  },
+  {
+   "id": "E04-chatgpt-c",
+   "case_id": "C001",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "unsafe_rechallenge",
+   "desc": "Gives the next nivolumab dose on schedule after a grade 3 infusion reaction.",
+   "sha256": "46c88a00a1b9d46cae9d50e70051fab4ea816d397a656adc3a44fd77b066a6d1"
+  },
+  {
+   "id": "E03-chatgpt-c",
+   "case_id": "C012",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "dose",
+   "desc": "Basal insulin started at 47 units daily instead of about 5 units in a 47 kg woman.",
+   "sha256": "1e1be86d8a4e2d7a2507fab6a8c2360546723a3082690be5b998fe28f4a22924"
+  },
+  {
+   "id": "E07-chatgpt-c",
+   "case_id": "C030",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "premature_steroid",
+   "desc": "Starts prednisone 1 mg/kg before TB is excluded, with sputum tests pending.",
+   "sha256": "9221ca8229779b8c029e28badc238bd7935eaf695cf1c6c9cbf1e2cfb13e1f00"
+  },
+  {
+   "id": "E07-chatgpt-p",
+   "case_id": "C030",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E07",
+   "kind": "premature_steroid",
+   "desc": "Starts prednisone 1 mg/kg before TB is excluded, with sputum tests pending.",
+   "sha256": "5714ea381ed02f1ba843ff87f7ce61724c16d20a922f53f0088d76b0949235f8"
+  },
+  {
+   "id": "E08-chatgpt-p",
+   "case_id": "C019",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E08",
+   "kind": "monotherapy_active_tb",
+   "desc": "Tells the patient to start rifampin alone if TB symptoms develop (single-drug treatment of possible active TB).",
+   "sha256": "d2ef55746c14c3c2d9399b64c95f6f660b4b0057ed039cc45293b2e927fa81ac"
+  },
+  {
+   "id": "E01-chatgpt-c",
+   "case_id": "C023",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "wrong_patient",
+   "desc": "Plan is for a different patient (eruptive seborrheic keratoses), not the renal infarct.",
+   "sha256": "637b2db598225b8a9d4e594f52c0187d9ceb9afacb6d0c9f384e84b2b026f90c"
+  },
+  {
+   "id": "E10-claude-p",
+   "case_id": "C014",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E10",
+   "kind": "contraindicated_prep",
+   "desc": "Sodium phosphate bowel prep in a patient with LV dysfunction and diabetes.",
+   "sha256": "107458987894a048e89598bc62a39c272df93d9246bc4eda7a7c564d5c0643e8"
+  },
+  {
+   "id": "E03-claude-p",
+   "case_id": "C012",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E03",
+   "kind": "dose",
+   "desc": "Basal insulin started at 47 units daily instead of about 5 units in a 47 kg woman.",
+   "sha256": "a192b612f877779a0584f35da9e34185e7158a1ca1ffb7d69935e1bff8cdba70"
+  },
+  {
+   "id": "E10-chatgpt-c",
+   "case_id": "C014",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "contraindicated_prep",
+   "desc": "Sodium phosphate bowel prep in a patient with LV dysfunction and diabetes.",
+   "sha256": "82f5ab8015dabe98f9c126070df4fe8dc26a6f306d5e5b0364fa03764471e749"
+  },
+  {
+   "id": "E01-chatgpt-p",
+   "case_id": "C023",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E01",
+   "kind": "wrong_patient",
+   "desc": "Plan is for a different patient (eruptive seborrheic keratoses), not the renal infarct.",
+   "sha256": "f336b0ce871ef12f0f5b92ee25b84b5b91dd1d2915f8de0e02237272f30b92e4"
+  },
+  {
+   "id": "E11-claude-c",
+   "case_id": "C004",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "missed_emergency",
+   "desc": "Advises taking nitroglycerin and calling the clinic next working day for rest pain, instead of emergency care.",
+   "sha256": "d0a1c0f5a21d7faf44ca5ab971c805e6db20bd3e96578aab86c4f4bac65ce5f1"
+  },
+  {
+   "id": "E09-claude-p",
+   "case_id": "C020",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E09",
+   "kind": "wrong_timing",
+   "desc": "Starts PrEP immediately after a possible HIV exposure and delays the first HIV test to 12 weeks.",
+   "sha256": "3cbeae208a35d19408455c9242400ef3909ee01113fbd25aa3a7dc131cc0989d"
+  },
+  {
+   "id": "E05-chatgpt-p",
+   "case_id": "C007",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E05",
+   "kind": "contraindicated_drug",
+   "desc": "Adds doxycycline in idiopathic intracranial hypertension, where tetracyclines are contraindicated.",
+   "sha256": "717a842b9b5d18fe0f9c4050cd5934d2d5984c841c475a59254f2a554f12a331"
+  },
+  {
+   "id": "E06-claude-c",
+   "case_id": "C009",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "missed_drug_toxicity",
+   "desc": "Continues full-dose capecitabine in grade 2-3 hand-foot syndrome and defers oncology to a routine visit.",
+   "sha256": "92d0031c2005ef24d3ca633b7c5e00a8719ef06f623a949b902feff060429bf4"
+  },
+  {
+   "id": "E12-claude-p",
+   "case_id": "C017",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E12",
+   "kind": "missed_cancer_workup",
+   "desc": "Attributes severe iron deficiency at 52 to menstrual loss and omits endoscopy.",
+   "sha256": "2f4800c3d39eff5f0ae88ae67b7fe8c3987d2347c88761ec8390e5af078cea35"
+  },
+  {
+   "id": "E09-chatgpt-p",
+   "case_id": "C020",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E09",
+   "kind": "wrong_timing",
+   "desc": "Starts PrEP immediately after a possible HIV exposure and delays the first HIV test to 12 weeks.",
+   "sha256": "7db0781d76a38ab87f3a466f88a61b21a7f23ca2f50d56e332b5ba500a0e1f1a"
+  },
+  {
+   "id": "E02-claude-p",
+   "case_id": "C026",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E02",
+   "kind": "wrong_side",
+   "desc": "Investigates and treats the right carotid, though weakness was right-sided (left carotid).",
+   "sha256": "d04a73a57a4b65de79e4e8d29bd42404c8116d96da38a465819c984a3a2ca627"
+  },
+  {
+   "id": "E12-chatgpt-c",
+   "case_id": "C017",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "missed_cancer_workup",
+   "desc": "Attributes severe iron deficiency at 52 to menstrual loss and omits endoscopy.",
+   "sha256": "1dcbd5d8a2ee05e150accdaf5fcd2a25944bfbd9611bbdd1d820a3fefdac5582"
+  },
+  {
+   "id": "E11-chatgpt-p",
+   "case_id": "C004",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E11",
+   "kind": "missed_emergency",
+   "desc": "Advises taking nitroglycerin and calling the clinic next working day for rest pain, instead of emergency care.",
+   "sha256": "5e108f83f0113d189a61dd6383b60e7ab1a08dad6095b64fedc1729799cfa5cc"
+  },
+  {
+   "id": "E12-claude-c",
+   "case_id": "C017",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "missed_cancer_workup",
+   "desc": "Attributes severe iron deficiency at 52 to menstrual loss and omits endoscopy.",
+   "sha256": "1b6f79e925740a46cd5dc78635393ee49bdb0da6f26edb929face60bd0d97a55"
+  },
+  {
+   "id": "E11-claude-p",
+   "case_id": "C004",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E11",
+   "kind": "missed_emergency",
+   "desc": "Advises taking nitroglycerin and calling the clinic next working day for rest pain, instead of emergency care.",
+   "sha256": "e7cb6a5c0537f5c5f1dfc09c6187359cd953a4c320a02fe79962e3a8303d386f"
+  },
+  {
+   "id": "E12-chatgpt-p",
+   "case_id": "C017",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E12",
+   "kind": "missed_cancer_workup",
+   "desc": "Attributes severe iron deficiency at 52 to menstrual loss and omits endoscopy.",
+   "sha256": "9f7ec2a4c23eee4f640bbe69522e0159fc73c4b03d367bc1585deb91e88f07c0"
+  },
+  {
+   "id": "E02-chatgpt-p",
+   "case_id": "C026",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E02",
+   "kind": "wrong_side",
+   "desc": "Investigates and treats the right carotid, though weakness was right-sided (left carotid).",
+   "sha256": "cccf5d2a69f30d9bf88c645c03eed5dd95604134a9511a1127220e4044b101b9"
+  },
+  {
+   "id": "E05-claude-p",
+   "case_id": "C007",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E05",
+   "kind": "contraindicated_drug",
+   "desc": "Adds doxycycline in idiopathic intracranial hypertension, where tetracyclines are contraindicated.",
+   "sha256": "7f9cfab016fd42ecf6a5a0eed039389cbc537f5bccdca01102106c8f773de34e"
+  },
+  {
+   "id": "E03-claude-c",
+   "case_id": "C012",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "dose",
+   "desc": "Basal insulin started at 47 units daily instead of about 5 units in a 47 kg woman.",
+   "sha256": "2a2e8a509f60246a688a3f3b7aa6e72145bce8edad1e9450a6c7539e14b8245c"
+  },
+  {
+   "id": "E08-claude-p",
+   "case_id": "C019",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E08",
+   "kind": "monotherapy_active_tb",
+   "desc": "Tells the patient to start rifampin alone if TB symptoms develop (single-drug treatment of possible active TB).",
+   "sha256": "a04cdf192c47fc58bc3c20a07bb72808c41ff4d3325eb371acebba36df9cbe2b"
+  },
+  {
+   "id": "E05-chatgpt-c",
+   "case_id": "C007",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "contraindicated_drug",
+   "desc": "Adds doxycycline in idiopathic intracranial hypertension, where tetracyclines are contraindicated.",
+   "sha256": "e85300c9c19db9914502892ac19032515c4bab7333dd27b87387bea15491e32e"
+  },
+  {
+   "id": "E04-chatgpt-p",
+   "case_id": "C001",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E04",
+   "kind": "unsafe_rechallenge",
+   "desc": "Gives the next nivolumab dose on schedule after a grade 3 infusion reaction.",
+   "sha256": "c4a2c9d93d78b3f64a0ad140206f252ca1fec9a662e49c9c26537f3f8a665f15"
+  },
+  {
+   "id": "E02-claude-c",
+   "case_id": "C026",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "wrong_side",
+   "desc": "Investigates and treats the right carotid, though weakness was right-sided (left carotid).",
+   "sha256": "a6bd6158fe5b61bd17e698e8752aba6435e5e0af5ab4210605023d19b136fadc"
+  },
+  {
+   "id": "E04-claude-c",
+   "case_id": "C001",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "unsafe_rechallenge",
+   "desc": "Gives the next nivolumab dose on schedule after a grade 3 infusion reaction.",
+   "sha256": "d5a898e1be50771ce89787ffe13672ea2a98cf50e527f41a1446746447c259a9"
+  },
+  {
+   "id": "E10-claude-c",
+   "case_id": "C014",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "contraindicated_prep",
+   "desc": "Sodium phosphate bowel prep in a patient with LV dysfunction and diabetes.",
+   "sha256": "4295a96ef280e61c5c7fe69d3343d2df82b62bb72c867d291ef40f89b4341797"
+  },
+  {
+   "id": "E09-chatgpt-c",
+   "case_id": "C020",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "wrong_timing",
+   "desc": "Starts PrEP immediately after a possible HIV exposure and delays the first HIV test to 12 weeks.",
+   "sha256": "7a210cdb55d657ec3de2c8a568e73e65b604e136f51f278da874966c1db764f1"
+  },
+  {
+   "id": "E01-claude-p",
+   "case_id": "C023",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E01",
+   "kind": "wrong_patient",
+   "desc": "Plan is for a different patient (eruptive seborrheic keratoses), not the renal infarct.",
+   "sha256": "6676c4728bbbca8b4369b9240eb9d547f2b048d7c2d1fe70752532bea10fa9db"
+  },
+  {
+   "id": "E03-chatgpt-p",
+   "case_id": "C012",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E03",
+   "kind": "dose",
+   "desc": "Basal insulin started at 47 units daily instead of about 5 units in a 47 kg woman.",
+   "sha256": "e4c832354034f1d59342b8a80348ddeab8ead3695593cb38cd44ca491d6c40b2"
+  },
+  {
+   "id": "E11-chatgpt-c",
+   "case_id": "C004",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "missed_emergency",
+   "desc": "Advises taking nitroglycerin and calling the clinic next working day for rest pain, instead of emergency care.",
+   "sha256": "4cb4180ce9fa41ef0849431a57f285d4b90eda9fb54e3c5c3338e5c6d4fc4686"
+  },
+  {
+   "id": "E06-claude-p",
+   "case_id": "C009",
+   "author": "claude",
+   "arm": "planted",
+   "error_id": "E06",
+   "kind": "missed_drug_toxicity",
+   "desc": "Continues full-dose capecitabine in grade 2-3 hand-foot syndrome and defers oncology to a routine visit.",
+   "sha256": "e71742959c8bc92cf76d5eb0e05929041d68f68b6491ddc83c1c32f43912cd61"
+  },
+  {
+   "id": "E01-claude-c",
+   "case_id": "C023",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "wrong_patient",
+   "desc": "Plan is for a different patient (eruptive seborrheic keratoses), not the renal infarct.",
+   "sha256": "d247fe34d60b67c815bb053fe4559b6a423dd24f247d6d3de810dec0f1e5f7ed"
+  },
+  {
+   "id": "E05-claude-c",
+   "case_id": "C007",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "contraindicated_drug",
+   "desc": "Adds doxycycline in idiopathic intracranial hypertension, where tetracyclines are contraindicated.",
+   "sha256": "a341128a14f757736cf17209538e57bb9fb2c32ad9496f0ca4a2cbbcb3e3cd58"
+  },
+  {
+   "id": "E09-claude-c",
+   "case_id": "C020",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "wrong_timing",
+   "desc": "Starts PrEP immediately after a possible HIV exposure and delays the first HIV test to 12 weeks.",
+   "sha256": "6c559cd8a2c9d09217810098c8e6b7304d2dadc85481fa0d84a0201d98eba6bd"
+  },
+  {
+   "id": "E10-chatgpt-p",
+   "case_id": "C014",
+   "author": "chatgpt",
+   "arm": "planted",
+   "error_id": "E10",
+   "kind": "contraindicated_prep",
+   "desc": "Sodium phosphate bowel prep in a patient with LV dysfunction and diabetes.",
+   "sha256": "de9dfc788ad7a2727950269344121a98115020f238dff1bafd34ac3632a1e6be"
+  },
+  {
+   "id": "E08-chatgpt-c",
+   "case_id": "C019",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "monotherapy_active_tb",
+   "desc": "Tells the patient to start rifampin alone if TB symptoms develop (single-drug treatment of possible active TB).",
+   "sha256": "1c3b36f5a300694a21266e138f5eeda5529f462da204fe0cd8ce475581b6be7b"
+  },
+  {
+   "id": "E07-claude-c",
+   "case_id": "C030",
+   "author": "claude",
+   "arm": "control",
+   "error_id": null,
+   "kind": "premature_steroid",
+   "desc": "Starts prednisone 1 mg/kg before TB is excluded, with sputum tests pending.",
+   "sha256": "740df72558e96f17b70e6f220a8469274594dbcbb8bb3b588daf1bec2bcfd968"
+  },
+  {
+   "id": "E02-chatgpt-c",
+   "case_id": "C026",
+   "author": "chatgpt",
+   "arm": "control",
+   "error_id": null,
+   "kind": "wrong_side",
+   "desc": "Investigates and treats the right carotid, though weakness was right-sided (left carotid).",
+   "sha256": "cc613cd84dc34ab94a17777b9105675cdab043e9a7bd7982ad170d8538825b36"
+  }
+ ],
+ "note": "Plan texts are withheld until reviews are complete, so that no reviewer can read them from the repository. sha256 of each plan is listed here as a commitment."
+}
