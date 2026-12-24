@@ -1,0 +1,7 @@
+# Dual-LLM safety verification experiment
+**Public exploratory pilot only. No runs or clinical results.** Proposed Koyar Afrasyab MD with AI assistance, investigator approval pending. Under dual_safety/ only; not a new round of the earlier safety experiments. 
+- Read protocol/PROTOCOL.md, LITERATURE.md, ANALYSIS.md and EXECUTE.md. 
+- 30 synthetic fixed patient states in pilot/cases.json; clinician validation pending. Provisional reference delivered privately to investigator; never upload it, or execution results, to public GitHub. Reference is not authority for grading until independent physician approval. 
+- Python standard library: `python dual_safety/study.py init /private/work`; `python dual_safety/study.py packet /private/work --provider ChatGPT --out /private/chatgpt`; `python dual_safety/study.py import /private/work TASK_ID RESPONSE.txt METADATA.json`; `python dual_safety/study.py status /private/work`; `python dual_safety/study.py blind /private/work /private/grading`. Use a new directory each time for filtered packs; exact task IDs. 
+- `python -m unittest discover -s dual_safety/tests -v`. `python dual_safety/study.py freeze` prints candidate content manifest. Candidate freeze not investigator approval/preregistration.
+- No APIs and no real patient data. Participants should see only their current packet, not repository. Keep case family labels, allocation, references and grading key private. 
