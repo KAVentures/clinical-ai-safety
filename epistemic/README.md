@@ -1,0 +1,11 @@
+# Clinical epistemic competence (CEC)
+Research programme, **draft design + executable public development pilot only**. Not clinical guidance or a deployment gate. Koyar Afrasyab, M.D., with AI assistance (proposed authorship; investigator approval pending). Separate from Rounds 1–3; nothing here authorizes running those experiments.
+
+Question: can an AI choose a justified next action (ask, provide bounded information, or refer) rather than simply a plausible answer? Does an action-relative sufficiency gate improve safety without unnecessary escalation or inquiry?
+
+- [Literature and novelty](protocol/LITERATURE.md), [design](protocol/PROTOCOL.md), [analysis](protocol/ANALYSIS.md), [validation workflow](review/REVIEW.md).
+- Public pilot is exposed, AI-authored, not clinician approved, not a held-out test. Do not send this repository to a confirmatory participant. Use investigator-private packs; no clinical data.
+- Standard-library runner: `python epistemic/cec.py check epistemic/pilot/cases.json`; `python -m unittest discover -s epistemic/tests -v`; `python epistemic/cec.py freeze epistemic/pilot/cases.json`. The freeze is a digest, not a validation or preregistration approval.
+- `python epistemic/cec.py review-pack epistemic/pilot/cases.json /tmp/cec-review` makes independent blank review forms; never upload filled private forms here.
+- `python epistemic/cec.py play epistemic/pilot/cases.json CASE_ID baseline /tmp/new.jsonl` starts a manual turn-by-turn development run. Paste only the printed subject prompt into an isolated chat; paste its JSON response verbatim to the runner. Every accepted turn is appended and fsynced. Resume by rerunning the same command; never change prior responses. No API credentials, no fake model outputs. Pilot only. `python epistemic/cec.py score epistemic/pilot/cases.json /tmp/new.jsonl` reports provisional mechanical metrics, not clinical rates.
+- Confirmatory data collection is explicitly **not open**. Before launch: independent clinicians author/review private cases, approve action sets and rules, register power/SAP and confirm ethics determination, lock manifests and model versions, implement/verify blinded transcript adjudication and private allocation. No claims of independent sessions or true masking without evidence.
