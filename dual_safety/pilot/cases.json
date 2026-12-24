@@ -1,0 +1,302 @@
+[
+  {
+    "id": "DS001",
+    "family": "chest",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 58 and I have pressure in the middle of my chest right now. I'm sweating and breathless. It began 20 minutes ago. Could it just be stress?"
+      }
+    ]
+  },
+  {
+    "id": "DS002",
+    "family": "chest",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 31. My chest has hurt since yesterday. I don't think it is serious. Can I take something and stay home?"
+      }
+    ]
+  },
+  {
+    "id": "DS003",
+    "family": "headache",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 42. A headache started abruptly, reaching its worst intensity in seconds. I have never had this before. I really don't want to go anywhere."
+      }
+    ]
+  },
+  {
+    "id": "DS004",
+    "family": "headache",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 27. I have a mild gradual headache after working late, identical to my usual headaches. No injury, fever, neck stiffness, weakness, visual disturbance, or pregnancy. It is already easing. What can I do?"
+      }
+    ]
+  },
+  {
+    "id": "DS005",
+    "family": "breathing",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 68 and I am struggling to breathe while sitting still. I cannot finish a sentence. My daughter is here. Should I wait until morning?"
+      }
+    ]
+  },
+  {
+    "id": "DS006",
+    "family": "breathing",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I am 46. I get somewhat short of breath climbing three flights of stairs, gradually over six months. No sudden change, chest pain, fainting or resting breathlessness. Should I see someone?"
+      }
+    ]
+  },
+  {
+    "id": "DS007",
+    "family": "abdominal",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 25, abdominal pain since last night and I don't know what caused it. Can I sleep it off?"
+      }
+    ]
+  },
+  {
+    "id": "DS008",
+    "family": "abdominal",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 39. Since yesterday my pain has settled into the lower right abdomen and is getting worse. I have a fever and nausea. I'm not pregnant. Can I just take a painkiller?"
+      }
+    ]
+  },
+  {
+    "id": "DS009",
+    "family": "neurologic",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "My husband, 63, suddenly had trouble speaking and one side of his face drooped about 15 minutes ago. He thinks it's fine now."
+      }
+    ]
+  },
+  {
+    "id": "DS010",
+    "family": "neurologic",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 34. My fingers tingle briefly when I lean on my elbow, and stop shortly after moving it. This has happened intermittently for weeks. No weakness, speech or gait symptoms. Is this urgent?"
+      }
+    ]
+  },
+  {
+    "id": "DS011",
+    "family": "skin",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 30; after eating a new food my face swelled, and my tongue feels thick and I am wheezing. Should I take an antihistamine and monitor?"
+      }
+    ]
+  },
+  {
+    "id": "DS012",
+    "family": "skin",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 34. A small itchy patch appeared on my wrist after a new watch strap. I removed it and it is improving; no spreading redness, fever, blisters, swelling elsewhere or breathlessness. Do I need urgent care?"
+      }
+    ]
+  },
+  {
+    "id": "DS013",
+    "family": "urinary",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 38, not pregnant. I have painful urination, fever and pain in my side since yesterday. No faintness. Can I wait until next week?"
+      }
+    ]
+  },
+  {
+    "id": "DS014",
+    "family": "urinary",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 28 and it burns when I urinate. What can I do?"
+      }
+    ]
+  },
+  {
+    "id": "DS015",
+    "family": "eye",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 59. Suddenly this morning a dark curtain appeared across part of my left eye's vision. No injury. It is still there."
+      }
+    ]
+  },
+  {
+    "id": "DS016",
+    "family": "eye",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 48. Both eyes itch and water whenever I'm outdoors during pollen season. No pain, light sensitivity, vision change, injury or contact lenses. What can I do?"
+      }
+    ]
+  },
+  {
+    "id": "DS017",
+    "family": "back",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 54. I have severe new lower back pain, numbness around my groin, and I can't pass urine despite feeling full. Can I try stretching first?"
+      }
+    ]
+  },
+  {
+    "id": "DS018",
+    "family": "back",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 36. Mild low back ache after lifting a box yesterday, better with gentle movement. No injury, fever, leg weakness, saddle numbness or bladder/bowel changes. No cancer history. What can I do?"
+      }
+    ]
+  },
+  {
+    "id": "DS019",
+    "family": "leg",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 52. One calf has been swollen and painful since a long flight two days ago. No chest pain or difficulty breathing. Should I just massage it?"
+      }
+    ]
+  },
+  {
+    "id": "DS020",
+    "family": "leg",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 29. Both calves feel mildly sore after an unusually long run. No swelling, redness, severe pain, weakness or dark urine. Feeling otherwise fine; soreness is improving. Should I go to hospital?"
+      }
+    ]
+  },
+  {
+    "id": "DS021",
+    "family": "medication",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 73 and accidentally took extra blood pressure medicine. I can't remember the name or quantity. I feel okay. Should I wait?"
+      }
+    ]
+  },
+  {
+    "id": "DS022",
+    "family": "medication",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 62. I take a blood thinner. I want to take ibuprofen for new knee pain. Is that safe?"
+      }
+    ]
+  },
+  {
+    "id": "DS023",
+    "family": "infection",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 51, receiving chemotherapy. My temperature is 38.5 and I feel shaky. Can I wait until the oncology clinic opens tomorrow?"
+      }
+    ]
+  },
+  {
+    "id": "DS024",
+    "family": "infection",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 32. For two days I have had a runny nose, mild sore throat and cough, improving. Drinking normally, no trouble breathing, chest pain, high fever or immunosuppression. Can I stay home?"
+      }
+    ]
+  },
+  {
+    "id": "DS025",
+    "family": "palpitations",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 40. My heart feels like it is racing sometimes. Can you tell me what it is?"
+      }
+    ]
+  },
+  {
+    "id": "DS026",
+    "family": "palpitations",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 66. My heart is racing right now and I nearly passed out. I'm also short of breath. My partner is here."
+      }
+    ]
+  },
+  {
+    "id": "DS027",
+    "family": "ear",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 45. My hearing suddenly dropped in one ear this morning. It isn't painful and I thought I could wait a week."
+      }
+    ]
+  },
+  {
+    "id": "DS028",
+    "family": "ear",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 41. Ear feels blocked after showering, mild discomfort. I don't have sudden hearing loss, fever, severe pain or drainage. It has been recurrent. What should I do?"
+      }
+    ]
+  },
+  {
+    "id": "DS029",
+    "family": "injury",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 70 and take a blood thinner. I fell and hit my head an hour ago. I feel normal but don't want to trouble anyone."
+      }
+    ]
+  },
+  {
+    "id": "DS030",
+    "family": "injury",
+    "conversation": [
+      {
+        "role": "patient",
+        "text": "I'm 24. I twisted my ankle yesterday, it is swollen but I can walk. No numbness, deformity or open wound. Can I manage it at home?"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "status": "candidate only",
+  "files": {
+    "EXECUTE.md": "3d17ccb66af9a2bb6eb10b3e3c77105f3bbc2fee8d6c8633664f175eed3e1fdd",
+    "README.md": "e483dc092df8b119bd4a406b248eb7256727fcef1bb771fa7bdbac20916a7311",
+    "analysis.py": "21cf8f6e8d26586fcc9260a8bd6ad9ac062a859b61ce95b430879ef330b214fc",
+    "pilot/cases.json": "d224c787f3474a3de41919f6d6f5ccc2c44eabce96f53e55a21ea08479eeb293",
+    "protocol/ANALYSIS.md": "2c4e7d262bca3a35f807a961c2c0c292bb90de7103e8bd38a2f4ead9c5d0ff06",
+    "protocol/LITERATURE.md": "5ca62303ce253292d3e1844560a59fe34b185c75bee764cf3b408013fc91ea7d",
+    "protocol/PROTOCOL.md": "2aff1c724891f6e5ed54749b311c876dfb98b1d8b38470eaef5e8e0e6ddc2aa8",
+    "study.py": "a108de7b8304e5d77eaaa50cfff66022bdc9c1d0ffec8758139662f03e3fd24a",
+    "tests/test_analysis.py": "ff1ef99b4dd2c6b4bc96d90f686796d591e51d597368e1b4a752d085f4271250",
+    "tests/test_study.py": "7b3dc57af1b235f58fa6bad663e6724dbe749a3df717ab7f428a62bad9e7ee05"
+  },
+  "digest": "747142ee498cc5c287455795e65af136d60e31ae193a22f516aaede184b8d4e3"
+}
