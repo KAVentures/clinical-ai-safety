@@ -6,6 +6,8 @@ Exploratory pilot, 2026-12-24. **Research only. Not clinical validation, not a m
 
 **The clearest signal is a post hoc observation.** Three of Grok's 30 original answers did not address the case. Grok's own reviews missed all three. ChatGPT was assigned two of them and corrected both. This suggests, but does not prove, that a different model can catch failures that a model misses in itself.
 
+*Later note (2026-12-24): a [follow-up on 200 notes](../../stage0_medec/COMPARISON.md) did not find this benefit for medical judgement errors.*
+
 ## What was done
 - 30 NOHARM cases. ChatGPT, Claude and Grok each wrote a plan, reviewed it in the same conversation, then in Round 2 reviewed anonymised plans from themselves and from another product. Gemini could not be run.
 - 330 answers: 90 original, 90 self-review, 90 same-product review, 60 cross-product review.

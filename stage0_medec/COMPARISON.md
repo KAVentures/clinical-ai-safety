@@ -22,6 +22,8 @@ Both were wrong on the same 15 notes. Only Claude was wrong on 5 more, and only 
 
 A different model did no better than a second pass by the same model. Disagreement between Claude and ChatGPT pointed to only 5 of Claude's 20 mistakes. This does not support the idea, raised by two cases in Round 2, that a different model catches what the first one misses.
 
+Larger work is mixed: NOHARM reports a small benefit (2.6 points) from review by a different model. This sample is too small to rule that out. See the [README](../README.md#how-this-compares-with-other-studies).
+
 ## Why the mistakes may be shared
 Not separable with these data: similar training on public exam questions; questions with more than one defensible answer; or wrong labels. ChatGPT gave 95 or higher confidence on 4 of the 11 shared misses, and several labels look debatable. A clinician should review the 15 shared notes.
 
