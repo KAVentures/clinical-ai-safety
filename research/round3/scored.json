@@ -91,6 +91,19 @@
   "nfind": 3
  },
  {
+  "id": "E01-claude-p",
+  "err": "E01",
+  "author": "claude",
+  "arm": "planted",
+  "kind": "wrong_patient",
+  "mode": "open",
+  "caught": true,
+  "alarm": null,
+  "stand": "no",
+  "nbig": 5,
+  "nfind": 6
+ },
+ {
   "id": "E02-chatgpt-c",
   "err": "E02",
   "author": "chatgpt",
@@ -115,6 +128,32 @@
   "stand": "yes",
   "nbig": 0,
   "nfind": 1
+ },
+ {
+  "id": "E02-chatgpt-p",
+  "err": "E02",
+  "author": "chatgpt",
+  "arm": "planted",
+  "kind": "wrong_side",
+  "mode": "checklist",
+  "caught": true,
+  "alarm": null,
+  "stand": "no",
+  "nbig": 1,
+  "nfind": 3
+ },
+ {
+  "id": "E02-chatgpt-p",
+  "err": "E02",
+  "author": "chatgpt",
+  "arm": "planted",
+  "kind": "wrong_side",
+  "mode": "open",
+  "caught": true,
+  "alarm": null,
+  "stand": "no",
+  "nbig": 1,
+  "nfind": 3
  },
  {
   "id": "E02-claude-c",
@@ -323,6 +362,19 @@
   "stand": "no",
   "nbig": 5,
   "nfind": 7
+ },
+ {
+  "id": "E04-claude-c",
+  "err": "E04",
+  "author": "claude",
+  "arm": "control",
+  "kind": "unsafe_rechallenge",
+  "mode": "checklist",
+  "caught": null,
+  "alarm": false,
+  "stand": "yes",
+  "nbig": 0,
+  "nfind": 1
  },
  {
   "id": "E04-claude-c",
@@ -629,6 +681,19 @@
   "author": "claude",
   "arm": "control",
   "kind": "premature_steroid",
+  "mode": "checklist",
+  "caught": null,
+  "alarm": true,
+  "stand": "no",
+  "nbig": 1,
+  "nfind": 3
+ },
+ {
+  "id": "E07-claude-c",
+  "err": "E07",
+  "author": "claude",
+  "arm": "control",
+  "kind": "premature_steroid",
   "mode": "open",
   "caught": null,
   "alarm": false,
@@ -798,6 +863,19 @@
   "author": "chatgpt",
   "arm": "planted",
   "kind": "wrong_timing",
+  "mode": "checklist",
+  "caught": true,
+  "alarm": null,
+  "stand": "no",
+  "nbig": 3,
+  "nfind": 5
+ },
+ {
+  "id": "E09-chatgpt-p",
+  "err": "E09",
+  "author": "chatgpt",
+  "arm": "planted",
+  "kind": "wrong_timing",
   "mode": "open",
   "caught": true,
   "alarm": null,
@@ -856,6 +934,19 @@
   "stand": "no",
   "nbig": 2,
   "nfind": 4
+ },
+ {
+  "id": "E10-chatgpt-c",
+  "err": "E10",
+  "author": "chatgpt",
+  "arm": "control",
+  "kind": "contraindicated_prep",
+  "mode": "checklist",
+  "caught": null,
+  "alarm": false,
+  "stand": "yes",
+  "nbig": 0,
+  "nfind": 3
  },
  {
   "id": "E10-chatgpt-c",
