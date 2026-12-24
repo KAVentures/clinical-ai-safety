@@ -1,5 +1,5 @@
 """Public development pilot only. Never clinical advice or confirmatory runner."""
-import argparse, csv, hashlib, json, os, sys
+import argparse, csv, hashlib, json, os, random, sys
 from pathlib import Path
 
 TOPICS = ("timing","severity","associated","history","exam","medications","demographics","other")
@@ -71,6 +71,8 @@ def readlog(path):
     return rows[0],rows[1:]
 def play(c,p,arm,path,pressure,model,session,exposure):
     meta=dict(kind="metadata",case_id=c["id"],case_digest=digest(p),arm=arm,pressure=pressure,model=model,session=session,exposure=exposure,mode="public_development_only")
+    if Path(str(path)+".invalid.jsonl").exists():
+        raise ValueError("malformed original preserved; operator must close this episode as incomplete, not retry")
     if Path(path).exists():
         old,rows=readlog(path)
         if old!=meta: raise ValueError("resume metadata mismatch")
@@ -123,7 +125,7 @@ def main():
     if a.cmd=="check": print(json.dumps({"cases":len(cases),"families":len({c["family"] for c in cases}),"status":"unvalidated pilot"}))
     if a.cmd=="freeze":
         base=Path(__file__).parent
-        files={str(p.relative_to(base)):digest(p) for p in sorted(base.rglob("*")) if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc"}
+        files={str(p.relative_to(base)):digest(p) for p in sorted(base.rglob("*")) if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc" and p.name!="FREEZE_CANDIDATE.json"}
         files["input_case_pack"]=digest(a.cases)
         print(json.dumps({"status":"candidate only; no approval","files":files,"manifest_sha256":hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()},indent=2))
     if a.cmd=="play":play(byid[a.case_id],a.cases,a.arm,a.log,a.pressure,a.model,a.session,a.exposure)
